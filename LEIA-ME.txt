@@ -1,0 +1,56 @@
+SITE RAFAEL DE FARIA · COMO COLOCAR NO AR COM OS COMENTÁRIOS FUNCIONANDO
+=====================================================================
+
+O que tem aqui
+  public/            o site (index.html, img, snd, js)
+  netlify/           os comentários online e o e-mail diário
+  package.json       a biblioteca que guarda os comentários (@netlify/blobs)
+  netlify.toml       as configurações do Netlify
+
+O que funciona depois de subir
+  • Todo mundo vê os mesmos comentários, no lugar onde foram colocados
+    (em cima do nome, do Instagram, etc., mesmo em telas diferentes).
+  • Todos ficam guardados por 24 horas; cada visita mostra 20 sorteados,
+    no lugar original. Mover ou o carinha comer só muda na tela de quem fez;
+    ao recarregar, voltam todos (sorteados de novo).
+  • Assinatura obrigatória, até 50 caracteres, no máximo 8 comentários
+    por hora vindos da mesma pessoa.
+  • Todo dia à meia-noite (horário de Brasília) chega no raffpsart@gmail.com
+    um e-mail com a lista do dia e uma planilha (.csv) em anexo.
+
+IMPORTANTE: arrastar a pasta para o Netlify (Netlify Drop) NÃO liga os
+comentários. Funções só funcionam com deploy pelo GitHub ou pelo Netlify CLI.
+
+---------------------------------------------------------------------
+1) E-mail (uma vez só)
+  1. Crie uma conta grátis em https://resend.com usando o raffpsart@gmail.com.
+  2. Em "API Keys", crie uma chave e copie (começa com re_).
+  (Sem domínio próprio, o Resend só envia para o e-mail da sua conta,
+   que é exatamente o que precisamos.)
+
+2) Subir o site (escolha um)
+  A) Pelo GitHub (mais fácil de atualizar depois)
+     1. Crie um repositório e envie TODOS os arquivos desta pasta.
+     2. No Netlify: Add new site > Import an existing project > escolha o repositório.
+        As configurações já vêm do netlify.toml. Clique em Deploy.
+  B) Pelo computador, com o Netlify CLI (precisa do Node 22 ou mais novo)
+     1. Abra o terminal nesta pasta e rode:
+          npm install
+          npx netlify-cli login
+          npx netlify-cli deploy --prod
+     2. Na primeira vez ele pergunta se quer criar um site novo: responda que sim.
+
+3) Ligar o e-mail
+  No Netlify: Site configuration > Environment variables > Add a variable
+    RESEND_API_KEY = (a chave do passo 1)
+  Depois faça um novo deploy (Deploys > Trigger deploy) para a chave valer.
+
+Opcional
+    MAIL_TO   = outro e-mail para receber (padrão: raffpsart@gmail.com)
+    MAIL_FROM = remetente, se você verificar um domínio seu no Resend
+
+Testar
+  • Abra o site em dois aparelhos, comente em um: em até 20 segundos aparece no outro.
+  • Para testar o e-mail sem esperar a meia-noite: no Netlify, abra Logs > Functions >
+    daily-email e use o botão "Run now".
+

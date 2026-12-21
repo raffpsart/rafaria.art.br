@@ -17,6 +17,8 @@ O que funciona depois de subir
     por hora vindos da mesma pessoa.
   • Todo dia à meia-noite (horário de Brasília) chega no raffpsart@gmail.com
     um e-mail com a lista do dia e uma planilha (.csv) em anexo.
+  • "Entre em contato" abre um briefing em 6 passos, enviado pelo Netlify Forms
+    (grátis, sem chave). Para receber cada um no e-mail, veja o passo 4.
 
 IMPORTANTE: arrastar a pasta para o Netlify (Netlify Drop) NÃO liga os
 comentários. Funções só funcionam com deploy pelo GitHub ou pelo Netlify CLI.
@@ -44,6 +46,14 @@ comentários. Funções só funcionam com deploy pelo GitHub ou pelo Netlify CLI
   No Netlify: Site configuration > Environment variables > Add a variable
     RESEND_API_KEY = (a chave do passo 1)
   Depois faça um novo deploy (Deploys > Trigger deploy) para a chave valer.
+
+4) Receber os briefings no e-mail
+  No Netlify, abra o site > Forms:
+    1. Se aparecer "Enable form detection", clique e faça um novo deploy.
+    2. Depois do deploy, o formulário "briefing" aparece na lista.
+    3. Em Form notifications > Add notification > Email notification,
+       coloque raffpsart@gmail.com e escolha o formulário "briefing".
+  Todos os briefings também ficam guardados na aba Forms do Netlify.
 
 Opcional
     MAIL_TO   = outro e-mail para receber (padrão: raffpsart@gmail.com)

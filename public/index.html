@@ -20,7 +20,7 @@
 a:focus:not(:focus-visible),button:focus:not(:focus-visible),img:focus{outline:none}
 @media (hover:none),(pointer:coarse){.ico.pip,.ico.clr{display:none!important}body{-webkit-user-select:none;user-select:none}}
 html,body{overflow:hidden!important;height:100%;overscroll-behavior:none}
-html.lite body{touch-action:none}
+html,body{touch-action:none}   /* the page never scrolls: no pen or finger gesture may cancel a pencil stroke */
 main{transform-origin:50% 0;transform:scale(var(--s,1))}
 body{transition:background-color .4s,color .4s;margin:0;color:var(--ink);font:16px/1.5 Poppins,Arial,sans-serif;overflow-x:clip;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px;background-position:-1px -1px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.spin{animation:spin 14s linear infinite!important}}   /* the slow star turn stays on */
@@ -180,7 +180,7 @@ html.lite .mark-btn.pop{animation:mpop-lite .45s cubic-bezier(.3,1.7,.5,1)}@keyf
   /* contact, link-in-bio style: a stack of big buttons, same width, label centred, icon on the left */
   .box{min-height:196px!important;padding:14px 76px 100px 96px!important;justify-content:center;text-align:center}   /* taller: the three tags sit inside its lower part */
   .box .ic{position:absolute;left:24px;top:20px;margin-top:0;width:68px!important;height:68px!important}
-  .box b{flex:none!important;font-size:32px!important;white-space:nowrap}
+  .box b{flex:none!important;font-size:31px!important;white-space:nowrap;margin-left:22px}
   .act .box{margin-bottom:20px!important}
   .links{gap:20px!important;top:0!important}
   .links a{min-height:112px!important;padding:12px 92px!important;justify-content:center;text-align:center}
@@ -204,10 +204,10 @@ html.lite .mark-btn.pop{animation:mpop-lite .45s cubic-bezier(.3,1.7,.5,1)}@keyf
 </style>
 
   <div class="cta" aria-hidden="true"><img class="c-ol" src="img/olhos.webp" alt="" width="260" height="241"><img class="c-cr" src="img/criar.webp" alt="" width="700" height="450"><img class="c-bo" src="img/bora.webp" alt="" width="420" height="217"><img class="c-ju" src="img/junto.webp" alt="" width="600" height="210"></div>
-  <a class="mail" id="mail" href="mailto:raffpsart@gmail.com" aria-label="Entre em contato por e-mail: raffpsart@gmail.com">
+  <a class="mail" id="mail" href="mailto:raffpsart@gmail.com" aria-label="Quero um orçamento: abre um briefing rápido">
     <div class="box">
       <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#10294a" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg></span>
-      <b id="addr">Entre em contato</b>
+      <b id="addr">Quero um orçamento</b>
       <span class="tag t1">✶ orçamentos ✶</span><span class="tag t2">✶ projetos ✶</span><span class="tag t3">✶ encomendas ✶</span>
     </div>
   </a>
@@ -1156,7 +1156,7 @@ window.VHS = (() => {
     if (v === 0) scratch.t = setTimeout(() => { try { pen.pause(); } catch (e) {} }, 250);
   }
   const W = 7, strokes = []; let cur = null, parts = [], raf = 0, dpr = 1;
-  const busy = '.bug,a,button,img,input,textarea,.cm-bub,.cm-pin,.cm-tip,.fact,.ico,.drag,.clr,#pip,.name,.tap,.st,.mus,.clr,.wow,.mark-btn,.tag,.tick';
+  const busy = '.bug,a,button,img,input,textarea,.brief-wrap,.cm-bub,.cm-pin,.cm-tip,.fact,.ico,.drag,.clr,#pip,.name,.tap,.st,.mus,.clr,.wow,.mark-btn,.tag,.tick';
   function grain(col) {
     const c = document.createElement('canvas'); c.width = c.height = 48; const g = c.getContext('2d');
     g.fillStyle = col; g.globalAlpha = .92; g.fillRect(0, 0, 48, 48);
@@ -1173,7 +1173,7 @@ window.VHS = (() => {
     pat = grain(col()); redraw();
   }
   // straight segments joined point to point, drawn as several jittery, broken passes
-  const SEG = 16;
+  const SEG = 9;
   const rnd = (seed) => { let x = Math.sin(seed * 127.1) * 43758.5453; return x - Math.floor(x); };
   function seg(a, b, k) {
     for (let pass = 0; pass < 3; pass++) {
@@ -1251,30 +1251,43 @@ window.VHS = (() => {
     raf = parts.length ? requestAnimationFrame(tick) : 0;
   }
   // phone: a finger draws too, but only once it actually moves (a tap or a double tap never leaves a dot)
-  let pend = null;
+  // one pointer at a time: a second finger (or a pen and a mouse together) never joins in and scribbles across the screen
+  let pend = null, curId = null;
   addEventListener('pointerdown', e => {
-    if (e.button || (e.target.closest && e.target.closest(busy)) || root.classList.contains('commenting')) return;
-    if (e.pointerType === 'touch') { if (!e.isPrimary) { pend = null; return; } pend = [e.clientX, e.clientY]; return; }
-    e.preventDefault(); begin(e);
+    if (cur && e.pointerId !== curId) { up(); return; }                       // a second finger: the stroke just ends
+    if (e.button || (e.target.closest && e.target.closest(busy)) || root.classList.contains('commenting') || root.classList.contains('picking')) return;
+    if (e.pointerType === 'touch') { if (!e.isPrimary) { pend = null; return; } pend = [e.clientX, e.clientY, e.pointerId]; return; }
+    e.preventDefault(); begin(e, e.pointerId);
   });
-  addEventListener('pointermove', e => { if (!pend || cur) return; if (Math.hypot(e.clientX - pend[0], e.clientY - pend[1]) < 8) return; const p0 = pend; pend = null; begin({ clientX: p0[0], clientY: p0[1] }); }, true);
-  function begin(e) {
+  addEventListener('pointermove', e => { if (!pend || cur || e.pointerId !== pend[2]) return; if (Math.hypot(e.clientX - pend[0], e.clientY - pend[1]) < 8) return; const p0 = pend; pend = null; begin({ clientX: p0[0], clientY: p0[1] }, p0[2]); }, true);
+  function begin(e, id) {
+    curId = id;
     cur = [[e.clientX, e.clientY]]; cur.k = Math.random() * 1000; cur.c = penCol; strokes.push(cur); root.classList.add('drawing');
     scratchOn(); scratch(.18); lastT = performance.now(); lastP = [e.clientX, e.clientY];
     drawStroke(cur); puff(e.clientX, e.clientY, 4);
   }
   let lastT = 0, lastP = [0, 0];
   addEventListener('pointermove', e => {
-    if (!cur) return;
+    if (!cur || e.pointerId !== curId) return;
+    if (e.pointerType === 'mouse' && !(e.buttons & 1)) return up();          // the button was let go somewhere we didn't hear about (outside the window, over a frame…)
     { const now = performance.now(), v = Math.hypot(e.clientX - lastP[0], e.clientY - lastP[1]) / Math.max(1, now - lastT); lastT = now; lastP = [e.clientX, e.clientY]; scratch(.12 + Math.min(v, 2) * .1); penSpeed(v); }
     const l = cur[cur.length - 1], d = Math.hypot(e.clientX - l[0], e.clientY - l[1]);
+    cur.tail = [e.clientX, e.clientY];                                         // where the pen really is (the last bit is added when it lifts)
     if (d < SEG) return;
     cur.push([e.clientX, e.clientY]);
     drawStroke(cur, cur.length - 1);
     if (Math.random() < Math.min(.9, d / 14)) puff(e.clientX, e.clientY, 1 + (Math.random() < .3));
   });
-  const up = () => { pend = null; if (!cur) return; cur = null; root.classList.remove('drawing'); scratch(0); };
-  addEventListener('pointerup', up); addEventListener('pointercancel', up); addEventListener('blur', up);
+  function up(e) {
+    if (e && e.pointerId != null && cur && e.pointerId !== curId) return;
+    pend = null; if (!cur) return;
+    const t = cur.tail, l = cur[cur.length - 1];
+    if (t && Math.hypot(t[0] - l[0], t[1] - l[1]) > 1.5) { cur.push([t[0], t[1]]); drawStroke(cur, cur.length - 1); }   // the stroke ends exactly where the pen lifted
+    delete cur.tail; cur = null; curId = null; root.classList.remove('drawing'); scratch(0);
+  }
+  // heard first (capture), so nothing on the page can keep a stroke from ending
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => addEventListener(t, up, true));
+  addEventListener('blur', () => up()); document.addEventListener('visibilitychange', () => { if (document.hidden) up(); });
   document.getElementById('rst').addEventListener('click', () => {
     window.hardGlitch && hardGlitch();
     window.resetDrag && resetDrag();
@@ -2488,14 +2501,14 @@ html.dark .cm-crumb{border-color:#f3ecdf}
   });
   addEventListener('keydown', e => { if (e.key === 'Escape') { stopCommenting(); closeComposer(); closeBubble(true); } });
   addEventListener('pointerdown', e => {
-    if (root.classList.contains('commenting') && !e.target.closest('.cm-tip, .ico')) { e.preventDefault(); e.stopImmediatePropagation(); noClick = performance.now() + 700; compose(e.clientX, e.clientY); return; }
+    if (root.classList.contains('commenting') && !e.target.closest('.cm-tip, .ico, .brief-wrap')) { e.preventDefault(); e.stopImmediatePropagation(); noClick = performance.now() + 700; compose(e.clientX, e.clientY); return; }
     if (openBub && !e.target.closest('.cm-bub, .cm-pin')) closeBubble(true);
     if (composer && !e.target.closest('.cm-new')) closeComposer();
   }, true);
   // picking a spot on top of a link or a button must not open it
   let noClick = 0;
   ['click', 'auxclick', 'pointerup', 'mouseup'].forEach(t => addEventListener(t, e => { if (performance.now() < noClick && !(e.target.closest && e.target.closest('.cm-new'))) { if (t === 'click' || t === 'auxclick') { e.preventDefault(); noClick = 0; } e.stopImmediatePropagation(); } }, true));
-  const empty = el => !el.closest('a, button, img, input, .box, .bug, .tick, .ico, .wow, #name, .cta, .st, .mark-btn, .cm-pin, .cm-bub, .cm-tip, .fact, textarea');
+  const empty = el => !el.closest('.brief-wrap, a, button, img, input, .box, .bug, .tick, .ico, .wow, #name, .cta, .st, .mark-btn, .cm-pin, .cm-bub, .cm-tip, .fact, textarea');
   addEventListener('dblclick', e => { if (empty(e.target)) compose(e.clientX, e.clientY); });
   let lastTap = 0;
   addEventListener('touchend', e => { const t = performance.now(), p = e.changedTouches[0]; if (t - lastTap < 320 && p && empty(e.target)) { e.preventDefault(); compose(p.clientX, p.clientY); lastTap = 0; } else lastTap = t; });
@@ -2550,5 +2563,203 @@ html.dark .cm-crumb{border-color:#f3ecdf}
   addEventListener('pointerdown', e => { if (fact && !e.target.closest('.fact, #cur')) closeFact(); }, true);
 }
 </script>
+<style>
+/* ---------- briefing form, in steps (opens from "Quero um orçamento") ---------- */
+.brief-wrap{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:16px;background:#10294a59;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.brief-wrap[hidden]{display:none}
+.brief{position:relative;width:min(540px,100%);max-height:min(92vh,760px);display:flex;flex-direction:column;color:var(--ink);isolation:isolate}
+.brief::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--paper,#f6f3ee);border:3px solid var(--ink);border-radius:24px;box-shadow:0 7px 0 var(--ink);filter:url(#boil-soft)}
+.brief-in{overflow:auto;padding:24px 28px 22px;touch-action:pan-y;overscroll-behavior:contain;scrollbar-width:thin}
+.brief .x{position:absolute;top:14px;right:14px;z-index:2;width:38px;height:38px;border:2.5px solid var(--ink);border-radius:50%;background:none;color:var(--ink);font:700 20px/1 Poppins,sans-serif;cursor:pointer}
+.brief .x:hover{background:var(--ink);color:var(--paper,#f6f3ee)}
+.brief .bar{display:flex;gap:6px;margin:4px 52px 18px 0}
+.brief .bar i{flex:1;height:7px;border:2px solid var(--ink);border-radius:9px;transition:background .25s}
+.brief .bar i.on{background:#f2136a;border-color:#f2136a}
+.brief .kick{margin:0 0 4px;font:700 12px/1 Poppins,sans-serif;letter-spacing:.4px;color:#f2136a}
+.brief h2{margin:0 0 6px;font:800 25px/1.15 Poppins,sans-serif;letter-spacing:-.6px}
+.brief h2 span{color:#f2136a}
+.brief .lead{margin:0 0 16px;font:500 14px/1.45 Poppins,sans-serif;opacity:.75}
+.brief .step{display:none}.brief .step.on{display:block}
+.brief label.t{display:block;margin:12px 0 7px;font:700 13px/1.2 Poppins,sans-serif}
+.brief label.t small{font-weight:500;opacity:.6}
+.brief input[type=text],.brief input[type=email],.brief textarea{display:block;width:100%;box-sizing:border-box;padding:11px 14px;border:2.5px solid var(--ink);border-radius:14px;background:#fff;color:#10294a;font:500 15px/1.35 Poppins,sans-serif;outline:0}
+.brief input:focus,.brief textarea:focus{box-shadow:0 0 0 3px #ffd600}
+.brief textarea{min-height:120px;resize:vertical}
+.brief .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}   /* even columns, every option the same width */
+.brief .chips[data-multi]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.brief .chips[data-one] .chip:last-child:nth-child(odd){grid-column:1/-1}   /* an odd one out spans the row, so nothing hangs to one side */
+.brief .chips[data-multi] .chip:last-child:nth-child(3n+1){grid-column:1/-1}
+.brief .chip{display:flex;align-items:center;justify-content:center;min-height:46px;padding:9px 12px;border:2.5px solid var(--ink);border-radius:999px;background:none;color:var(--ink);font:600 14px/1.15 Poppins,sans-serif;text-align:center;cursor:pointer;transition:background .15s,transform .15s}
+/* the scribble on the words too, like the rest of the site */
+.brief h2,.brief .kick,.brief .lead,.brief label.t,.brief .chip,.brief .back,.brief .go,.brief .err,.brief .cnt,.brief .done p{filter:url(#boil-soft)}
+.brief .chip:hover{transform:translateY(-1px)}
+.brief .chip[aria-pressed=true]{background:#f2136a;border-color:#f2136a;color:#fff}
+.brief .cnt{margin-top:4px;text-align:right;font:600 11px/1 Poppins,sans-serif;opacity:.55}
+.brief .err{display:none;margin:8px 0 0;color:#e3122b;font:600 12.5px/1.3 Poppins,sans-serif}
+.brief .bad .err,.brief .err.on{display:block}
+.brief .bad input,.brief .bad textarea{border-color:#e3122b}
+.brief .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.brief .nav{display:flex;gap:10px;margin-top:20px}
+.brief .via:not([hidden])+.nav{margin-top:12px}
+.brief .back{flex:none;padding:13px 18px;border:2.5px solid var(--ink);border-radius:16px;background:none;color:var(--ink);font:700 15px/1 Poppins,sans-serif;cursor:pointer}
+.brief .back[hidden]{display:none}
+.brief .go{flex:1;padding:14px 18px;border:3px solid var(--ink);border-radius:16px;background:linear-gradient(180deg,#ffd600,#ff9d00);color:#10294a;font:800 16px/1 Poppins,sans-serif;cursor:pointer;box-shadow:0 4px 0 var(--ink)}
+.brief .go:active{translate:0 3px;box-shadow:0 1px 0 var(--ink)}
+.brief .go[disabled]{opacity:.6;cursor:wait}
+.brief .go[hidden]{display:none}
+.brief .via{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.brief .via[hidden]{display:none}
+.brief .vbtn{display:flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:12px 14px;border:3px solid var(--ink);border-radius:16px;color:#fff;font:800 15px/1.1 Poppins,sans-serif;cursor:pointer;box-shadow:0 4px 0 var(--ink);filter:url(#boil-soft)}
+.brief .vbtn:active{translate:0 3px;box-shadow:0 1px 0 var(--ink)}
+.brief .vbtn svg{width:22px;height:22px;flex:none}
+.brief .vbtn[data-via=zap]{background:#25d366}           /* WhatsApp green */
+.brief .vbtn[data-via=mail]{background:#ea4335}          /* e-mail (Gmail) red */
+.brief .vbtn:hover{filter:url(#boil-soft) brightness(1.07)}
+@media (max-width:420px){.brief .via{grid-template-columns:1fr}}
+.brief .alt{margin:12px 0 0;text-align:center;font:500 12.5px/1.4 Poppins,sans-serif;opacity:.7}
+.brief .alt a{color:inherit;font-weight:700}
+.brief .done{display:none;text-align:center;padding:26px 4px 4px}
+.brief .done p{font:500 15px/1.5 Poppins,sans-serif;margin:8px 0 20px}
+.brief .done .go{width:100%}
+.brief.sent form{display:none}.brief.sent .done{display:block}
+html.dark .brief input[type=text],html.dark .brief input[type=email],html.dark .brief textarea{background:#1c2b44;color:#f3ecdf}
+html.dark .brief .go{color:#10294a}
+@media (max-width:639px){.brief .chips[data-multi]{grid-template-columns:repeat(2,minmax(0,1fr))}.brief .chips[data-multi] .chip:last-child:nth-child(3n+1){grid-column:auto}.brief .chips[data-multi] .chip:last-child:nth-child(odd){grid-column:1/-1}.brief-wrap{padding:10px;align-items:end}.brief{max-height:90vh}.brief-in{padding:20px 18px 18px}.brief h2{font-size:22px}.brief input[type=text],.brief input[type=email],.brief textarea{font-size:16px}}
+@media (prefers-reduced-motion:reduce){.brief::before,.brief h2,.brief .kick,.brief .lead,.brief label.t,.brief .chip,.brief .back,.brief .go,.brief .err,.brief .cnt,.brief .done p{filter:none}}
+</style>
+<div class="brief-wrap" id="briefWrap" hidden>
+  <div class="brief" role="dialog" aria-modal="true" aria-labelledby="briefT">
+    <button type="button" class="x" aria-label="Fechar">×</button>
+    <div class="brief-in">
+      <form novalidate>
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <section class="step" data-s="tipos">
+          <p class="kick">PASSO 1 DE 6</p><h2 id="briefT">Bora criar junto<span>?</span></h2>
+          <p class="lead">O que você precisa? Pode marcar mais de um.</p>
+          <div class="chips" data-multi="tipos"><button type="button" class="chip">Ilustração</button><button type="button" class="chip">Identidade visual</button><button type="button" class="chip">Logo</button><button type="button" class="chip">Posts para redes sociais</button><button type="button" class="chip">Thumbnail</button><button type="button" class="chip">Estampa / produto</button><button type="button" class="chip">Outro</button></div>
+          <p class="err">Escolhe pelo menos uma opção.</p>
+        </section>
+        <section class="step" data-s="para">
+          <p class="kick">PASSO 2 DE 6</p><h2>É para quem<span>?</span></h2><p class="lead">Escolha uma opção.</p>
+          <div class="chips" data-one="para"><button type="button" class="chip">Uso pessoal</button><button type="button" class="chip">Minha marca / empresa</button><button type="button" class="chip">Agência / cliente</button></div>
+        </section>
+        <section class="step" data-s="prazo">
+          <p class="kick">PASSO 3 DE 6</p><h2>Pra quando<span>?</span></h2><p class="lead">Escolha uma opção.</p>
+          <div class="chips" data-one="prazo"><button type="button" class="chip">Sem pressa</button><button type="button" class="chip">Até 1 mês</button><button type="button" class="chip">Até 2 semanas</button><button type="button" class="chip">Urgente</button></div>
+        </section>
+        <section class="step" data-s="verba">
+          <p class="kick">PASSO 4 DE 6</p><h2>Quanto pretende investir<span>?</span></h2><p class="lead">Só pra eu montar uma proposta que faça sentido pra você.</p>
+          <div class="chips" data-one="verba"><button type="button" class="chip">Até R$ 500</button><button type="button" class="chip">R$ 500 a 1.500</button><button type="button" class="chip">R$ 1.500 a 5.000</button><button type="button" class="chip">Acima de R$ 5.000</button><button type="button" class="chip">Ainda não sei</button></div>
+        </section>
+        <section class="step" data-s="desc">
+          <p class="kick">PASSO 5 DE 6</p><h2>Conta do projeto<span>!</span></h2><p class="lead">O que é, onde vai ser usado, o estilo que você imagina, referências…</p>
+          <div data-f="desc"><textarea id="bDesc" name="desc" maxlength="1500" aria-label="Sobre o projeto"></textarea><div class="cnt"><span>0</span>/1500</div><p class="err">Escreve pelo menos uma frase sobre o projeto.</p></div>
+        </section>
+        <section class="step" data-s="quem">
+          <p class="kick">PASSO 6 DE 6</p><h2>Como posso te chamar<span>?</span></h2><p class="lead">Depois é só escolher por onde enviar o briefing.</p>
+          <div data-f="nome"><label class="t" for="bNome">Seu nome</label><input type="text" id="bNome" name="nome" maxlength="80" autocomplete="name"><p class="err">Coloca seu nome :)</p></div>
+          <input class="hp" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+        </section>
+        <div class="via" hidden><button type="button" class="vbtn" data-via="zap"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.4c.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg>Enviar por WhatsApp</button><button type="button" class="vbtn" data-via="mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg>Enviar por e-mail</button></div>
+        <div class="nav"><button type="button" class="back">← Voltar</button><button type="submit" class="go">Continuar →</button></div>
+      </form>
+      <div class="done" role="status"><h2>Briefing enviado<span>!</span></h2><p>Recebi tudo. Vou responder no seu e-mail com a proposta assim que der.</p><button type="button" class="go ok">Fechar</button></div>
+    </div>
+  </div>
+</div>
+<script>
+// briefing in 6 short steps: what → for whom → when → budget → about it → name & e-mail.
+// At the end it is sent by WhatsApp or by e-mail, already written, from the visitor's own app.
+{
+  const wrap = document.getElementById('briefWrap'), card = wrap.querySelector('.brief'), form = wrap.querySelector('form'), mail = document.getElementById('mail');
+  const $ = s => form.querySelector(s), steps = [...form.querySelectorAll('.step')], dots = [...form.querySelectorAll('.bar i')];
+  const go = form.querySelector('.go'), backB = form.querySelector('.back');
+  let back = null, at = 0;
+  const stampA = new Audio('snd/stamp.mp3'); stampA.preload = 'none'; stampA.volume = .55; stampA._bug = true;
+  const touch = () => matchMedia('(hover:none),(pointer:coarse)').matches;
+  function show(i, dir = 1) {
+    at = Math.max(0, Math.min(steps.length - 1, i));
+    steps.forEach((s, k) => s.classList.toggle('on', k === at));
+    dots.forEach((d, k) => d.classList.toggle('on', k <= at));
+    const last = at === steps.length - 1; backB.hidden = at === 0; go.hidden = last; go.textContent = 'Continuar →'; form.querySelector('.via').hidden = !last;
+    wrap.querySelector('.brief-in').scrollTop = 0;
+    try { steps[at].animate({ translate: [`${dir * 26}px 0`, '0 0'], opacity: [0, 1] }, { duration: 220, easing: 'ease-out' }); } catch (e) {}
+    const f = steps[at].querySelector('input:not(.hp), textarea'); if (f && !touch()) setTimeout(() => f.focus({ preventScroll: true }), 60);
+  }
+  function open() {
+    back = document.activeElement; card.classList.remove('sent'); wrap.hidden = false; show(0);
+    try { card.animate({ scale: [.85, 1.03, 1], opacity: [0, 1, 1] }, { duration: 320, easing: 'cubic-bezier(.3,1.5,.5,1)' }); } catch (e) {}
+  }
+  function close() { wrap.hidden = true; if (back && back.focus) try { back.focus({ preventScroll: true }); } catch (e) {} }
+  mail.addEventListener('click', e => { e.preventDefault(); if (window.dragBlocked && dragBlocked()) return; open(); });
+  wrap.querySelector('.x').addEventListener('click', close);
+  wrap.querySelector('.ok').addEventListener('click', close);
+  wrap.addEventListener('pointerdown', e => { if (e.target === wrap) close(); });
+  wrap.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') close(); });   // typing here never fires the site's shortcuts
+  addEventListener('keydown', e => { if (!wrap.hidden && e.key === 'Escape') close(); });
+  backB.addEventListener('click', () => show(at - 1, -1));
+  // choices: tap to pick; on a one-answer step, picking moves on by itself
+  form.querySelectorAll('.chips').forEach(g => g.addEventListener('click', e => {
+    const c = e.target.closest('.chip'); if (!c) return;
+    if (g.dataset.one) g.querySelectorAll('.chip').forEach(o => { if (o !== c) o.setAttribute('aria-pressed', 'false'); });
+    const on = c.getAttribute('aria-pressed') !== 'true'; c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    steps[at].querySelector('.err')?.classList.remove('on');
+  }));
+  const picked = k => [...form.querySelectorAll(`[data-multi="${k}"] .chip[aria-pressed=true], [data-one="${k}"] .chip[aria-pressed=true]`)].map(c => c.textContent);
+  $('#bDesc').addEventListener('input', e => { $('.cnt span').textContent = e.target.value.length; });
+  form.querySelectorAll('input, textarea').forEach(i => i.addEventListener('input', () => { const f = i.closest('[data-f]'); f && f.classList.remove('bad'); }));
+  const data = () => ({ nome: $('#bNome').value.trim(), email: '', tipos: picked('tipos'), para: picked('para')[0] || '', prazo: picked('prazo')[0] || '', verba: picked('verba')[0] || '', desc: $('#bDesc').value.trim(), site: form.site.value });
+  // what each step needs before moving on (steps 2–4 are optional)
+  function ok(i, d) {
+    const k = steps[i].dataset.s, bad = [];
+    if (k === 'tipos' && !d.tipos.length) { steps[i].querySelector('.err').classList.add('on'); return false; }
+    if (k === 'desc' && d.desc.length < 10) bad.push('desc');
+    if (k === 'quem' && !d.nome) bad.push('nome');
+    bad.forEach(f => form.querySelector(`[data-f="${f}"]`).classList.add('bad'));
+    if (bad.length) { const i2 = form.querySelector(`[data-f="${bad[0]}"]`).querySelector('input, textarea'); i2 && i2.focus({ preventScroll: true }); }
+    return !bad.length;
+  }
+  function done() {
+    card.classList.add('sent'); wrap.querySelector('.brief-in').scrollTop = 0; try { wrap.querySelector('.ok').focus({ preventScroll: true }); } catch (e) {}
+    try { window.VHS && VHS.attach(stampA); stampA.currentTime = 0; stampA.play().catch(() => {}); } catch (e) {}
+    window.cheerBugs && cheerBugs();   // the little guys are happy about it too
+  }
+  form.addEventListener('submit', e => {
+    e.preventDefault(); const d = data();
+    if (!ok(at, d)) return;
+    if (at < steps.length - 1) show(at + 1);   // Enter or "Continuar": next step (the last one sends with its own buttons)
+  });
+  const ZAP = '5544984091244';
+  // the message reads like a note written by hand: one flowing text, joined by connectives
+  const NEED = { 'Ilustração': 'uma ilustração', 'Identidade visual': 'uma identidade visual', 'Logo': 'um logo', 'Posts para redes sociais': 'posts para redes sociais', 'Thumbnail': 'uma thumbnail', 'Estampa / produto': 'uma estampa para produto', 'Outro': 'um outro tipo de projeto' };
+  const FOR = { 'Uso pessoal': 'para uso pessoal', 'Minha marca / empresa': 'para a minha marca/empresa', 'Agência / cliente': 'para um cliente da minha agência' };
+  const WHEN = { 'Sem pressa': 'não tenho pressa', 'Até 1 mês': 'preciso que fique pronto em até 1 mês', 'Até 2 semanas': 'preciso que fique pronto em até 2 semanas', 'Urgente': 'é um projeto urgente' };
+  const MONEY = { 'Até R$ 500': 'pretendo investir até R$ 500', 'R$ 500 a 1.500': 'pretendo investir entre R$ 500 e R$ 1.500', 'R$ 1.500 a 5.000': 'pretendo investir entre R$ 1.500 e R$ 5.000', 'Acima de R$ 5.000': 'pretendo investir acima de R$ 5.000', 'Ainda não sei': 'ainda não defini quanto investir' };
+  const list = a => a.length < 2 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1];
+  function asText(d) {
+    const need = list(d.tipos.map(t => NEED[t] || t.toLowerCase()));
+    let p1 = `Estou precisando de ${need}${d.para ? ', ' + FOR[d.para] : ''}.`;
+    const w = d.prazo && WHEN[d.prazo], m = d.verba && MONEY[d.verba];
+    if (w && m) p1 += ` Quanto ao prazo, ${w} e, em relação ao investimento, ${m}.`;
+    else if (w) p1 += ` Quanto ao prazo, ${w}.`;
+    else if (m) p1 += ` Em relação ao investimento, ${m}.`;
+    const desc = d.desc.replace(/\s+$/, '');
+    return `Olá, Rafael! Tudo bem? Me chamo ${d.nome} e cheguei até você pelo seu site.\n\n${p1}\n\nPara te dar mais contexto sobre o projeto: ${desc}${/[.!?…]$/.test(desc) ? '' : '.'}\n\nFico no aguardo da sua proposta. Desde já, agradeço!`;
+  }
+  form.querySelectorAll('.vbtn').forEach(btn => btn.addEventListener('click', () => {
+    const d = data();
+    for (let i = 0; i < steps.length - 1; i++) if (!ok(i, d)) return show(i, -1);   // anything missing on the way gets shown first
+    if (!d.nome) { form.querySelector('[data-f="nome"]').classList.add('bad'); $('#bNome').focus({ preventScroll: true }); return; }   // only the name is needed here
+    const txt = asText(d), zap = btn.dataset.via === 'zap';
+    const url = zap ? `https://wa.me/${ZAP}?text=${encodeURIComponent(txt)}` : `mailto:raffpsart@gmail.com?subject=${encodeURIComponent('Briefing · ' + d.nome)}&body=${encodeURIComponent(txt)}`;
+    if (zap) { const l = document.createElement('a'); l.href = url; l.target = '_blank'; l.rel = 'noopener'; document.body.appendChild(l); l.click(); l.remove(); }   // a new tab (or the app, on a phone); the site stays open
+    else location.href = url;
+    wrap.querySelector('.done p').textContent = zap ? 'Abri o WhatsApp com o briefing já escrito. É só enviar a mensagem por lá!' : 'Abri o seu e-mail com o briefing já escrito. É só enviar por lá!';
+    done(); form.reset(); form.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', 'false')); $('.cnt span').textContent = '0'; show(0);
+  }));
+  form.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', 'false'));
+}
+</script>
+
 </body>
 </html>

@@ -180,6 +180,7 @@ html.lite .mark-btn.pop{animation:mpop-lite .45s cubic-bezier(.3,1.7,.5,1)}@keyf
   /* contact, link-in-bio style: a stack of big buttons, same width, label centred, icon on the left */
   .box{min-height:196px!important;padding:14px 76px 100px 96px!important;justify-content:center;text-align:center}   /* taller: the three tags sit inside its lower part */
   .box .ic{position:absolute;left:24px;top:20px;margin-top:0;width:68px!important;height:68px!important}
+  .notif{width:44px;height:44px;top:-18px;right:6px;border-width:5px}.notif::after{border-width:5px;inset:-5px}
   .box b{flex:none!important;font-size:31px!important;white-space:nowrap;margin-left:22px}
   .act .box{margin-bottom:20px!important}
   .links{gap:20px!important;top:0!important}
@@ -208,6 +209,7 @@ html.lite .mark-btn.pop{animation:mpop-lite .45s cubic-bezier(.3,1.7,.5,1)}@keyf
     <div class="box">
       <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#10294a" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg></span>
       <b id="addr">Quero um orçamento</b>
+      <span class="notif" aria-hidden="true"></span>
       <span class="tag t1">✶ orçamentos ✶</span><span class="tag t2">✶ projetos ✶</span><span class="tag t3">✶ encomendas ✶</span>
     </div>
   </a>
@@ -215,6 +217,25 @@ html.lite .mark-btn.pop{animation:mpop-lite .45s cubic-bezier(.3,1.7,.5,1)}@keyf
 <style>
 .links{position:relative;top:-26px;display:grid;gap:12px;margin:0;padding:0;list-style:none}   /* starts a little higher, closer to the contact button */
 .links li{position:relative;z-index:1}
+/* WhatsApp: a small round button floating in a corner, always at hand */
+.zapfab{position:fixed;left:18px;bottom:58px;z-index:45;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#25d366;border:3px solid #10294a;filter:url(#boil-soft);transition:scale .15s}
+.zapfab svg{width:30px;height:30px}
+.zapfab:hover{scale:1.08}.zapfab:active{scale:.94}
+@media (max-width:639px){.zapfab{left:auto;right:12px;bottom:7px;width:52px;height:52px;border-color:#f6f3ee;box-shadow:none}.zapfab svg{width:30px;height:30px}}   /* phones: inside the blue bar, at its right end */
+html.nuked .zapfab{display:none}
+/* a little red notification on "Quero um orçamento", bouncing every few seconds until the briefing is opened */
+.notif{position:absolute;top:-10px;right:-9px;z-index:3;width:24px;height:24px;border:3px solid #10294a;border-radius:50%;background:#e3122b;animation:notif 2.6s ease-in-out infinite;pointer-events:none}
+.notif::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:3px solid #e3122b;animation:notifring 2.6s ease-out infinite}
+@keyframes notif{0%,62%,100%{transform:scale(1) rotate(0)}66%{transform:scale(1.28) rotate(-14deg)}72%{transform:scale(1.1) rotate(12deg)}78%{transform:scale(1.2) rotate(-8deg)}84%{transform:scale(1) rotate(0)}}
+@keyframes notifring{0%,60%{transform:scale(1);opacity:0}64%{opacity:.9}100%{transform:scale(2.3);opacity:0}}
+html.briefed .notif{display:none}
+/* the whole button joins in: a little jump and wiggle in time with the dot, then rests */
+.mail{animation:askme 2.6s ease-in-out infinite;transform-origin:50% 60%}
+.mail .box .ic{animation:askic 2.6s ease-in-out infinite}
+@keyframes askme{0%,62%,100%{transform:none}66%{transform:translateY(-6px) scale(1.035) rotate(-1.2deg)}72%{transform:translateY(-2px) scale(1.02) rotate(1deg)}78%{transform:translateY(-4px) scale(1.03) rotate(-.6deg)}86%{transform:none}}
+@keyframes askic{0%,62%,100%{transform:none}66%{transform:rotate(-14deg) scale(1.15)}72%{transform:rotate(10deg) scale(1.08)}78%{transform:rotate(-6deg) scale(1.1)}86%{transform:none}}
+.mail:hover,html.briefed .mail,html.briefed .mail .box .ic{animation:none}
+@media (prefers-reduced-motion:reduce){.notif,.notif::after,.mail,.mail .box .ic{animation:none}}
 .links a{position:relative;isolation:isolate;display:flex;align-items:center;gap:18px;min-height:60px;padding:8px 20px;text-decoration:none;color:var(--ink);background:#cec8ba;border-radius:20px;transition:background .2s,transform .2s}
 .links a::before{content:"";position:absolute;inset:0;z-index:-1;border:3px solid var(--ink);border-radius:20px;filter:url(#rough)}
 .links a:hover{background:#d9d4c8;transform:translateY(-2px)}
@@ -302,6 +323,9 @@ html.dark .smoke{background:radial-gradient(closest-side,#5d6575cc,#4a5263 45%,#
 html.dark .nuke-rst{color:#ece5d6}
 html:not(.nuked) .nuke-rst svg{stroke-width:3;filter:url(#boil) drop-shadow(0 0 6px var(--paper)) drop-shadow(0 0 3px var(--paper))}   /* over the page it keeps a soft paper halo so it reads, nothing more */
 .nuke-rst svg{width:46px;height:46px}
+html.lite .nuke-rst{isolation:isolate}
+html.lite .nuke-rst::before{content:"";position:absolute;inset:0;z-index:-1;background:#fff;border:3px solid #0d2c3f;border-radius:18px;box-shadow:0 4px 0 #0d2c3f;filter:url(#boil-soft)}   /* phones: a white square around it, easy to spot and tap */
+html.lite .nuke-rst{color:#0d2c3f!important}html.lite .nuke-rst svg{filter:url(#boil)!important}
 .nuke-rst:hover{background:#0d2c3f14;scale:1.08}
 @keyframes nrin{from{scale:.3;opacity:0}}
 .megaflash{position:fixed;inset:0;z-index:90;pointer-events:none;background:#fff;animation:mf 2.8s ease-out forwards}
@@ -316,6 +340,7 @@ html.drawing,html.drawing *{cursor:url("img/cur-pencil.png") 1 31,crosshair;curs
 </style>
 <div id="glow" aria-hidden="true"></div><div id="waves" aria-hidden="true"></div><div id="fx" aria-hidden="true"></div><canvas id="pad" aria-hidden="true"></canvas><canvas id="dust" aria-hidden="true"></canvas>
 <button class="ico shot" id="shot" type="button" aria-label="Print da tela" title="print: salvar uma imagem da tela"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/></svg></button>
+<a class="zapfab" href="https://wa.me/5544984091244?text=Ol%C3%A1%2C%20Rafael!%20Vim%20pelo%20seu%20site%20e%20queria%20conversar%20sobre%20um%20projeto%20%3A)" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp" title="chamar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.4c.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg></a>
 <button class="ico cur" id="cur" type="button" aria-label="Curiosidades" title="curiosidades"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0012 3z"/></svg></button>
 <button class="ico pip" id="pip" type="button" aria-label="Pipeta" title="pipeta: pegar cor do site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5l5 5"/><path d="M17 2.5a2.1 2.1 0 013 3L17.5 8 16 6.5"/><path d="M15.5 7.5L6 17l-2 1 1-2 9.5-9.5"/></svg><span class="sw" aria-hidden="true" hidden></span></button>
 <button class="ico rst" id="rst" type="button" aria-label="Reiniciar" title="reiniciar: tudo no lugar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 109-9 9.5 9.5 0 00-6.5 2.7L3 8"/><path d="M3 3v5h5"/></svg></button>
@@ -797,16 +822,24 @@ window.VHS = (() => {
     clearTimeout(cubeStop); clearInterval(cubeFade);
     cubeStop = setTimeout(() => { cubeFade = setInterval(() => { cubeA.volume = Math.max(0, cubeA.volume - .09); if (cubeA.volume <= 0) { clearInterval(cubeFade); cubeA.pause(); cubeA.volume = .45; } }, 16); }, Math.max(0, at));
   }
+  // held star: spins steadily like a record, one full turn per bar of "cube" (4 beats, ≈139 bpm, following the speed it was given)
+  const BEAT = 60 / 139.2;
+  function beatSpin(el) {
+    const a = el.getAnimations().find(x => x.animationName === 'spin'); if (!a) return;
+    const turn = 4 * BEAT / (cubeA.playbackRate || 1);   // seconds per turn
+    a.play(); a.updatePlaybackRate(14 / turn);          // the normal turn takes 14 s
+  }
+  function beatStop(el) { const a = el.getAnimations().find(x => x.animationName === 'spin'); if (a) a.updatePlaybackRate(1); }
   const spinRate = (el, r) => { try { el.getAnimations().forEach(a => { if (a.animationName === 'spin') a.updatePlaybackRate(r); }); } catch (err) {} };   // changes speed without jumping
   document.querySelectorAll('.st').forEach(el => {
     el.addEventListener('pointerdown', e => {
       if (e.button) return;
       clearTimeout(cubeStop); clearInterval(cubeFade); cubeA.volume = .45; cubeA.held = false;
       try { VHS.attach(cubeA); cubeA.preservesPitch = cubeA.mozPreservesPitch = cubeA.webkitPreservesPitch = false; cubeA.playbackRate = .75 + Math.random() * .6; cubeA.loop = true; cubeA.currentTime = 0;   /* loops for as long as the star is held */ cubeA.play().catch(() => {}); } catch (err) {}   // a different pitch every time
-      spinRate(el, .25);   // held: it turns slowly
+      beatSpin(el);   // held: it spins like a record, in time with the music
       cubeA.t0 = performance.now(); clearTimeout(cubeHold); cubeHold = setTimeout(() => { cubeA.held = true; }, 200);   // held: it keeps playing until let go
     });
-    const up = () => { spinRate(el, 1); clearTimeout(cubeHold); if (cubeA.t0) cubeOff(cubeA.held ? 0 : 200 - (performance.now() - cubeA.t0)); cubeA.t0 = 0; };   // let go: the sound stops (a quick click still gets its 0.2 s)
+    const up = () => { beatStop(el); spinRate(el, 1); clearTimeout(cubeHold); if (cubeA.t0) cubeOff(cubeA.held ? 0 : 200 - (performance.now() - cubeA.t0)); cubeA.t0 = 0; };   // let go: the sound stops (a quick click still gets its 0.2 s)
     el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); el.addEventListener('lostpointercapture', up);
   });
   document.querySelectorAll('.st').forEach(el => el.addEventListener('click', e => {
@@ -967,7 +1000,7 @@ window.VHS = (() => {
     let sx = 0, sy = 0, ox = 0, oy = 0, id = null, moved = false, tx = 0, ty = 0;
     el._set = (x, y) => { tx = x; ty = y; el.style.transition = 'none'; el.style.translate = x + 'px ' + y + 'px'; requestAnimationFrame(() => { el.style.transition = ''; }); };
     el._pos = () => [tx, ty];
-    el._reset = () => { tx = ty = 0; el.getAnimations().forEach(a => a.cancel()); el.style.transition = 'none'; el.style.translate = ''; requestAnimationFrame(() => { el.style.transition = ''; }); };
+    el._reset = () => { tx = ty = 0; el.getAnimations().forEach(a => { if (a.animationName) { a.updatePlaybackRate(1); if (a.playState === 'paused') a.play(); } else a.cancel(); });   /* stop the push-around effects, keep CSS loops like the stars' spin */ el.style.transition = 'none'; el.style.translate = ''; requestAnimationFrame(() => { el.style.transition = ''; }); };
     // the link only works while it is not being dragged: href is parked during a hold
     const park = () => { if (!link) return; clearTimeout(link._t); if (link.hasAttribute('href')) { link.dataset.href = link.getAttribute('href'); link.removeAttribute('href'); } };
     const unpark = () => { if (link && link.dataset.href && !link.querySelector('.held') && !link.classList.contains('held')) { link.setAttribute('href', link.dataset.href); delete link.dataset.href; } };
@@ -2585,15 +2618,18 @@ html.dark .cm-crumb{border-color:#f3ecdf}
 .brief input[type=text],.brief input[type=email],.brief textarea{display:block;width:100%;box-sizing:border-box;padding:11px 14px;border:2.5px solid var(--ink);border-radius:14px;background:#fff;color:#10294a;font:500 15px/1.35 Poppins,sans-serif;outline:0}
 .brief input:focus,.brief textarea:focus{box-shadow:0 0 0 3px #ffd600}
 .brief textarea{min-height:120px;resize:vertical}
-.brief .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}   /* even columns, every option the same width */
-.brief .chips[data-multi]{grid-template-columns:repeat(3,minmax(0,1fr))}
-.brief .chips[data-one] .chip:last-child:nth-child(odd){grid-column:1/-1}   /* an odd one out spans the row, so nothing hangs to one side */
-.brief .chips[data-multi] .chip:last-child:nth-child(3n+1){grid-column:1/-1}
-.brief .chip{display:flex;align-items:center;justify-content:center;min-height:46px;padding:9px 12px;border:2.5px solid var(--ink);border-radius:999px;background:none;color:var(--ink);font:600 14px/1.15 Poppins,sans-serif;text-align:center;cursor:pointer;transition:background .15s,transform .15s}
+.brief .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:54px;gap:9px}   /* even columns, every option the same width */
+.brief .chips[data-multi]{grid-template-columns:repeat(6,minmax(0,1fr))}
+.brief .chips[data-multi] .chip{grid-column:span 2}
+.brief .chips[data-multi] .chip.star{grid-column:1/-1}
+.brief .chips[data-multi] .chip:not(.star):nth-last-child(-n+2){grid-column:span 3}   /* 1 across, then 3 + 2: every row filled edge to edge */
+.brief .chips[data-one]:not(:has(.star)) .chip:last-child:nth-child(odd){grid-column:1/-1}   /* an odd one out spans the row, so nothing hangs to one side */
+.brief .chip{display:flex;align-items:center;justify-content:center;height:100%;min-height:0;padding:9px 12px;border:2.5px solid var(--ink);border-radius:999px;background:none;color:var(--ink);font:600 14px/1.15 Poppins,sans-serif;text-align:center;cursor:pointer;transition:background .15s,transform .15s}
 /* the scribble on the words too, like the rest of the site */
 .brief h2,.brief .kick,.brief .lead,.brief label.t,.brief .chip,.brief .back,.brief .go,.brief .err,.brief .cnt,.brief .done p{filter:url(#boil-soft)}
 .brief .chip:hover{transform:translateY(-1px)}
 .brief .chip[aria-pressed=true]{background:#f2136a;border-color:#f2136a;color:#fff}
+.brief .chip.star{grid-column:1/-1}   /* the main choice: first, across the whole row, same look as the others */
 .brief .cnt{margin-top:4px;text-align:right;font:600 11px/1 Poppins,sans-serif;opacity:.55}
 .brief .err{display:none;margin:8px 0 0;color:#e3122b;font:600 12.5px/1.3 Poppins,sans-serif}
 .brief .bad .err,.brief .err.on{display:block}
@@ -2624,7 +2660,7 @@ html.dark .cm-crumb{border-color:#f3ecdf}
 .brief.sent form{display:none}.brief.sent .done{display:block}
 html.dark .brief input[type=text],html.dark .brief input[type=email],html.dark .brief textarea{background:#1c2b44;color:#f3ecdf}
 html.dark .brief .go{color:#10294a}
-@media (max-width:639px){.brief .chips[data-multi]{grid-template-columns:repeat(2,minmax(0,1fr))}.brief .chips[data-multi] .chip:last-child:nth-child(3n+1){grid-column:auto}.brief .chips[data-multi] .chip:last-child:nth-child(odd){grid-column:1/-1}.brief-wrap{padding:10px;align-items:end}.brief{max-height:90vh}.brief-in{padding:20px 18px 18px}.brief h2{font-size:22px}.brief input[type=text],.brief input[type=email],.brief textarea{font-size:16px}}
+@media (max-width:639px){.brief .chips[data-multi]{grid-template-columns:repeat(2,minmax(0,1fr))}.brief .chips[data-multi] .chip,.brief .chips[data-multi] .chip:not(.star):nth-last-child(-n+2){grid-column:auto}.brief .chips[data-multi] .chip.star,.brief .chips[data-multi] .chip:not(.star):last-child{grid-column:1/-1}.brief-wrap{padding:10px;align-items:end}.brief{max-height:90vh}.brief-in{padding:20px 18px 18px}.brief h2{font-size:22px}.brief input[type=text],.brief input[type=email],.brief textarea{font-size:16px}}
 @media (prefers-reduced-motion:reduce){.brief::before,.brief h2,.brief .kick,.brief .lead,.brief label.t,.brief .chip,.brief .back,.brief .go,.brief .err,.brief .cnt,.brief .done p{filter:none}}
 </style>
 <div class="brief-wrap" id="briefWrap" hidden>
@@ -2636,20 +2672,23 @@ html.dark .brief .go{color:#10294a}
         <section class="step" data-s="tipos">
           <p class="kick">PASSO 1 DE 6</p><h2 id="briefT">Bora criar junto<span>?</span></h2>
           <p class="lead">O que você precisa? Pode marcar mais de um.</p>
-          <div class="chips" data-multi="tipos"><button type="button" class="chip">Ilustração</button><button type="button" class="chip">Identidade visual</button><button type="button" class="chip">Logo</button><button type="button" class="chip">Posts para redes sociais</button><button type="button" class="chip">Thumbnail</button><button type="button" class="chip">Estampa / produto</button><button type="button" class="chip">Outro</button></div>
+          <div class="chips" data-multi="tipos"><button type="button" class="chip star">Ilustração</button><button type="button" class="chip">Identidade visual</button><button type="button" class="chip">Logo</button><button type="button" class="chip">Posts para redes sociais</button><button type="button" class="chip">Thumbnail</button><button type="button" class="chip">Outro</button></div>
           <p class="err">Escolhe pelo menos uma opção.</p>
         </section>
         <section class="step" data-s="para">
           <p class="kick">PASSO 2 DE 6</p><h2>É para quem<span>?</span></h2><p class="lead">Escolha uma opção.</p>
-          <div class="chips" data-one="para"><button type="button" class="chip">Uso pessoal</button><button type="button" class="chip">Minha marca / empresa</button><button type="button" class="chip">Agência / cliente</button></div>
+          <div class="chips" data-one="para"><button type="button" class="chip star">Minha marca / empresa</button><button type="button" class="chip">Uso pessoal</button><button type="button" class="chip">Agência / cliente</button></div>
+          <p class="err">Escolhe uma opção pra continuar.</p>
         </section>
         <section class="step" data-s="prazo">
           <p class="kick">PASSO 3 DE 6</p><h2>Pra quando<span>?</span></h2><p class="lead">Escolha uma opção.</p>
-          <div class="chips" data-one="prazo"><button type="button" class="chip">Sem pressa</button><button type="button" class="chip">Até 1 mês</button><button type="button" class="chip">Até 2 semanas</button><button type="button" class="chip">Urgente</button></div>
+          <div class="chips" data-one="prazo"><button type="button" class="chip">Urgente</button><button type="button" class="chip">Até 2 semanas</button><button type="button" class="chip">Até 1 mês</button><button type="button" class="chip">Sem pressa</button></div>
+          <p class="err">Escolhe um prazo pra continuar.</p>
         </section>
         <section class="step" data-s="verba">
           <p class="kick">PASSO 4 DE 6</p><h2>Quanto pretende investir<span>?</span></h2><p class="lead">Só pra eu montar uma proposta que faça sentido pra você.</p>
           <div class="chips" data-one="verba"><button type="button" class="chip">Até R$ 500</button><button type="button" class="chip">R$ 500 a 1.500</button><button type="button" class="chip">R$ 1.500 a 5.000</button><button type="button" class="chip">Acima de R$ 5.000</button><button type="button" class="chip">Ainda não sei</button></div>
+          <p class="err">Escolhe uma faixa pra continuar.</p>
         </section>
         <section class="step" data-s="desc">
           <p class="kick">PASSO 5 DE 6</p><h2>Conta do projeto<span>!</span></h2><p class="lead">O que é, onde vai ser usado, o estilo que você imagina, referências…</p>
@@ -2668,14 +2707,22 @@ html.dark .brief .go{color:#10294a}
   </div>
 </div>
 <script>
+// WhatsApp circle: a short message tone as it opens
+{ const z = document.querySelector('.zapfab'), a = new Audio('snd/sms.mp3'); a.preload = 'auto'; a.volume = .55; a._bug = true;
+  z && z.addEventListener('click', () => { try { window.VHS && VHS.attach(a); a.currentTime = 0; a.play().catch(() => {}); } catch (e) {} }); }
+</script>
+<script>
 // briefing in 6 short steps: what → for whom → when → budget → about it → name & e-mail.
 // At the end it is sent by WhatsApp or by e-mail, already written, from the visitor's own app.
 {
-  const wrap = document.getElementById('briefWrap'), card = wrap.querySelector('.brief'), form = wrap.querySelector('form'), mail = document.getElementById('mail');
+  const root0 = document.documentElement, wrap = document.getElementById('briefWrap'), card = wrap.querySelector('.brief'), form = wrap.querySelector('form'), mail = document.getElementById('mail');
   const $ = s => form.querySelector(s), steps = [...form.querySelectorAll('.step')], dots = [...form.querySelectorAll('.bar i')];
   const go = form.querySelector('.go'), backB = form.querySelector('.back');
   let back = null, at = 0;
-  const stampA = new Audio('snd/stamp.mp3'); stampA.preload = 'none'; stampA.volume = .55; stampA._bug = true;
+  // sounds along the way, the same family as the comments; the end rings the till
+  const snd = (f, v, n = 2) => { const pool = Array.from({ length: n }, () => { const a = new Audio(f); a.preload = 'auto'; a.volume = v; a._bug = true; return a; }); pool.i = 0; return pool; };
+  const sPick = snd('snd/peta.mp3', .45, 3), sUnpick = snd('snd/peta-rev.mp3', .45), sNext = snd('snd/factclick.mp3', .55), sBack = snd('snd/peta-rev.mp3', .4), sKey = snd('snd/key.mp3', .42, 5), sChirp = snd('snd/chirp.mp3', .5), sOpen = snd('snd/click.mp3', .5), sCash = snd('snd/kaching.mp3', .6, 1);
+  const sfx = (pool, r = 1) => { try { const a = pool[pool.i++ % pool.length]; window.VHS && VHS.attach(a); a.preservesPitch = a.mozPreservesPitch = a.webkitPreservesPitch = false; a.playbackRate = r; a.currentTime = 0; a.play().catch(() => {}); } catch (e) {} };
   const touch = () => matchMedia('(hover:none),(pointer:coarse)').matches;
   function show(i, dir = 1) {
     at = Math.max(0, Math.min(steps.length - 1, i));
@@ -2687,7 +2734,8 @@ html.dark .brief .go{color:#10294a}
     const f = steps[at].querySelector('input:not(.hp), textarea'); if (f && !touch()) setTimeout(() => f.focus({ preventScroll: true }), 60);
   }
   function open() {
-    back = document.activeElement; card.classList.remove('sent'); wrap.hidden = false; show(0);
+    root0.classList.add('briefed');   // the badge rests once the briefing has been opened (comes back on the next visit)
+    back = document.activeElement; card.classList.remove('sent'); wrap.hidden = false; show(0); sfx(sOpen);
     try { card.animate({ scale: [.85, 1.03, 1], opacity: [0, 1, 1] }, { duration: 320, easing: 'cubic-bezier(.3,1.5,.5,1)' }); } catch (e) {}
   }
   function close() { wrap.hidden = true; if (back && back.focus) try { back.focus({ preventScroll: true }); } catch (e) {} }
@@ -2695,24 +2743,26 @@ html.dark .brief .go{color:#10294a}
   wrap.querySelector('.x').addEventListener('click', close);
   wrap.querySelector('.ok').addEventListener('click', close);
   wrap.addEventListener('pointerdown', e => { if (e.target === wrap) close(); });
-  wrap.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') close(); });   // typing here never fires the site's shortcuts
+  wrap.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') close();
+    else if (e.target.matches('input, textarea') && e.key && (e.key.length === 1 || e.key === 'Backspace' || e.key === 'Delete')) sfx(sKey, .9 + Math.random() * .25); });   // typing here never fires the site's shortcuts
   addEventListener('keydown', e => { if (!wrap.hidden && e.key === 'Escape') close(); });
-  backB.addEventListener('click', () => show(at - 1, -1));
+  backB.addEventListener('click', () => { sfx(sBack, .95); show(at - 1, -1); });
   // choices: tap to pick; on a one-answer step, picking moves on by itself
   form.querySelectorAll('.chips').forEach(g => g.addEventListener('click', e => {
     const c = e.target.closest('.chip'); if (!c) return;
     if (g.dataset.one) g.querySelectorAll('.chip').forEach(o => { if (o !== c) o.setAttribute('aria-pressed', 'false'); });
     const on = c.getAttribute('aria-pressed') !== 'true'; c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    on ? sfx(sPick, .9 + Math.random() * .25) : sfx(sUnpick, .95);   // the comment stamp (backwards when unpicked)
     steps[at].querySelector('.err')?.classList.remove('on');
   }));
   const picked = k => [...form.querySelectorAll(`[data-multi="${k}"] .chip[aria-pressed=true], [data-one="${k}"] .chip[aria-pressed=true]`)].map(c => c.textContent);
   $('#bDesc').addEventListener('input', e => { $('.cnt span').textContent = e.target.value.length; });
   form.querySelectorAll('input, textarea').forEach(i => i.addEventListener('input', () => { const f = i.closest('[data-f]'); f && f.classList.remove('bad'); }));
   const data = () => ({ nome: $('#bNome').value.trim(), email: '', tipos: picked('tipos'), para: picked('para')[0] || '', prazo: picked('prazo')[0] || '', verba: picked('verba')[0] || '', desc: $('#bDesc').value.trim(), site: form.site.value });
-  // what each step needs before moving on (steps 2–4 are optional)
+  // what each step needs before moving on (all of them are required)
   function ok(i, d) {
     const k = steps[i].dataset.s, bad = [];
-    if (k === 'tipos' && !d.tipos.length) { steps[i].querySelector('.err').classList.add('on'); return false; }
+    if ((k === 'tipos' && !d.tipos.length) || (['para', 'prazo', 'verba'].includes(k) && !d[k])) { steps[i].querySelector('.err').classList.add('on'); return false; }   // every question needs an answer
     if (k === 'desc' && d.desc.length < 10) bad.push('desc');
     if (k === 'quem' && !d.nome) bad.push('nome');
     bad.forEach(f => form.querySelector(`[data-f="${f}"]`).classList.add('bad'));
@@ -2721,13 +2771,13 @@ html.dark .brief .go{color:#10294a}
   }
   function done() {
     card.classList.add('sent'); wrap.querySelector('.brief-in').scrollTop = 0; try { wrap.querySelector('.ok').focus({ preventScroll: true }); } catch (e) {}
-    try { window.VHS && VHS.attach(stampA); stampA.currentTime = 0; stampA.play().catch(() => {}); } catch (e) {}
+    sfx(sCash);   // ka-ching!
     window.cheerBugs && cheerBugs();   // the little guys are happy about it too
   }
   form.addEventListener('submit', e => {
     e.preventDefault(); const d = data();
     if (!ok(at, d)) return;
-    if (at < steps.length - 1) show(at + 1);   // Enter or "Continuar": next step (the last one sends with its own buttons)
+    if (at < steps.length - 1) { sfx(sNext, .96 + Math.random() * .08); show(at + 1); if (at === steps.length - 1) sfx(sChirp, .8 + Math.random() * .5); }   // Enter or "Continuar"; the last step chirps
   });
   const ZAP = '5544984091244';
   // the message reads like a note written by hand: one flowing text, joined by connectives

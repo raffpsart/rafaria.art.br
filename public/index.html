@@ -33,6 +33,11 @@ a,button{color:inherit;cursor:url("img/cur-hand.png") 12 1,pointer;cursor:image-
 .wow{pointer-events:auto}
 .tap,.st{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-drag:none}
 .sp{right:-16px;bottom:30px;width:74px;z-index:2}@media(min-width:640px){.sp{right:-20px;bottom:56px;width:96px}}
+
+/* nothing is selectable, copyable or draggable, except where people type */
+html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,[contenteditable]{-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important}
+img,a{-webkit-user-drag:none}
 </style>
 <style>
 html.dark{--paper:#0e1a2c;--grid:#1d4f57;--ink:#f3ecdf;color-scheme:dark}
@@ -223,6 +228,7 @@ html.lite .mark-btn.pop{animation:mpop-lite .45s cubic-bezier(.3,1.7,.5,1)}@keyf
 .zapfab:hover{scale:1.08}.zapfab:active{scale:.94}
 @media (max-width:639px){.zapfab{left:auto;right:12px;bottom:7px;width:52px;height:52px;border-color:#f6f3ee;box-shadow:none}.zapfab svg{width:30px;height:30px}}   /* phones: inside the blue bar, at its right end */
 html.nuked .zapfab{display:none}
+
 /* a little red notification on "Quero um orçamento", bouncing every few seconds until the briefing is opened */
 .notif{position:absolute;top:-10px;right:-9px;z-index:3;width:24px;height:24px;border:3px solid #10294a;border-radius:50%;background:#e3122b;animation:notif 2.6s ease-in-out infinite;pointer-events:none}
 .notif::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:3px solid #e3122b;animation:notifring 2.6s ease-out infinite}
@@ -253,6 +259,7 @@ html.briefed .notif{display:none}
   <ul class="links">
     <li><a href="https://www.behance.net/rafaeldefaria" target="_blank" rel="noopener"><span class="ic be">Bē</span><em>Meu portfólio</em></a></li>
     <li><a href="https://instagram.com/rafaria.art" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#4a35d6" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="#4a35d6" stroke="none"/></svg></span><em>Instagram</em></a></li>
+    <li><a href="#trabalhos" id="galBtn"><em>Conheça meus melhores trabalhos</em><svg class="gar" viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h34M26 3l10 9-10 9"/></svg></a></li>
   </ul>
 </div>
 </main>
@@ -863,6 +870,8 @@ window.VHS = (() => {
   // background track: bitcrushed loop, very quiet, through the VHS chain
   const btn = document.getElementById('mus');
   let on = true; try { on = localStorage.getItem('rf-music') !== '0'; } catch (e) {}
+  let ducked = false;   /* the gallery plays its own song: the main track rests meanwhile */
+  window.bgMusic = { on: () => on, duck(v) { ducked = !!v; fade(); } };
   let ac = null, bus = null, el = null, fullG = null, darkG = null, gt = 0;
   const root = document.documentElement;
   function mode(now) {
@@ -928,7 +937,7 @@ window.VHS = (() => {
   }
   function fade() {
     if (!bus) return;
-    const t = ac.currentTime; bus.gain.cancelScheduledValues(t); bus.gain.setValueAtTime(bus.gain.value, t); bus.gain.linearRampToValueAtTime(on ? .065 : 0, t + 1.2);
+    const t = ac.currentTime; bus.gain.cancelScheduledValues(t); bus.gain.setValueAtTime(bus.gain.value, t); bus.gain.linearRampToValueAtTime(on && !ducked ? .065 : 0, t + 1.2);
     if (on && el.paused) { const p = el.play(); if (p) p.catch(() => {}); }
   }
   const sync = () => btn.setAttribute('aria-pressed', on);
@@ -963,6 +972,7 @@ window.VHS = (() => {
     try { localStorage.setItem('rf-music', on ? '1' : '0'); } catch (e) {}
     if (on) start();
     fade();
+    window.galMusic && galMusic.sync();
   });
 }
 </script>
@@ -1189,7 +1199,7 @@ window.VHS = (() => {
     if (v === 0) scratch.t = setTimeout(() => { try { pen.pause(); } catch (e) {} }, 250);
   }
   const W = 7, strokes = []; let cur = null, parts = [], raf = 0, dpr = 1;
-  const busy = '.bug,a,button,img,input,textarea,.brief-wrap,.cm-bub,.cm-pin,.cm-tip,.fact,.ico,.drag,.clr,#pip,.name,.tap,.st,.mus,.clr,.wow,.mark-btn,.tag,.tick';
+  const busy = '.bug,a,button,img,input,textarea,.brief-wrap,.gal,.cm-bub,.cm-pin,.cm-tip,.fact,.ico,.drag,.clr,#pip,.name,.tap,.st,.mus,.clr,.wow,.mark-btn,.tag,.tick';
   function grain(col) {
     const c = document.createElement('canvas'); c.width = c.height = 48; const g = c.getContext('2d');
     g.fillStyle = col; g.globalAlpha = .92; g.fillRect(0, 0, 48, 48);
@@ -2330,7 +2340,7 @@ html.dark .cm-crumb{border-color:#f3ecdf}
   const ago = t => { const m = Math.max(0, Math.floor((Date.now() - t) / 60000)); return m < 1 ? 'agora mesmo' : m < 60 ? `há ${m} min` : `há ${Math.floor(m / 60)} h`; };
   // where a comment sits: on top of one of the page's objects (the name, the logo, a button...), at the same spot on that object
   // whatever the screen size; anywhere else, at the same spot of the page. Objects that were dragged or blown away don't drag comments along.
-  const ANCH = { name: '#name', logo: '.mark-btn', wow: '.wow', pill: '.pill', cta: '.cta', box: '.box', port: '.links li:nth-child(1) a', insta: '.links li:nth-child(2) a' };
+  const ANCH = { name: '#name', logo: '.mark-btn', wow: '.wow', pill: '.pill', cta: '.cta', box: '.box', port: '.links li:nth-child(1) a', insta: '.links li:nth-child(2) a', gal: '.links li:nth-child(3) a' };
   const baseRect = el => { const r = el.getBoundingClientRect(); const [tx, ty] = el._pos ? el._pos() : [0, 0]; return { left: r.left - tx, top: r.top - ty, width: r.width || 1, height: r.height || 1 }; };
   const toPos = (x, y) => {
     let best = null;
@@ -2811,5 +2821,246 @@ html.dark .brief .go{color:#10294a}
 }
 </script>
 
+
+<style>
+/* ---------- gallery: "Conheça meus melhores trabalhos" ---------- */
+.gal{position:fixed;inset:0;z-index:250;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;color:var(--ink);background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px;background-position:-1px -1px;background-attachment:local}
+.gal[hidden]{display:none}
+.gal-in{width:min(1000px,100%);margin:0 auto;padding:40px 24px 70px 96px;box-sizing:border-box}
+.gal-back{position:fixed;left:14px;top:14px;z-index:2;display:grid;place-items:center;width:52px;height:52px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+.gal-back svg{width:46px;height:46px;filter:url(#rough)}
+.gal-back{isolation:isolate}.gal-back::before{content:"";position:absolute;inset:-4px;z-index:-1;border-radius:50%;background:var(--bk,#ffd600);transform:scale(0);transition:transform .3s cubic-bezier(.3,1.6,.5,1);filter:url(#rough)}
+.gal-back:hover::before,.gal-back:focus-visible::before{transform:scale(1)}
+.gal-back:hover{transform:translateX(-3px) rotate(-8deg) scale(1.06)}
+.gal .kick{margin:6px 0 4px;font:700 14px/1 'Pixelify Sans',Poppins,sans-serif;letter-spacing:.6px;color:var(--pink)}
+.gal h2{margin:0 0 6px;font:800 clamp(30px,5vw,46px)/1.05 Poppins,sans-serif;letter-spacing:-1.2px}
+.gal h2 span{color:var(--pink)}
+.gal .lead{margin:0 0 28px;font:500 15px/1.45 Poppins,sans-serif;opacity:.75}
+.gal h3{margin:54px 0 16px;font:700 22px/1.1 Poppins,sans-serif;letter-spacing:-.4px}
+.gal h3 small{font:600 13px/1 'Pixelify Sans',Poppins,sans-serif;opacity:.6;margin-left:8px;letter-spacing:0}
+.gal .kick,.gal h2,.gal .lead,.gal h3,.g-card b,.g-card i,.g-fan figcaption{filter:url(#boil-soft)}
+.g-top{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:26px}
+.g-card{position:relative;display:block;text-decoration:none;color:var(--ink);isolation:isolate;transition:transform .25s}
+.g-card .im{position:relative;aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:#cec8ba}
+.g-card .im::after,.g-fan .im::after{content:"";position:absolute;inset:0;border:3px solid var(--ink);border-radius:inherit;filter:url(#rough);pointer-events:none}
+.g-card img,.g-fan img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.g-card:hover{transform:translateY(-4px) rotate(-.6deg)}
+.g-card:hover img{transform:scale(1.05)}
+.g-card b{display:block;margin:12px 4px 0;font:700 17px/1.2 Poppins,sans-serif}
+.g-card i{display:block;margin:2px 4px 0;font:600 13px/1.2 'Pixelify Sans',Poppins,sans-serif;font-style:normal;opacity:.6}
+.g-card .n{position:absolute;left:12px;top:12px;z-index:1;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--yel);color:#10294a;font:700 16px/1 'Pixelify Sans',sans-serif;border:2.5px solid #10294a}
+.g-fans{display:flex;gap:20px;align-items:flex-start}.g-col{flex:1;min-width:0}
+.g-fan{margin:0 0 20px;opacity:0;transform:translateY(26px) rotate(var(--r,0deg));transition:opacity .5s,transform .6s cubic-bezier(.3,1.4,.5,1)}
+.g-fan.in{opacity:1;transform:rotate(var(--r,0deg))}
+.g-fan .im{position:relative;border-radius:16px;overflow:hidden;background:#cec8ba;cursor:zoom-in}
+.g-fan figcaption{margin:8px 4px 0;font:600 14px/1.2 Poppins,sans-serif}
+.g-ph{display:grid;place-items:center;width:100%;height:100%;font:700 15px/1.2 'Pixelify Sans',Poppins,sans-serif;color:#10294a99;text-align:center;padding:12px;box-sizing:border-box;background:repeating-linear-gradient(-45deg,#cec8ba 0 14px,#d9d4c8 14px 28px)}
+.g-more{height:1px}
+.g-soc{display:flex;justify-content:center;gap:16px;margin-top:22px}
+.g-soc a{position:relative;isolation:isolate;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#f6f3ee;text-decoration:none;transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+.g-soc a::before{content:"";position:absolute;inset:0;z-index:-1;border:3px solid #10294a;border-radius:50%;filter:url(#rough)}
+.g-soc svg{width:30px;height:30px;filter:url(#rough)}.g-soc .be{font-size:24px;line-height:1}
+.g-soc a:hover{transform:translateY(-4px) rotate(-8deg) scale(1.08)}
+.g-soc a:nth-child(2):hover{transform:translateY(-4px) rotate(7deg) scale(1.08)}
+.g-btn{display:inline-flex;align-items:center;gap:10px;position:relative;isolation:isolate;margin-top:22px;padding:9px 16px 9px 22px;border-radius:999px;color:var(--ink);text-decoration:none;font:600 16px/1.2 Poppins,sans-serif}
+.g-btn::before{content:"";position:absolute;inset:0;z-index:-1;border:3px solid var(--ink);border-radius:999px;filter:url(#rough)}
+.g-btn svg{width:46px;height:26px;color:var(--pink);filter:url(#rough);transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+.g-btn:hover{background:#10294a12}.g-btn:hover svg{transform:translateX(6px)}
+.gal-in>.g-btn{display:flex;width:fit-content;margin:26px auto 0}
+.g-cv{background:var(--c);color:#fff;font:800 clamp(24px,3.4vw,34px)/1 Poppins,sans-serif;letter-spacing:-.8px;filter:url(#boil-soft)}.g-cv[style*='#ffd600']{color:#10294a}
+.gal-back:focus:not(:focus-visible),.gal:focus{outline:none}
+/* the gallery link: plain text and a big arrow, no grey box */
+#galBtn{width:fit-content;margin-inline:auto;min-height:0!important;padding:7px 14px 7px 22px!important;gap:10px!important;justify-content:center!important;background:none!important;border-radius:999px!important;transform:none}
+#galBtn::after{display:none!important}
+#galBtn::before{display:block!important;border-radius:999px!important;border-width:3px!important}
+#galBtn:hover{background:#10294a12!important}
+#galBtn em{flex:none!important;font:600 16px/1.2 Poppins,sans-serif!important;letter-spacing:-.2px;filter:url(#boil-soft)}
+#galBtn .gar{flex:none;width:58px;height:32px;color:var(--pink);filter:url(#rough);transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+#galBtn:hover .gar,#galBtn:focus-visible .gar{transform:translateX(7px)}
+html.dark #galBtn{background:none!important}
+@media(max-width:639px){#galBtn{padding:9px 16px 9px 26px!important}#galBtn em{font-size:21px!important}#galBtn .gar{width:64px;height:36px}}
+.g-end{margin:40px 0 0;padding-bottom:40px;text-align:center}
+.g-end button{margin-top:14px;padding:12px 22px;border:2.5px solid var(--ink);border-radius:999px;background:none;color:var(--ink);font:600 15px/1 Poppins,sans-serif;cursor:pointer}
+.g-end button:hover{background:var(--ink);color:var(--paper)}
+.g-zoom{position:fixed;inset:0;z-index:3;display:grid;place-items:center;padding:20px;background:#10294acc;cursor:zoom-out}
+.g-zoom[hidden]{display:none}
+.g-zf{position:relative;overflow:hidden;border-radius:12px;border:3px solid #f6f3ee;line-height:0;cursor:zoom-in;touch-action:none}
+.g-zf img{display:block;max-width:calc(100vw - 46px);max-height:calc(100vh - 46px);max-height:calc(100dvh - 46px);width:auto;height:auto;transition:transform .25s ease-out;transform-origin:50% 50%}
+.g-zf.on img{transform:scale(2.4)}.g-zf.on{cursor:zoom-out}
+html.galon,html.galon body{overflow:hidden}
+@media(max-width:639px){
+  .gal-in{padding:92px 18px 60px}
+  .gal-back{left:8px;top:10px}
+  .g-top{grid-template-columns:1fr;gap:26px}
+  .g-fans{gap:14px}.g-fan{margin-bottom:14px}
+  .gal-back{border-radius:50%;background:var(--paper)}
+}
+@media (prefers-reduced-motion:reduce){.g-fan{opacity:1;transform:none}.gal .kick,.gal h2,.gal .lead,.gal h3,.g-card b,.g-card i,.g-fan figcaption,.g-end{filter:none}}
+</style>
+<section class="gal" id="gal" tabindex="-1" hidden aria-label="Meus melhores trabalhos">
+  <button class="gal-back" type="button" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4M10.5 5L3.5 12l7 7"/></svg></button>
+  <div class="gal-in">
+    <p class="kick">PORTFÓLIO</p>
+    <h2>Meus melhores <span>trabalhos</span></h2>
+    <div class="g-top" id="gTop"></div>
+    <a class="g-btn" href="https://www.behance.net/rafaeldefaria" target="_blank" rel="noopener">Ver mais <svg viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h34M26 3l10 9-10 9"/></svg></a>
+    <h3>Artes autorais</h3>
+    <div class="g-fans" id="gFans"></div>
+    <div class="g-more" id="gMore"></div>
+    <div class="g-end" id="gEnd" hidden><a class="g-btn" href="https://instagram.com/rafaria.art" target="_blank" rel="noopener">Ver mais <svg viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h34M26 3l10 9-10 9"/></svg></a>
+      <div class="g-soc">
+        <a href="https://www.behance.net/rafaeldefaria" target="_blank" rel="noopener" aria-label="Behance" title="Behance"><span class="be">Bē</span></a>
+        <a href="https://instagram.com/rafaria.art" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#4a35d6" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="#4a35d6" stroke="none"/></svg></a>
+        <a href="https://wa.me/5544984091244?text=Ol%C3%A1%2C%20Rafael!%20Vim%20pelo%20seu%20site%20e%20queria%20conversar%20sobre%20um%20projeto%20%3A)" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24"><path fill="#1fae55" d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.4c.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg></a>
+        <a href="mailto:raffpsart@gmail.com" aria-label="E-mail" title="raffpsart@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="#10294a" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg></a>
+      </div></div>
+  </div>
+  <div class="g-zoom" id="gZoom" hidden><div class="g-zf"><img alt=""></div></div>
+</section>
+<script>
+{
+  /* ===== EDIT HERE: the 4 Behance highlights (img = file in img/gal/, url = the project link) ===== */
+  const TOP = [
+    { t: 'Thumbnails · canal Mateus505', s: 'Thumbnails', c: '#ffd600', img: 'img/gal/mateus505.webp', url: 'https://www.behance.net/gallery/252727899/Thumbnails-canal-Mateus505' },
+    { t: 'Card Game · Fatos Inúteis: Rock e Seus Escândalos', s: 'Card game', c: '#f2136a', img: 'img/gal/rock.webp', url: 'https://www.behance.net/gallery/228552371/Card-Game-Fatos-Inuteis-Rock-e-Seus-Escandalos' },
+    { t: 'Encantarte · Animação', s: 'Animação', c: '#4a35d6', img: 'img/gal/encantarte.webp', url: 'https://www.behance.net/gallery/253443811/Encantarte-Animacao' },
+    { t: 'Artes no CEU Iguatemi', s: 'Identidade visual', c: '#17a089', img: 'img/gal/ceu.webp', url: 'https://www.behance.net/gallery/239059331/Artes-no-CEU-Iguatemi-Identidade-Visual' },
+  ];
+  /* ===== EDIT HERE: fanarts, in order (img = file in img/gal/, t = caption, h = height/width shape for empty slots) ===== */
+  const FANS = [
+    { t: 'Avatar', img: 'img/gal/avatar.webp', w: 900, h: 1273 },
+    { t: 'O Castelo Animado', img: 'img/gal/castelo-animado.webp', w: 900, h: 1273 },
+    { t: 'Deltarune', img: 'img/gal/deltarune.webp', w: 900, h: 1273 },
+    { t: 'Linkin Park', img: 'img/gal/linkin-park.webp', w: 900, h: 1273 },
+    { t: 'MF DOOM', img: 'img/gal/mf-doom.webp', w: 900, h: 1273 },
+    { t: 'Scott Pilgrim', img: 'img/gal/scott-pilgrim.webp', w: 900, h: 1273 },
+    { t: 'Aranhaverso', img: 'img/gal/spiderverse.webp', w: 900, h: 1273 },
+    { t: 'The Office', img: 'img/gal/the-office.webp', w: 900, h: 1273 },
+    { t: 'X-Men', img: 'img/gal/x-men.webp', w: 900, h: 1273 },
+    { t: 'Crazy Diamond', img: 'img/gal/crazy-diamond.webp', w: 900, h: 1270 },
+    { t: 'Persona 5', img: 'img/gal/persona5.webp', w: 900, h: 1273 },
+    { t: 'South Park', img: 'img/gal/south-park.webp', w: 900, h: 1273 },
+    { t: 'Gorillaz', img: 'img/gal/gorillaz.webp', w: 900, h: 1272 },
+    { t: 'Sexta-Feira 13', img: 'img/gal/friday13.webp', w: 900, h: 1297 },
+    { t: 'Heisenberg', img: 'img/gal/heisenberg.webp', w: 900, h: 1273 },
+  ];
+  const BATCH = 6;
+
+  const root = document.documentElement, gal = document.getElementById('gal'), btn = document.getElementById('galBtn');
+  const top = document.getElementById('gTop'), fans = document.getElementById('gFans'), more = document.getElementById('gMore'), end = document.getElementById('gEnd'), zoom = document.getElementById('gZoom');
+  const au = (src, v) => { try { const a = new Audio(src); a.volume = v; a.play().catch(() => {}); } catch (e) {} };
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  top.innerHTML = TOP.map((p, i) => `<a class="g-card" href="${esc(p.url)}" target="_blank" rel="noopener"><div class="im">${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.t)}" decoding="async">` : `<div class="g-ph g-cv" style="--c:${esc(p.c || '#cec8ba')}">${esc(p.s || '')}</div>`}</div><b>${esc(p.t)}</b><i>${esc(p.s || '')} →</i></a>`).join('');
+  let shown = 0;
+  /* masonry: each artwork goes under the shortest column (3 across, 2 on phones) */
+  const nCols = () => innerWidth < 640 ? 2 : 3;
+  const cols = () => [...fans.children];
+  function build() {
+    const figs = cols().flatMap(c => [...c.children]).sort((a, b) => a._i - b._i);
+    fans.innerHTML = ''; for (let i = 0; i < nCols(); i++) { const c = document.createElement('div'); c.className = 'g-col'; fans.appendChild(c); }
+    figs.forEach(f => shortest().appendChild(f));
+  }
+  const shortest = () => cols().reduce((a, c) => (c._h = c.getBoundingClientRect().height) < (a._h = a.getBoundingClientRect().height) ? c : a);
+  build();
+  let lastN = nCols(); addEventListener('resize', () => { if (nCols() !== lastN) { lastN = nCols(); build(); } });
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { root: gal, rootMargin: '0px 0px -40px 0px' }) : null;
+  function addBatch() {
+    const next = FANS.slice(shown, shown + BATCH);
+    next.forEach((f, k) => {
+      const fig = document.createElement('figure'); fig.className = 'g-fan'; fig._i = shown + k; fig.style.setProperty('--r', ((shown + k) % 2 ? .8 : -.8) * Math.random() + 'deg');
+      fig.innerHTML = `<div class="im" style="aspect-ratio:${f.w || 1}/${f.h || 1.3}">${f.img ? `<img src="${esc(f.img)}" alt="${esc(f.t || 'arte autoral')}" width="${f.w || ''}" height="${f.h || ''}" decoding="async">` : '<div class="g-ph">em breve</div>'}</div>`;
+      fig.style.transitionDelay = k * 70 + 'ms';
+      shortest().appendChild(fig); io ? io.observe(fig) : fig.classList.add('in');
+    });
+    shown += next.length;
+    if (shown >= FANS.length) { end.hidden = false; moreIO && moreIO.disconnect(); }
+  }
+  const moreIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => { if (es[0].isIntersecting && !gal.hidden) addBatch(); }, { root: gal, rootMargin: '0px 0px 300px 0px' }) : null;
+  let back = null;
+  /* the gallery's own song: old-phone track, extra-wobbly tape, then the site's VHS chain */
+  let song = null, sg = null;
+  function songGo(play) {
+    try {
+      const ac = window.VHS && VHS.ctx(); if (!ac) return;
+      if (!song) {
+        song = new Audio('snd/galeria.mp3'); song.loop = true; song.preload = 'auto';
+        sg = ac.createGain(); sg.gain.value = 0;
+        const src = ac.createMediaElementSource(song);
+        const d = ac.createDelay(.06); d.delayTime.value = .012;
+        const w = ac.createOscillator(), wg = ac.createGain(); w.frequency.value = .45; wg.gain.value = .0045; w.connect(wg); wg.connect(d.delayTime); w.start();
+        const f = ac.createOscillator(), fg = ac.createGain(); f.frequency.value = 7.5; f.connect(fg); fg.gain.value = .0006; fg.connect(d.delayTime); f.start();
+        const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3400;
+        const hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 180;
+        src.connect(d); d.connect(hp); hp.connect(lp); lp.connect(sg); sg.connect(VHS.input());
+      }
+      if (ac.state === 'suspended') ac.resume();
+      const want = play && !gal.hidden && (!window.bgMusic || bgMusic.on());
+      const t = ac.currentTime; sg.gain.cancelScheduledValues(t); sg.gain.setValueAtTime(sg.gain.value, t); sg.gain.linearRampToValueAtTime(want ? .035 : 0, t + (want ? 1.4 : .5));
+      clearTimeout(songGo.t);
+      if (want) { if (song.paused) song.play().catch(() => {}); VHS.hiss && VHS.hiss(1.2); }
+      else songGo.t = setTimeout(() => { try { song.pause(); } catch (e) {} }, 600);
+    } catch (e) {}
+  }
+  window.galMusic = { sync: () => songGo(!gal.hidden) };
+  ['pointerdown', 'keydown', 'touchend'].forEach(t => gal.addEventListener(t, () => { if (!gal.dataset.closing && (!song || song.paused)) songGo(true); }, true));   /* opened straight from a link: the song starts on the first touch */
+  document.addEventListener('visibilitychange', () => { if (!gal.hidden) songGo(!document.hidden); });
+  function open(push) {
+    if (!gal.hidden) return;
+    back = document.activeElement; gal.hidden = false; root.classList.add('galon'); gal.scrollTop = 0;
+    window.bgMusic && bgMusic.duck(true); songGo(true);
+    if (!shown) addBatch(); else if (fans.children.length !== nCols() || lastN !== nCols()) { lastN = nCols(); build(); }
+    moreIO ? moreIO.observe(more) : (() => { while (shown < FANS.length) addBatch(); })();
+    if (push) try { history.pushState({ gal: 1 }, '', '#trabalhos'); } catch (e) {}
+    try { gal.animate({ opacity: [0, 1], transform: ['translateY(24px)', 'none'] }, { duration: 320, easing: 'cubic-bezier(.3,1.3,.5,1)' }); } catch (e) {}
+    try { gal.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function close(fromPop) {
+    if (gal.hidden) return;
+    au('snd/peta-rev.mp3', .4); zoom.hidden = true;
+    gal.dataset.closing = 1; window.bgMusic && bgMusic.duck(false); songGo(false);
+    const done = () => { gal.hidden = true; delete gal.dataset.closing; songGo(false); root.classList.remove('galon'); if (back && back.focus) try { back.focus({ preventScroll: true }); } catch (e) {} };
+    try { gal.animate({ opacity: [1, 0], transform: ['none', 'translateY(24px)'] }, { duration: 220, easing: 'ease-in' }).onfinish = done; } catch (e) { done(); }
+    if (!fromPop && history.state && history.state.gal) try { history.back(); } catch (e) {}
+  }
+  btn.addEventListener('click', e => { e.preventDefault(); if (window.dragBlocked && dragBlocked()) return; open(true); });
+  const bk = gal.querySelector('.gal-back'); let lastC = '';
+  const COLS = ['#ffd600', '#ff6a00', '#f2136a', '#4a35d6', '#17a089'], LIGHT = { '#ffd600': 1, '#ff6a00': 1 };
+  const tint = () => { let c; do c = COLS[Math.floor(Math.random() * COLS.length)]; while (c === lastC); lastC = c; bk.style.setProperty('--bk', c); bk.style.color = LIGHT[c] ? '#10294a' : '#fff'; };
+  bk.addEventListener('pointerenter', tint); bk.addEventListener('focus', tint);
+  bk.addEventListener('pointerleave', () => { bk.style.color = ''; }); bk.addEventListener('blur', () => { bk.style.color = ''; });
+  bk.addEventListener('click', () => close(false));
+  gal.querySelectorAll('.g-btn, .g-soc a').forEach(a => a.addEventListener('click', () => au('snd/click.mp3', .5)));
+  addEventListener('popstate', () => { if (!gal.hidden) close(true); else if (location.hash === '#trabalhos') open(false); });
+  const zf = zoom.querySelector('.g-zf'), zi = zf.querySelector('img');
+  const aim = e => { const r = zf.getBoundingClientRect(); zi.style.transformOrigin = `${Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100))}% ${Math.max(0, Math.min(100, (e.clientY - r.top) / r.height * 100))}%`; };
+  const closeZoom = () => { zoom.hidden = true; zf.classList.remove('on'); au('snd/peta-rev.mp3', .35); };
+  fans.addEventListener('click', e => { const im = e.target.closest('.g-fan img'); if (!im) return; zi.src = im.src; zi.alt = im.alt; zf.classList.remove('on'); zoom.hidden = false; au('snd/click.mp3', .5); try { zf.animate({ scale: [.9, 1], opacity: [0, 1] }, { duration: 220, easing: 'cubic-bezier(.3,1.4,.5,1)' }); } catch (err) {} });
+  /* mouse: zooms while over the picture, following the pointer */
+  zf.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { aim(e); zf.classList.add('on'); } });
+  zf.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || zf.classList.contains('on')) aim(e); });
+  zf.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') zf.classList.remove('on'); });
+  /* touch: a tap zooms in where it lands (drag to look around), another tap zooms back out */
+  let tap = null;
+  zf.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') tap = [e.clientX, e.clientY]; });
+  zf.addEventListener('pointerup', e => { if (e.pointerType === 'mouse' || !tap) return; if (Math.hypot(e.clientX - tap[0], e.clientY - tap[1]) < 10) { aim(e); zf.classList.toggle('on'); } tap = null; });
+  zf.addEventListener('click', e => e.stopPropagation());
+  zoom.addEventListener('click', closeZoom);
+  top.addEventListener('click', e => { if (e.target.closest('.g-card')) au('snd/click.mp3', .5); });
+  /* while the gallery is open the site's shortcuts (M, J, R...) rest; Esc goes back */
+  addEventListener('keydown', e => { if (gal.hidden) return; e.stopImmediatePropagation(); if (e.key === 'Escape') zoom.hidden ? close(false) : closeZoom(); }, true);
+  /* the pencil, comments and creatures never react to taps inside the gallery */
+  ['pointerdown', 'pointerup', 'click', 'dblclick', 'contextmenu'].forEach(t => gal.addEventListener(t, e => e.stopPropagation()));
+  if (location.hash === '#trabalhos') open(false);
+}
+</script>
+<script>
+{ /* no copying: text, images and links can't be selected, copied, cut or dragged out (form fields still can) */
+  const typing = t => t && t.closest && t.closest('input, textarea, [contenteditable]');
+  ['copy', 'cut', 'selectstart', 'dragstart'].forEach(ev => document.addEventListener(ev, e => { if (!typing(e.target)) e.preventDefault(); }, true));
+  document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('img, .g-zf')) e.preventDefault(); }, true);   /* no "save image" menu on the art */
+  document.querySelectorAll('img').forEach(i => i.setAttribute('draggable', 'false'));
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) (n.matches('img') ? [n] : n.querySelectorAll('img')).forEach(i => i.setAttribute('draggable', 'false')); }))).observe(document.body, { childList: true, subtree: true });
+}
+</script>
 </body>
 </html>

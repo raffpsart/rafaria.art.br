@@ -2619,7 +2619,7 @@ html.dark .cm-crumb{border-color:#f3ecdf}
 </script>
 <style>
 /* ---------- briefing form, in steps (opens from "Quero um orçamento") ---------- */
-.brief-wrap{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:16px;background:#10294a59;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.brief-wrap{position:fixed;inset:0;z-index:260;display:grid;place-items:center;padding:16px;background:#10294a59;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
 .brief-wrap[hidden]{display:none}
 .brief{position:relative;width:min(540px,100%);max-height:min(92vh,760px);display:flex;flex-direction:column;color:var(--ink);isolation:isolate}
 .brief::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--paper,#f6f3ee);border:3px solid var(--ink);border-radius:24px;box-shadow:0 7px 0 var(--ink);filter:url(#boil-soft)}
@@ -2835,8 +2835,12 @@ html.dark .brief .go{color:#10294a}
 
 <style>
 /* ---------- gallery: "Conheça meus melhores trabalhos" ---------- */
-.gal{position:fixed;inset:0;z-index:250;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;color:var(--ink);background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px;background-position:-1px -1px;background-attachment:local}
+.gal{position:fixed;inset:0;z-index:250;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;color:var(--ink);background-color:var(--paper)}
 .gal[hidden]{display:none}
+/* parallax: the grid paper drifts at half speed, two layers of doodles at their own depths */
+.g-px{position:fixed;left:0;right:0;top:0;pointer-events:none;z-index:0;will-change:transform}
+.g-grid{bottom:-52px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px;background-position:-1px -1px}
+.gal-in,.g-foot{position:relative;z-index:1}
 .gal-in{width:min(1000px,100%);margin:0 auto;padding:40px 24px 0 96px;box-sizing:border-box}
 .gal-back{position:fixed;left:14px;top:14px;z-index:2;display:grid;place-items:center;width:52px;height:52px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
 .gal-back svg{width:46px;height:46px;filter:url(#rough)}
@@ -2849,7 +2853,7 @@ html.dark .brief .go{color:#10294a}
 .gal .lead{margin:0 0 28px;font:500 15px/1.45 Poppins,sans-serif;opacity:.75}
 .gal h3{margin:54px 0 16px;font:700 22px/1.1 Poppins,sans-serif;letter-spacing:-.4px}
 .gal h3 small{font:600 13px/1 'Pixelify Sans',Poppins,sans-serif;opacity:.6;margin-left:8px;letter-spacing:0}
-.gal .kick,.gal h2,.gal .lead,.gal h3,.g-card b,.g-card i,.g-fan figcaption{filter:url(#boil-soft)}
+.gal .kick,.gal h2,.gal .lead,.gal h3,.g-card b,.g-fan figcaption{filter:url(#boil-soft)}
 .g-top{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:26px}
 .g-card{position:relative;display:block;text-decoration:none;color:var(--ink);isolation:isolate;transition:transform .25s}
 .g-card .im{position:relative;aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:#cec8ba}
@@ -2858,7 +2862,8 @@ html.dark .brief .go{color:#10294a}
 .g-card:hover{transform:translateY(-4px) rotate(-.6deg)}
 .g-card:hover img{transform:scale(1.05)}
 .g-card b{display:block;margin:12px 4px 0;font:700 17px/1.2 Poppins,sans-serif}
-.g-card i{display:block;margin:2px 4px 0;font:600 13px/1.2 'Pixelify Sans',Poppins,sans-serif;font-style:normal;opacity:.6}
+.g-card .tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 4px 0}
+.g-card i{display:inline-block;margin:0;padding:5px 11px 4px;border:2.5px solid var(--ink);border-radius:999px;background:none;color:var(--ink);font:700 13px/1 'Pixelify Sans',Poppins,sans-serif;font-style:normal;letter-spacing:.4px;text-transform:uppercase}
 .g-card .n{position:absolute;left:12px;top:12px;z-index:1;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--yel);color:#10294a;font:700 16px/1 'Pixelify Sans',sans-serif;border:2.5px solid #10294a}
 .g-fans{display:flex;gap:20px;align-items:flex-start}.g-col{flex:1;min-width:0}
 .g-fan{margin:0 0 20px;opacity:0;transform:translateY(26px) rotate(var(--r,0deg));transition:opacity .5s,transform .6s cubic-bezier(.3,1.4,.5,1)}
@@ -2867,6 +2872,17 @@ html.dark .brief .go{color:#10294a}
 .g-fan figcaption{margin:8px 4px 0;font:600 14px/1.2 Poppins,sans-serif}
 .g-ph{display:grid;place-items:center;width:100%;height:100%;font:700 15px/1.2 'Pixelify Sans',Poppins,sans-serif;color:#10294a99;text-align:center;padding:12px;box-sizing:border-box;background:repeating-linear-gradient(-45deg,#cec8ba 0 14px,#d9d4c8 14px 28px)}
 .g-more{height:1px}
+/* magnifier cursor over the art and in the enlarged view (hotspot = centre of the lens) */
+.g-fan .im,.g-zf,.g-zf.on{cursor:url("img/cur-zoom.png") 20 14,zoom-in!important;cursor:image-set(url("img/cur-zoom.png") 1x,url("img/cur-zoom@2x.png") 2x) 20 14,zoom-in!important}
+/* the dark backdrop around an enlarged piece (click = close): the same magnifier, mirrored */
+.g-zoom{cursor:url("img/cur-zoomout.png") 14 14,zoom-out!important;cursor:image-set(url("img/cur-zoomout.png") 1x,url("img/cur-zoomout@2x.png") 2x) 14 14,zoom-out!important}
+/* closing call: opens the quote briefing (quiet, outlined) */
+.g-ask{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:12px;width:fit-content;max-width:100%;margin:34px auto 0;padding:13px 22px 13px 26px;border:0;border-radius:999px;background:none;color:var(--ink);cursor:pointer;font:700 clamp(17px,2.2vw,21px)/1.2 Poppins,sans-serif;letter-spacing:-.3px}
+.g-ask::before{content:"";position:absolute;inset:0;z-index:-1;border:3px solid var(--ink);border-radius:inherit;filter:url(#rough)}
+.g-ask svg{flex:none;width:46px;height:26px;color:#f2136a;filter:url(#rough);transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+.g-ask:hover{background:#10294a12}.g-ask:hover svg{transform:translateX(6px)}
+@media(max-width:639px){.g-ask{font-size:clamp(12px,3.45vw,16px);letter-spacing:-.3px;padding:12px 14px 12px 18px;gap:14px;white-space:nowrap}.g-ask svg{width:26px;height:16px}}
+@media(max-width:639px){.g-15{display:none}}
 .g-foot{margin-top:56px;background:#10294a;color:#f6f3ee;padding:30px 24px 22px 96px;position:relative}
 .g-foot::before{content:"";position:absolute;left:0;right:0;top:-10px;height:14px;background:radial-gradient(circle at 8px 0,transparent 8px,#10294a 8.5px) 0 0/16px 14px repeat-x}
 .gf-in{width:min(1000px,100%);margin:0 auto;display:flex;align-items:center;gap:18px;box-sizing:border-box;padding-left:0}
@@ -2874,10 +2890,11 @@ html.dark .brief .go{color:#10294a}
 .gf-txt{display:flex;flex-direction:column;gap:3px;margin-right:auto}
 .gf-txt b{font:800 19px/1.1 Poppins,sans-serif;letter-spacing:-.4px}
 .gf-txt span{font:600 13px/1.2 'Pixelify Sans',Poppins,sans-serif;opacity:.75;letter-spacing:.3px}
-.gf-mail{color:#ffd600;text-decoration:none;font:600 15px/1 Poppins,sans-serif}.gf-mail:hover{text-decoration:underline;text-underline-offset:4px}
-.gf-c{width:min(1000px,100%);margin:18px auto 0;padding-top:14px;border-top:1.5px solid #f6f3ee33;font:500 12px/1.3 Poppins,sans-serif;opacity:.6}
+.gf-mail{color:#ffd600;text-decoration:none;font:600 13px/1.3 Poppins,sans-serif;opacity:1}.gf-mail:hover{text-decoration:underline;text-underline-offset:4px}
+.gf-c{width:min(1000px,100%);margin:18px auto 0;padding-top:14px;border-top:1.5px solid #f6f3ee33;font:500 12px/1.3 Poppins,sans-serif;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px}.gf-c>span{opacity:.6}
+.gf-soc{margin:0!important;gap:12px!important}.gf-soc a{width:48px!important;height:48px!important}.gf-soc a::before{border-color:#f6f3ee!important}.gf-soc svg{width:25px!important;height:25px!important}.gf-soc .be{font-size:20px!important}
 html.dark .g-foot{background:#06101d}html.dark .g-foot::before{background:radial-gradient(circle at 8px 0,transparent 8px,#06101d 8.5px) 0 0/16px 14px repeat-x}
-@media(max-width:639px){.g-foot{padding:26px 20px 20px}.gf-in{flex-wrap:wrap;gap:12px 14px}.gf-mail{width:100%;font-size:14px}}
+@media(max-width:639px){.g-foot{padding:26px 20px 20px}.gf-in{flex-wrap:wrap;gap:16px 14px}.gf-soc{width:100%;justify-content:flex-start!important}}
 .g-soc{display:flex;justify-content:center;gap:16px;margin-top:22px}
 .g-soc a{position:relative;isolation:isolate;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#f6f3ee;text-decoration:none;transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
 .g-soc a::before{content:"";position:absolute;inset:0;z-index:-1;border:3px solid #10294a;border-radius:50%;filter:url(#rough)}
@@ -2901,9 +2918,7 @@ html.dark .g-foot{background:#06101d}html.dark .g-foot::before{background:radial
 #galBtn:hover .gar,#galBtn:focus-visible .gar{transform:translateX(7px)}
 html.dark #galBtn{background:none!important}
 @media(max-width:639px){#galBtn{padding:9px 16px 9px 26px!important}#galBtn em{font-size:21px!important}#galBtn .gar{width:64px;height:36px}}
-.g-end{margin:40px 0 0;padding-bottom:0;text-align:center}
-.g-end button{margin-top:14px;padding:12px 22px;border:2.5px solid var(--ink);border-radius:999px;background:none;color:var(--ink);font:600 15px/1 Poppins,sans-serif;cursor:pointer}
-.g-end button:hover{background:var(--ink);color:var(--paper)}
+.g-end{margin:4px 0 0;padding-bottom:0;text-align:center}
 .g-zoom{position:fixed;inset:0;z-index:3;display:grid;place-items:center;padding:20px;background:#10294acc;cursor:zoom-out}
 .g-zoom[hidden]{display:none}
 .g-zf{position:relative;overflow:hidden;border-radius:12px;border:3px solid #f6f3ee;line-height:0;cursor:zoom-in;touch-action:none}
@@ -2920,6 +2935,7 @@ html.galon,html.galon body{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.g-fan{opacity:1;transform:none}.gal .kick,.gal h2,.gal .lead,.gal h3,.g-card b,.g-card i,.g-fan figcaption,.g-end{filter:none}}
 </style>
 <section class="gal" id="gal" tabindex="-1" hidden aria-label="Meus melhores trabalhos">
+  <div class="g-px g-grid" aria-hidden="true"></div>
   <button class="gal-back" type="button" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4M10.5 5L3.5 12l7 7"/></svg></button>
   <div class="gal-in">
     <p class="kick">PORTFÓLIO</p>
@@ -2929,13 +2945,7 @@ html.galon,html.galon body{overflow:hidden}
     <h3>Artes autorais</h3>
     <div class="g-fans" id="gFans"></div>
     <div class="g-more" id="gMore"></div>
-    <div class="g-end" id="gEnd" hidden><a class="g-btn" href="https://instagram.com/rafaria.art" target="_blank" rel="noopener">Ver mais <svg viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h34M26 3l10 9-10 9"/></svg></a>
-      <div class="g-soc">
-        <a href="https://www.behance.net/rafaeldefaria" target="_blank" rel="noopener" aria-label="Behance" title="Behance"><span class="be">Bē</span></a>
-        <a href="https://instagram.com/rafaria.art" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#4a35d6" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="#4a35d6" stroke="none"/></svg></a>
-        <a href="https://wa.me/5544984091244?text=Ol%C3%A1%2C%20Rafael!%20Vim%20pelo%20seu%20site%20e%20queria%20conversar%20sobre%20um%20projeto%20%3A)" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24"><path fill="#1fae55" d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.4c.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg></a>
-        <a href="mailto:raffpsart@gmail.com" aria-label="E-mail" title="raffpsart@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="#10294a" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg></a>
-      </div></div>
+    <div class="g-end" id="gEnd" hidden><a class="g-btn" href="https://instagram.com/rafaria.art" target="_blank" rel="noopener">Ver mais <svg viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h34M26 3l10 9-10 9"/></svg></a><button type="button" class="g-ask" id="gAsk"><span>Quero uma arte assim pra minha marca</span><svg viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h34M26 3l10 9-10 9"/></svg></button></div>
   </div>
   <footer class="g-foot">
     <div class="gf-in">
@@ -2944,9 +2954,14 @@ html.galon,html.galon body{overflow:hidden}
         <b>Rafael de Faria</b>
         <span>Ilustração · Design · Direção artística</span>
       </div>
-      <a class="gf-mail" href="mailto:raffpsart@gmail.com">raffpsart@gmail.com</a>
+      <div class="g-soc gf-soc">
+        <a href="https://www.behance.net/rafaeldefaria" target="_blank" rel="noopener" aria-label="Behance" title="Behance"><span class="be">Bē</span></a>
+        <a href="https://instagram.com/rafaria.art" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#4a35d6" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="#4a35d6" stroke="none"/></svg></a>
+        <a href="https://wa.me/5544984091244?text=Ol%C3%A1%2C%20Rafael!%20Vim%20pelo%20seu%20site%20e%20queria%20conversar%20sobre%20um%20projeto%20%3A)" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24"><path fill="#1fae55" d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.4c.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg></a>
+        <a href="mailto:raffpsart@gmail.com" aria-label="E-mail" title="raffpsart@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="#10294a" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg></a>
+      </div>
     </div>
-    <p class="gf-c">© <span id="gfY">2026</span> Rafael de Faria · todos os direitos reservados</p>
+    <p class="gf-c"><span>© <span id="gfY">2026</span> Rafael de Faria · todos os direitos reservados</span><a class="gf-mail" href="mailto:raffpsart@gmail.com">raffpsart@gmail.com</a></p>
   </footer>
   <div class="g-zoom" id="gZoom" hidden><div class="g-zf"><img alt=""></div></div>
 </section>
@@ -2954,10 +2969,12 @@ html.galon,html.galon body{overflow:hidden}
 {
   /* ===== EDIT HERE: the 4 Behance highlights (img = file in img/gal/, url = the project link) ===== */
   const TOP = [
-    { t: 'Thumbnails · canal Mateus505', s: 'Thumbnails', c: '#ffd600', img: 'img/gal/mateus505.webp', url: 'https://www.behance.net/gallery/252727899/Thumbnails-canal-Mateus505' },
-    { t: 'Card Game · Fatos Inúteis: Rock e Seus Escândalos', s: 'Card game', c: '#f2136a', img: 'img/gal/rock.webp', url: 'https://www.behance.net/gallery/228552371/Card-Game-Fatos-Inuteis-Rock-e-Seus-Escandalos' },
-    { t: 'Encantarte · Animação', s: 'Animação', c: '#4a35d6', img: 'img/gal/encantarte.webp', url: 'https://www.behance.net/gallery/253443811/Encantarte-Animacao' },
-    { t: 'Artes no CEU Iguatemi', s: 'Identidade visual', c: '#17a089', img: 'img/gal/ceu.webp', url: 'https://www.behance.net/gallery/239059331/Artes-no-CEU-Iguatemi-Identidade-Visual' },
+    { t: 'Thumbnails · canal Mateus505', s: ['Thumbnails', 'Ilustração'], c: '#ffd600', img: 'img/gal/mateus505.webp', url: 'https://www.behance.net/gallery/252727899/Thumbnails-canal-Mateus505' },
+    { t: 'Fatos Inúteis: Rock e Seus Escândalos', s: ['Card game', 'Ilustração', 'Direção visual'], c: '#f2136a', img: 'img/gal/rock.webp', url: 'https://www.behance.net/gallery/228552371/Card-Game-Fatos-Inuteis-Rock-e-Seus-Escandalos' },
+    { t: 'Animação Encantarte', s: ['Animação', 'Motion design', 'Ilustração'], c: '#4a35d6', img: 'img/gal/encantarte.webp', url: 'https://www.behance.net/gallery/253443811/Encantarte-Animacao' },
+    { t: 'Artes no CEU Iguatemi', s: ['Identidade visual', 'Ilustração', 'Redes sociais'], c: '#17a089', img: 'img/gal/ceu.webp', url: 'https://www.behance.net/gallery/239059331/Artes-no-CEU-Iguatemi-Identidade-Visual' },
+    { t: 'Projeto Vista Trapos ©', s: ['Branding', 'Ilustração', 'Identidade visual'], c: '#ffd600', img: 'img/gal/trapos.webp', url: 'https://www.behance.net/gallery/223043393/vista-TRAPOS-' },
+    { t: 'Biotumanas Horror Story', s: ['Identidade visual', 'Material físico', 'Redes sociais'], c: '#17a089', img: 'img/gal/biotumanas.webp', url: 'https://www.behance.net/gallery/223696881/Identidade-Visual-Biotumanas-Horror-Story-V-(2024)' },
   ];
   /* ===== EDIT HERE: fanarts, in order (img = file in img/gal/, t = caption, h = height/width shape for empty slots) ===== */
   const FANS = [
@@ -2983,7 +3000,7 @@ html.galon,html.galon body{overflow:hidden}
   const top = document.getElementById('gTop'), fans = document.getElementById('gFans'), more = document.getElementById('gMore'), end = document.getElementById('gEnd'), zoom = document.getElementById('gZoom');
   const au = (src, v) => { try { const a = new Audio(src); a.volume = v; a.play().catch(() => {}); } catch (e) {} };
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const buildTop = () => top.innerHTML = TOP.map((p, i) => `<a class="g-card" href="${esc(p.url)}" target="_blank" rel="noopener"><div class="im">${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.t)}" decoding="async">` : `<div class="g-ph g-cv" style="--c:${esc(p.c || '#cec8ba')}">${esc(p.s || '')}</div>`}</div><b>${esc(p.t)}</b><i>${esc(p.s || '')} →</i></a>`).join('');
+  const buildTop = () => top.innerHTML = TOP.map((p, i) => `<a class="g-card" href="${esc(p.url)}" target="_blank" rel="noopener"><div class="im">${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.t)}" decoding="async">` : `<div class="g-ph g-cv" style="--c:${esc(p.c || '#cec8ba')}">${esc([].concat(p.s || [])[0] || '')}</div>`}</div><b>${esc(p.t)}</b><span class="tags">${[].concat(p.s || []).map(x => `<i>${esc(x)}</i>`).join('')}</span></a>`).join('');
   let shown = 0;
   /* masonry: each artwork goes under the shortest column (3 across, 2 on phones) */
   const nCols = () => innerWidth < 640 ? 2 : 3;
@@ -3000,12 +3017,13 @@ html.galon,html.galon body{overflow:hidden}
   function addBatch() {
     const next = FANS.slice(shown, shown + BATCH);
     next.forEach((f, k) => {
-      const fig = document.createElement('figure'); fig.className = 'g-fan'; fig._i = shown + k; fig.style.setProperty('--r', ((shown + k) % 2 ? .8 : -.8) * Math.random() + 'deg');
+      const fig = document.createElement('figure'); fig.className = 'g-fan'; fig._i = shown + k; if (shown + k === 14) fig.classList.add('g-15'); fig.style.setProperty('--r', ((shown + k) % 2 ? .8 : -.8) * Math.random() + 'deg');
       fig.innerHTML = `<div class="im" style="aspect-ratio:${f.w || 1}/${f.h || 1.3}">${f.img ? `<img src="${esc(f.img)}" alt="${esc(f.t || 'arte autoral')}" width="${f.w || ''}" height="${f.h || ''}" decoding="async">` : '<div class="g-ph">em breve</div>'}</div>`;
       fig.style.transitionDelay = k * 70 + 'ms';
       shortest().appendChild(fig); io ? io.observe(fig) : fig.classList.add('in');
     });
     shown += next.length;
+    requestAnimationFrame(() => pxFit());
     if (shown >= FANS.length) { end.hidden = false; moreIO && moreIO.disconnect(); }
   }
   const moreIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => { if (es[0].isIntersecting && !gal.hidden) addBatch(); }, { root: gal, rootMargin: '0px 0px 300px 0px' }) : null;
@@ -3037,12 +3055,24 @@ html.galon,html.galon body{overflow:hidden}
   window.galMusic = { sync: () => songGo(!gal.hidden) };
   ['pointerdown', 'keydown', 'touchend'].forEach(t => gal.addEventListener(t, () => { if (!gal.dataset.closing && (!song || song.paused)) songGo(true); }, true));   /* opened straight from a link: the song starts on the first touch */
   document.addEventListener('visibilitychange', () => { if (!gal.hidden) songGo(!document.hidden); });
+  /* ---- parallax background ---- */
+  const pxGrid = gal.querySelector('.g-grid'), K_GRID = .5;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let pxRaf = 0;
+  function para() {
+    pxRaf = 0; if (still) return;
+    const y = gal.scrollTop;
+    pxGrid.style.transform = `translate3d(0,${-((y * K_GRID) % 26)}px,0)`;
+  }
+  gal.addEventListener('scroll', () => { if (!pxRaf) pxRaf = requestAnimationFrame(para); }, { passive: true });
+  const pxFit = () => para();
   function open(push) {
     if (!gal.hidden) return;
     back = document.activeElement; gal.hidden = false; root.classList.add('galon'); gal.scrollTop = 0;
     window.bgMusic && bgMusic.duck(true); songGo(true);
     if (!top.children.length) buildTop();   /* the covers load only once the gallery opens */
     if (!shown) addBatch(); else if (fans.children.length !== nCols() || lastN !== nCols()) { lastN = nCols(); build(); }
+    requestAnimationFrame(pxFit);
     moreIO ? moreIO.observe(more) : (() => { while (shown < FANS.length) addBatch(); })();
     if (push) try { history.pushState({ gal: 1 }, '', '#trabalhos'); } catch (e) {}
     try { gal.animate({ opacity: [0, 1], transform: ['translateY(24px)', 'none'] }, { duration: 320, easing: 'cubic-bezier(.3,1.3,.5,1)' }); } catch (e) {}
@@ -3063,6 +3093,7 @@ html.galon,html.galon body{overflow:hidden}
   bk.addEventListener('pointerenter', tint); bk.addEventListener('focus', tint);
   bk.addEventListener('pointerleave', () => { bk.style.color = ''; }); bk.addEventListener('blur', () => { bk.style.color = ''; });
   bk.addEventListener('click', () => close(false));
+  document.getElementById('gAsk').addEventListener('click', () => { const m = document.getElementById('mail'); m && m.click(); });   /* opens the quote briefing over the gallery */
   gal.querySelectorAll('.g-btn, .g-soc a').forEach(a => a.addEventListener('click', () => au('snd/click.mp3', .5)));
   addEventListener('popstate', () => { if (!gal.hidden) close(true); else if (location.hash === '#trabalhos') open(false); });
   const zf = zoom.querySelector('.g-zf'), zi = zf.querySelector('img');
@@ -3085,7 +3116,7 @@ html.galon,html.galon body{overflow:hidden}
   zoom.addEventListener('click', closeZoom);
   top.addEventListener('click', e => { if (e.target.closest('.g-card')) au('snd/click.mp3', .5); });
   /* while the gallery is open the site's shortcuts (M, J, R...) rest; Esc goes back */
-  addEventListener('keydown', e => { if (gal.hidden) return; e.stopImmediatePropagation(); if (e.key === 'Escape') zoom.hidden ? close(false) : closeZoom(); }, true);
+  addEventListener('keydown', e => { if (gal.hidden || (document.getElementById('briefWrap') && !document.getElementById('briefWrap').hidden)) return; e.stopImmediatePropagation(); if (e.key === 'Escape') zoom.hidden ? close(false) : closeZoom(); }, true);
   /* the pencil, comments and creatures never react to taps inside the gallery */
   ['pointerdown', 'pointerup', 'click', 'dblclick', 'contextmenu'].forEach(t => gal.addEventListener(t, e => e.stopPropagation()));
   try { document.getElementById('gfY').textContent = new Date().getFullYear(); } catch (e) {}

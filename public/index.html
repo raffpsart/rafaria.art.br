@@ -89,7 +89,7 @@ html.lite .mark-btn.pop{animation:mpop-lite .45s cubic-bezier(.3,1.7,.5,1)}@keyf
   </div>
 
   <div class="side">
-  <img class="arc" src="img/arco.webp" alt="para Ilustração, Design e Direção Artística" width="1000" height="137">
+  <img class="arc" data-src="img/arco.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="para Ilustração, Design e Direção Artística" width="1000" height="137">
 
 <style>
 .hero{position:relative;padding:8px 0 22px;text-align:center}
@@ -129,7 +129,7 @@ html.lite .mark-btn.pop{animation:mpop-lite .45s cubic-bezier(.3,1.7,.5,1)}@keyf
     <div style="position:relative">
     <h1 class="name" id="name" tabindex="0" role="button" aria-label="Rafael de Faria: clique para tocar, segure para estourar"><img draggable="false" class="n1" src="img/rafael.webp" alt="Rafael de Faria" width="900" height="557"><img draggable="false" class="n2" src="img/defaria.webp" alt="" width="900" height="449"><img draggable="false" class="n3" src="img/copy.webp" alt="" width="168" height="171"></h1>
     </div>
-    <img class="pill" src="img/pill.webp" alt="soluções criativas" width="700" height="112">
+    <img class="pill" data-src="img/pill.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="soluções criativas" width="700" height="112">
   </section>
 </div>
 <div class="act">
@@ -196,12 +196,16 @@ html.lite .mark-btn.pop{animation:mpop-lite .45s cubic-bezier(.3,1.7,.5,1)}@keyf
   .links a::after{display:none}
   .act{margin-top:0}
   .act .cta{width:80%;margin:-8px auto 10px;position:relative;z-index:4}   /* always its own space, above the contact button, never covered */
-  main{padding-bottom:78px}
   /* the blue bar becomes the dock for the three small buttons, centred (its moving text steps aside) */
   .tick{height:66px;line-height:66px}
   .tick span{visibility:hidden}
   .ico{bottom:15px!important;right:auto!important;color:#f6f3ee!important;width:40px;height:40px}
-  .ico.cur{left:calc(50% - 95px)!important}.ico.shot{left:calc(50% - 45px)!important}.ico.rst{left:calc(50% + 5px)!important}.ico.mus{left:calc(50% + 55px)!important}
+  .ico.cur,.ico.shot,.ico.rst,.fact,.act .cta,.nuke-rst{display:none!important}   /* phones: no "bora criar junto", tips, print or reset */
+  .ico.mus{left:16px!important}
+  /* the column fills the screen height, its blocks spread evenly with room to breathe */
+  main{display:flex;flex-direction:column;justify-content:space-evenly;padding:18px 26px 22px!important}
+  .top,.hero,.act{flex:none}
+  .act .box{margin-bottom:34px!important}.links{gap:26px!important}
   .ico svg{width:24px;height:24px}
 }
 .mail:hover .t1{transform:rotate(-2deg) translateY(3px)}
@@ -209,7 +213,7 @@ html.lite .mark-btn.pop{animation:mpop-lite .45s cubic-bezier(.3,1.7,.5,1)}@keyf
 .mail:hover .t3{transform:rotate(-4deg) translateY(3px)}
 </style>
 
-  <div class="cta" aria-hidden="true"><img class="c-ol" src="img/olhos.webp" alt="" width="260" height="241"><img class="c-cr" src="img/criar.webp" alt="" width="700" height="450"><img class="c-bo" src="img/bora.webp" alt="" width="420" height="217"><img class="c-ju" src="img/junto.webp" alt="" width="600" height="210"></div>
+  <div class="cta" aria-hidden="true"><img class="c-ol" data-src="img/olhos.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="260" height="241"><img class="c-cr" data-src="img/criar.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="700" height="450"><img class="c-bo" data-src="img/bora.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="420" height="217"><img class="c-ju" data-src="img/junto.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="600" height="210"></div>
   <a class="mail" id="mail" href="mailto:raffpsart@gmail.com" aria-label="Quero um orçamento: abre um briefing rápido">
     <div class="box">
       <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#10294a" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg></span>
@@ -381,6 +385,12 @@ html.dark .bug img{filter:brightness(0) invert(1)}
 <div class="tick" aria-hidden="true"><span>✶ DISPONÍVEL PARA NOVOS PROJETOS ✶ ILUSTRAÇÃO ✶ DESIGN ✶ DIREÇÃO ARTÍSTICA ✶ ESCREVA PARA RAFFPSART@GMAIL.COM ✶</span></div>
 
 <script>
+{ /* images phones never show (arc, pill, "bora criar junto"): loaded only on wider screens */
+  const wake = () => { if (innerWidth < 640) return; document.querySelectorAll('img[data-src]').forEach(i => { i.src = i.dataset.src; i.removeAttribute('data-src'); }); };
+  wake(); addEventListener('resize', wake);
+}
+</script>
+<script>
 {
   // the page always fits the window: no scrolling, no zooming
   const main = document.querySelector('main'), root = document.documentElement;
@@ -388,14 +398,15 @@ html.dark .bug img{filter:brightness(0) invert(1)}
     const phone = innerWidth < 640, avail = innerHeight - ((document.querySelector('.tick') || {}).offsetHeight || 46);
     root.classList.toggle('lite', phone || matchMedia('(pointer:coarse)').matches);   // phones and touch screens: light visual effects only
     root.style.setProperty('--s', 1); window.__s = 1;
-    main.style.width = main.style.margin = main.style.transformOrigin = '';
+    main.style.width = main.style.margin = main.style.transformOrigin = main.style.minHeight = '';
     let s;
     if (phone) {
       // phones: everything fits the height, and the column is widened so it still fills the whole screen width
-      main.style.margin = '0'; main.style.transformOrigin = '0 0';
+      main.style.margin = '0'; main.style.transformOrigin = '0 0'; main.style.minHeight = '';
       s = 1;
-      for (let i = 0; i < 3; i++) { main.style.width = (innerWidth / s) + 'px'; s = Math.min(1, avail / main.scrollHeight); }
+      for (let i = 0; i < 4; i++) { main.style.width = (innerWidth / s) + 'px'; s = Math.min(1, avail * .9 / main.scrollHeight, innerWidth / 640); }   /* never narrower than 640 design px, so the buttons keep their proportions */
       main.style.width = (innerWidth / s) + 'px';
+      main.style.minHeight = (avail / s) + 'px';   /* the spare tenth becomes even breathing room between the blocks */
     } else {
       // narrow windows (a side panel, a tablet): the same two-column layout, scaled down and centred
       const mw = main.offsetWidth;
@@ -465,7 +476,7 @@ window.VHS = (() => {
 <script>
 {
   const el = document.getElementById('name');
-  const mk = (f, v) => { const a = new Audio(f); a.preload = 'auto'; a.volume = v; return a; };
+  const mk = (f, v) => { const a = new Audio(f); a.preload = 'none'; a.volume = v; return a; };
   const hitA = mk('snd/hit.mp3', .5), comboA = mk('snd/combo.mp3', .5);
   const rnd = () => .7 + Math.random() * .75;
   let pf = 1;
@@ -594,7 +605,7 @@ window.VHS = (() => {
 </script>
 <script>
 {
-  const mk = (f, v) => { const a = new Audio(f); a.preload = 'auto'; a.volume = v; return a; };
+  const mk = (f, v) => { const a = new Audio(f); a.preload = 'none'; a.volume = v; return a; };
   const clickA = mk('snd/click.mp3', .5), pissA = mk('snd/pisseim.mp3', .5), wowA = mk('snd/wow.mp3', .5);
   const play = (a, lo = .8, span = .6) => { try { VHS.attach(a); a.preservesPitch = a.mozPreservesPitch = a.webkitPreservesPitch = false; a.playbackRate = lo + Math.random() * span; a.currentTime = 0; const p = a.play(); if (p) p.catch(() => {}); } catch (e) {} };
   const winkA = mk('snd/wink.mp3', .28);
@@ -795,8 +806,8 @@ window.VHS = (() => {
   });
   addEventListener('blur', () => { if (jDown) { jDown = 0; junto.classList.remove('held'); if (inf) shrink(); } });
   ['pointercancel', 'lostpointercapture'].forEach(t => junto.addEventListener(t, () => { if (inf && !junto._busy) shrink(); }));
-  const OPEN = 'img/olhos.webp', SHUT = 'img/olhos-fechados.webp'; new Image().src = SHUT; new Image().src = OPEN;
-  const SQUINT = 'img/olhos-squint.webp'; new Image().src = SQUINT;
+  const OPEN = 'img/olhos.webp', SHUT = 'img/olhos-fechados.webp', SQUINT = 'img/olhos-squint.webp';
+  if (innerWidth >= 640) { new Image().src = SHUT; new Image().src = OPEN; new Image().src = SQUINT; }   /* phones don't show the eyes */
   // eyes: open / shut / squint. Every new action cancels the timers of the one before, so nothing can leave them stuck
   const EYE = { open: OPEN, shut: SHUT, squint: SQUINT };
   let eyeState = 'open', eyeTimers = [], eyeHeld = false, eyeBusyUntil = 0;
@@ -1298,7 +1309,7 @@ window.VHS = (() => {
   let pend = null, curId = null;
   addEventListener('pointerdown', e => {
     if (cur && e.pointerId !== curId) { up(); return; }                       // a second finger: the stroke just ends
-    if (e.button || (e.target.closest && e.target.closest(busy)) || root.classList.contains('commenting') || root.classList.contains('picking')) return;
+    if (innerWidth < 640 || e.button || (e.target.closest && e.target.closest(busy)) || root.classList.contains('commenting') || root.classList.contains('picking')) return;   /* phones: no drawing */
     if (e.pointerType === 'touch') { if (!e.isPrimary) { pend = null; return; } pend = [e.clientX, e.clientY, e.pointerId]; return; }
     e.preventDefault(); begin(e, e.pointerId);
   });
@@ -1564,7 +1575,7 @@ window.VHS = (() => {
   // first solid pixel going down from y0 to y1 at x (the exact top of whatever is under the feet)
   function scanDown(N, x, y0, y1) { for (let y = Math.floor(y0); y <= y1; y++) if (solidAt(N, x, y)) return y; return null; }
   // ---------- sounds ----------
-  const pool = [0, 1, 2, 3].map(() => { const a = new Audio('snd/duck.mp3'); a._bug = true; return a; }); let pi = 0;
+  const pool = [0, 1, 2, 3].map(() => { const a = new Audio('snd/duck.mp3'); a.preload = 'none'; a._bug = true; return a; }); let pi = 0;
   function squeak(rate = 1.5 + Math.random() * .6, vol = .3) { try { const a = pool[pi++ % pool.length]; window.VHS && VHS.attach(a); a.volume = vol; a.preservesPitch = a.mozPreservesPitch = a.webkitPreservesPitch = false; a.playbackRate = clamp(rate, .5, 4); a.currentTime = 0; a.play().catch(() => {}); } catch (e) {} }
   let lastBump = 0;
   function bump(v = .32) { const t = now0(); if (t - lastBump < 130) return; lastBump = t; squeak(1.2 + Math.random() * .9, v); }
@@ -2393,7 +2404,7 @@ html.dark .cm-crumb{border-color:#f3ecdf}
   }
   pull(); setInterval(() => { if (!document.hidden) pull(); }, 20000);
   // comment sounds: a cute stamp when one opens (played backwards when it closes), a rubber stamp when one is posted, a click per key typed
-  const sfx = (f, v, n = 3) => { const pool = Array.from({ length: n }, () => { const a = new Audio(f); a.preload = 'auto'; a.volume = v; a._bug = true; return a; }); pool.i = 0; return pool; };   // a few copies, so quick repeats overlap
+  const sfx = (f, v, n = 3) => { const pool = Array.from({ length: n }, () => { const a = new Audio(f); a.preload = 'none'; a.volume = v; a._bug = true; return a; }); pool.i = 0; return pool; };   // a few copies, so quick repeats overlap
   const petaA = sfx('snd/peta.mp3', .45), petaRevA = sfx('snd/peta-rev.mp3', .45), stampA = sfx('snd/stamp.mp3', .55), keyA = sfx('snd/key.mp3', .42, 5), chirpA = sfx('snd/chirp.mp3', .5), tipA = sfx('snd/click.mp3', .5), factA = sfx('snd/factclick.mp3', .6), burps = ['snd/burp1.mp3', 'snd/burp2.mp3', 'snd/burp3.mp3'].map(f => sfx(f, .38, 1));
   const sfxPlay = (pool, r = 1) => { try { const c = pool[pool.i++ % pool.length]; window.VHS && VHS.attach(c); c.preservesPitch = c.mozPreservesPitch = c.webkitPreservesPitch = false; c.playbackRate = r; c.currentTime = 0; c.play().catch(() => {}); } catch (e) {} };
   const paper = () => sfxPlay(petaA, .97 + Math.random() * .06);
@@ -2446,7 +2457,7 @@ html.dark .cm-crumb{border-color:#f3ecdf}
     } catch (e) { end(); }
   }
   // eaten: the pin flies into the creature's beak, gulp, then it reads the comment out loud
-  const munchA = new Audio('snd/munch.mp3'); munchA.preload = 'auto'; munchA.volume = .55; munchA._bug = true;
+  const munchA = new Audio('snd/munch.mp3'); munchA.preload = 'none'; munchA.volume = .55; munchA._bug = true;
   function munch() { try { const a = munchA.cloneNode(); a._bug = true; a.volume = .55; a.playbackRate = .95 + Math.random() * .15; a.play().catch(() => {}); } catch (e) {} }
   // crumbs of the comment flying out of the beak
   function crumbs(x, y, col, dir) {
@@ -2718,7 +2729,7 @@ html.dark .brief .go{color:#10294a}
 </div>
 <script>
 // WhatsApp circle: a short message tone as it opens
-{ const z = document.querySelector('.zapfab'), a = new Audio('snd/sms.mp3'); a.preload = 'auto'; a.volume = .55; a._bug = true;
+{ const z = document.querySelector('.zapfab'), a = new Audio('snd/sms.mp3'); a.preload = 'none'; a.volume = .55; a._bug = true;
   z && z.addEventListener('click', () => { try { window.VHS && VHS.attach(a); a.currentTime = 0; a.play().catch(() => {}); } catch (e) {} }); }
 </script>
 <script>
@@ -2730,7 +2741,7 @@ html.dark .brief .go{color:#10294a}
   const go = form.querySelector('.go'), backB = form.querySelector('.back');
   let back = null, at = 0;
   // sounds along the way, the same family as the comments; the end rings the till
-  const snd = (f, v, n = 2) => { const pool = Array.from({ length: n }, () => { const a = new Audio(f); a.preload = 'auto'; a.volume = v; a._bug = true; return a; }); pool.i = 0; return pool; };
+  const snd = (f, v, n = 2) => { const pool = Array.from({ length: n }, () => { const a = new Audio(f); a.preload = 'none'; a.volume = v; a._bug = true; return a; }); pool.i = 0; return pool; };
   const sPick = snd('snd/peta.mp3', .45, 3), sUnpick = snd('snd/peta-rev.mp3', .45), sNext = snd('snd/factclick.mp3', .55), sBack = snd('snd/peta-rev.mp3', .4), sKey = snd('snd/key.mp3', .42, 5), sChirp = snd('snd/chirp.mp3', .5), sOpen = snd('snd/click.mp3', .5), sCash = snd('snd/kaching.mp3', .6, 1);
   const sfx = (pool, r = 1) => { try { const a = pool[pool.i++ % pool.length]; window.VHS && VHS.attach(a); a.preservesPitch = a.mozPreservesPitch = a.webkitPreservesPitch = false; a.playbackRate = r; a.currentTime = 0; a.play().catch(() => {}); } catch (e) {} };
   const touch = () => matchMedia('(hover:none),(pointer:coarse)').matches;
@@ -2826,7 +2837,7 @@ html.dark .brief .go{color:#10294a}
 /* ---------- gallery: "Conheça meus melhores trabalhos" ---------- */
 .gal{position:fixed;inset:0;z-index:250;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;color:var(--ink);background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px;background-position:-1px -1px;background-attachment:local}
 .gal[hidden]{display:none}
-.gal-in{width:min(1000px,100%);margin:0 auto;padding:40px 24px 70px 96px;box-sizing:border-box}
+.gal-in{width:min(1000px,100%);margin:0 auto;padding:40px 24px 0 96px;box-sizing:border-box}
 .gal-back{position:fixed;left:14px;top:14px;z-index:2;display:grid;place-items:center;width:52px;height:52px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
 .gal-back svg{width:46px;height:46px;filter:url(#rough)}
 .gal-back{isolation:isolate}.gal-back::before{content:"";position:absolute;inset:-4px;z-index:-1;border-radius:50%;background:var(--bk,#ffd600);transform:scale(0);transition:transform .3s cubic-bezier(.3,1.6,.5,1);filter:url(#rough)}
@@ -2856,6 +2867,17 @@ html.dark .brief .go{color:#10294a}
 .g-fan figcaption{margin:8px 4px 0;font:600 14px/1.2 Poppins,sans-serif}
 .g-ph{display:grid;place-items:center;width:100%;height:100%;font:700 15px/1.2 'Pixelify Sans',Poppins,sans-serif;color:#10294a99;text-align:center;padding:12px;box-sizing:border-box;background:repeating-linear-gradient(-45deg,#cec8ba 0 14px,#d9d4c8 14px 28px)}
 .g-more{height:1px}
+.g-foot{margin-top:56px;background:#10294a;color:#f6f3ee;padding:30px 24px 22px 96px;position:relative}
+.g-foot::before{content:"";position:absolute;left:0;right:0;top:-10px;height:14px;background:radial-gradient(circle at 8px 0,transparent 8px,#10294a 8.5px) 0 0/16px 14px repeat-x}
+.gf-in{width:min(1000px,100%);margin:0 auto;display:flex;align-items:center;gap:18px;box-sizing:border-box;padding-left:0}
+.gf-logo{width:44px;height:auto;filter:invert(1) brightness(1.6)}
+.gf-txt{display:flex;flex-direction:column;gap:3px;margin-right:auto}
+.gf-txt b{font:800 19px/1.1 Poppins,sans-serif;letter-spacing:-.4px}
+.gf-txt span{font:600 13px/1.2 'Pixelify Sans',Poppins,sans-serif;opacity:.75;letter-spacing:.3px}
+.gf-mail{color:#ffd600;text-decoration:none;font:600 15px/1 Poppins,sans-serif}.gf-mail:hover{text-decoration:underline;text-underline-offset:4px}
+.gf-c{width:min(1000px,100%);margin:18px auto 0;padding-top:14px;border-top:1.5px solid #f6f3ee33;font:500 12px/1.3 Poppins,sans-serif;opacity:.6}
+html.dark .g-foot{background:#06101d}html.dark .g-foot::before{background:radial-gradient(circle at 8px 0,transparent 8px,#06101d 8.5px) 0 0/16px 14px repeat-x}
+@media(max-width:639px){.g-foot{padding:26px 20px 20px}.gf-in{flex-wrap:wrap;gap:12px 14px}.gf-mail{width:100%;font-size:14px}}
 .g-soc{display:flex;justify-content:center;gap:16px;margin-top:22px}
 .g-soc a{position:relative;isolation:isolate;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#f6f3ee;text-decoration:none;transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
 .g-soc a::before{content:"";position:absolute;inset:0;z-index:-1;border:3px solid #10294a;border-radius:50%;filter:url(#rough)}
@@ -2879,7 +2901,7 @@ html.dark .brief .go{color:#10294a}
 #galBtn:hover .gar,#galBtn:focus-visible .gar{transform:translateX(7px)}
 html.dark #galBtn{background:none!important}
 @media(max-width:639px){#galBtn{padding:9px 16px 9px 26px!important}#galBtn em{font-size:21px!important}#galBtn .gar{width:64px;height:36px}}
-.g-end{margin:40px 0 0;padding-bottom:40px;text-align:center}
+.g-end{margin:40px 0 0;padding-bottom:0;text-align:center}
 .g-end button{margin-top:14px;padding:12px 22px;border:2.5px solid var(--ink);border-radius:999px;background:none;color:var(--ink);font:600 15px/1 Poppins,sans-serif;cursor:pointer}
 .g-end button:hover{background:var(--ink);color:var(--paper)}
 .g-zoom{position:fixed;inset:0;z-index:3;display:grid;place-items:center;padding:20px;background:#10294acc;cursor:zoom-out}
@@ -2889,7 +2911,7 @@ html.dark #galBtn{background:none!important}
 .g-zf.on img{transform:scale(2.4)}.g-zf.on{cursor:zoom-out}
 html.galon,html.galon body{overflow:hidden}
 @media(max-width:639px){
-  .gal-in{padding:92px 18px 60px}
+  .gal-in{padding:92px 18px 0}
   .gal-back{left:8px;top:10px}
   .g-top{grid-template-columns:1fr;gap:26px}
   .g-fans{gap:14px}.g-fan{margin-bottom:14px}
@@ -2915,6 +2937,17 @@ html.galon,html.galon body{overflow:hidden}
         <a href="mailto:raffpsart@gmail.com" aria-label="E-mail" title="raffpsart@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="#10294a" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg></a>
       </div></div>
   </div>
+  <footer class="g-foot">
+    <div class="gf-in">
+      <img class="gf-logo" src="img/logo.webp" alt="rfps" width="260" height="343" loading="lazy">
+      <div class="gf-txt">
+        <b>Rafael de Faria</b>
+        <span>Ilustração · Design · Direção artística</span>
+      </div>
+      <a class="gf-mail" href="mailto:raffpsart@gmail.com">raffpsart@gmail.com</a>
+    </div>
+    <p class="gf-c">© <span id="gfY">2026</span> Rafael de Faria · todos os direitos reservados</p>
+  </footer>
   <div class="g-zoom" id="gZoom" hidden><div class="g-zf"><img alt=""></div></div>
 </section>
 <script>
@@ -2950,7 +2983,7 @@ html.galon,html.galon body{overflow:hidden}
   const top = document.getElementById('gTop'), fans = document.getElementById('gFans'), more = document.getElementById('gMore'), end = document.getElementById('gEnd'), zoom = document.getElementById('gZoom');
   const au = (src, v) => { try { const a = new Audio(src); a.volume = v; a.play().catch(() => {}); } catch (e) {} };
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  top.innerHTML = TOP.map((p, i) => `<a class="g-card" href="${esc(p.url)}" target="_blank" rel="noopener"><div class="im">${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.t)}" decoding="async">` : `<div class="g-ph g-cv" style="--c:${esc(p.c || '#cec8ba')}">${esc(p.s || '')}</div>`}</div><b>${esc(p.t)}</b><i>${esc(p.s || '')} →</i></a>`).join('');
+  const buildTop = () => top.innerHTML = TOP.map((p, i) => `<a class="g-card" href="${esc(p.url)}" target="_blank" rel="noopener"><div class="im">${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.t)}" decoding="async">` : `<div class="g-ph g-cv" style="--c:${esc(p.c || '#cec8ba')}">${esc(p.s || '')}</div>`}</div><b>${esc(p.t)}</b><i>${esc(p.s || '')} →</i></a>`).join('');
   let shown = 0;
   /* masonry: each artwork goes under the shortest column (3 across, 2 on phones) */
   const nCols = () => innerWidth < 640 ? 2 : 3;
@@ -3008,6 +3041,7 @@ html.galon,html.galon body{overflow:hidden}
     if (!gal.hidden) return;
     back = document.activeElement; gal.hidden = false; root.classList.add('galon'); gal.scrollTop = 0;
     window.bgMusic && bgMusic.duck(true); songGo(true);
+    if (!top.children.length) buildTop();   /* the covers load only once the gallery opens */
     if (!shown) addBatch(); else if (fans.children.length !== nCols() || lastN !== nCols()) { lastN = nCols(); build(); }
     moreIO ? moreIO.observe(more) : (() => { while (shown < FANS.length) addBatch(); })();
     if (push) try { history.pushState({ gal: 1 }, '', '#trabalhos'); } catch (e) {}
@@ -3034,10 +3068,14 @@ html.galon,html.galon body{overflow:hidden}
   const zf = zoom.querySelector('.g-zf'), zi = zf.querySelector('img');
   const aim = e => { const r = zf.getBoundingClientRect(); zi.style.transformOrigin = `${Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100))}% ${Math.max(0, Math.min(100, (e.clientY - r.top) / r.height * 100))}%`; };
   const closeZoom = () => { zoom.hidden = true; zf.classList.remove('on'); au('snd/peta-rev.mp3', .35); };
-  fans.addEventListener('click', e => { const im = e.target.closest('.g-fan img'); if (!im) return; zi.src = im.src; zi.alt = im.alt; zf.classList.remove('on'); zoom.hidden = false; au('snd/click.mp3', .5); try { zf.animate({ scale: [.9, 1], opacity: [0, 1] }, { duration: 220, easing: 'cubic-bezier(.3,1.4,.5,1)' }); } catch (err) {} });
+  let zArm = 0, zAt = null;
+  fans.addEventListener('click', e => { const im = e.target.closest('.g-fan img'); if (!im) return; zArm = performance.now() + 350; zAt = [e.clientX, e.clientY]; zi.style.transformOrigin = ''; zi.src = im.src; zi.alt = im.alt; zf.classList.remove('on'); zoom.hidden = false; au('snd/click.mp3', .5); try { zf.animate({ scale: [.9, 1], opacity: [0, 1] }, { duration: 220, easing: 'cubic-bezier(.3,1.4,.5,1)' }); } catch (err) {} });
   /* mouse: zooms while over the picture, following the pointer */
-  zf.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { aim(e); zf.classList.add('on'); } });
-  zf.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || zf.classList.contains('on')) aim(e); });
+  const zReady = e => performance.now() > zArm && (!zAt || Math.hypot(e.clientX - zAt[0], e.clientY - zAt[1]) > 12);   /* opened under the cursor: wait for a real move */
+  zf.addEventListener('pointermove', e => {
+    if (e.pointerType === 'mouse') { if (!zf.classList.contains('on')) { if (!zReady(e)) return; zAt = null; zf.classList.add('on'); } aim(e); }
+    else if (zf.classList.contains('on')) aim(e);
+  });
   zf.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') zf.classList.remove('on'); });
   /* touch: a tap zooms in where it lands (drag to look around), another tap zooms back out */
   let tap = null;
@@ -3050,6 +3088,7 @@ html.galon,html.galon body{overflow:hidden}
   addEventListener('keydown', e => { if (gal.hidden) return; e.stopImmediatePropagation(); if (e.key === 'Escape') zoom.hidden ? close(false) : closeZoom(); }, true);
   /* the pencil, comments and creatures never react to taps inside the gallery */
   ['pointerdown', 'pointerup', 'click', 'dblclick', 'contextmenu'].forEach(t => gal.addEventListener(t, e => e.stopPropagation()));
+  try { document.getElementById('gfY').textContent = new Date().getFullYear(); } catch (e) {}
   if (location.hash === '#trabalhos') open(false);
 }
 </script>

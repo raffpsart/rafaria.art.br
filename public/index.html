@@ -2933,6 +2933,62 @@ html.galon,html.galon body{overflow:hidden}
   .gal-back{border-radius:50%;background:var(--paper)}
 }
 @media (prefers-reduced-motion:reduce){.g-fan{opacity:1;transform:none}.gal .kick,.gal h2,.gal .lead,.gal h3,.g-card b,.g-card i,.g-fan figcaption,.g-end{filter:none}}
+
+/* ===== buttons: three kinds, no shadows anywhere =====
+   1. main buttons: rounded rectangle, hand-drawn ink outline, paper (or the name's gradient)
+   2. secondary actions: just text + arrow, no box
+   3. icons: just the icon, no circle */
+.box,.links a,.brief .go,.brief .vbtn,.brief .chip,.cm-new button{
+  position:relative;isolation:isolate;border:0!important;box-shadow:none!important;background:var(--paper)!important;color:var(--ink)!important}
+.box,.links a,.brief .go,.brief .vbtn{border-radius:18px!important}
+.brief .chip,.cm-new button{border-radius:12px!important}
+.box::before,.links a::before,.brief .go::before,.brief .vbtn::before,.brief .chip::before,.cm-new button::before{
+  content:""!important;display:block!important;position:absolute!important;inset:0!important;z-index:-1!important;
+  border:3px solid currentColor!important;border-radius:inherit!important;background:none!important;box-shadow:none!important;
+  transform:none!important;opacity:1!important;filter:url(#rough)!important}
+.brief .go,.brief .vbtn,.brief .chip{filter:none!important}
+.box:hover,.mail:hover .box,.links a:hover,.brief .go:hover,.brief .vbtn:hover,.brief .chip:hover,.cm-new button:hover{background:color-mix(in srgb,var(--ink) 9%,var(--paper))!important;filter:none!important}
+.brief .chip[aria-pressed=true]{background:#f2136a!important;color:#fff!important}
+.brief .go:active,.brief .vbtn:active{translate:0 1px}
+.brief .go[disabled]{opacity:.55}
+.brief .vbtn[data-via=zap] svg{color:#1fae55}.brief .vbtn[data-via=mail] svg{color:#ea4335}
+.brief::before{box-shadow:none!important}
+/* 2. secondary actions: text with an arrow */
+.g-btn,.brief .back{border:0!important;box-shadow:none!important;background:none!important;border-radius:0!important;color:var(--ink)!important;padding-left:4px!important;padding-right:4px!important}
+.g-btn::before,.brief .back::before{display:none!important}
+.g-btn:hover,.brief .back:hover{background:none!important;color:var(--pink)!important}
+.g-btn,.brief .back{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.brief .back{filter:none!important}
+/* 3. icons: no circles */
+.ico,.g-soc a,.brief .x,html.lite .nuke-rst{border:0!important;box-shadow:none!important;background:none!important;border-radius:0!important}
+.ico::before,.g-soc a::before,.brief .x::before,html.lite .nuke-rst::before{display:none!important}
+.ico:hover,.g-soc a:hover,.brief .x:hover{background:none!important;color:var(--pink)!important}
+
+.g-soc a{background:none!important}.g-soc a svg,.g-soc .be{filter:none}
+.gal-back{background:none!important}
+@media(max-width:639px){.ico{color:#f6f3ee!important}}
+.gf-soc{gap:18px!important}.gf-soc a{width:auto!important;height:auto!important}.gf-soc svg,.gf-soc .be{filter:brightness(0) invert(.96)!important;width:24px!important;height:24px!important}.gf-soc .be{font-size:22px!important}
+.gf-soc a:hover svg,.gf-soc a:hover .be{filter:none!important}   /* cream on the dark footer, the icon's own colour on hover */
+/* the three highlighted actions */
+/* "Conheça meus melhores trabalhos" and "Quero uma arte assim": pills with the hand-drawn outline and the pink arrow */
+#galBtn,.g-ask{position:relative;isolation:isolate;border:0!important;box-shadow:none!important;background:var(--paper)!important;color:var(--ink)!important;border-radius:999px!important}
+#galBtn::before,.g-ask::before{content:""!important;display:block!important;position:absolute!important;inset:0!important;z-index:-1!important;border:3px solid var(--ink)!important;border-radius:inherit!important;background:none!important;filter:url(#rough)!important}
+#galBtn:hover,.g-ask:hover{background:color-mix(in srgb,var(--ink) 9%,var(--paper))!important}
+#galBtn em,.g-ask span{text-decoration:none!important}
+/* WhatsApp: a green circle, white symbol, hand-drawn outline */
+.zapfab{border:0!important;box-shadow:none!important;background:#25d366!important;border-radius:50%!important;filter:none!important;isolation:isolate}
+.zapfab::before{content:"";position:absolute;inset:0;z-index:-1;border:3px solid #10294a;border-radius:50%;filter:url(#rough)}
+.zapfab svg{width:30px!important;height:30px!important}.zapfab svg path{fill:#fff}
+.zapfab:hover{background:#2fe072!important}
+@media(max-width:639px){.zapfab::before{border-color:#f6f3ee}}
+html.dark .box,html.dark .links a{background:var(--paper)!important}
+/* the "Rafael de Faria" buttons: the buttons that were yellow-orange keep that lettering's gradient, with a dark-brown outline and text (still no shadow) */
+.box,.brief .go,.cm-new button,
+.box:hover,.mail:hover .box,.brief .go:hover,.cm-new button:hover,
+html.dark .box{background:linear-gradient(180deg,#ffe23a 0%,#ffb400 48%,#ff7410 100%)!important;color:#5a2208!important}
+.box:hover,.mail:hover .box,.brief .go:hover,.cm-new button:hover{filter:brightness(1.06)!important}
+.box,.brief .go,.cm-new button,.box:hover,.mail:hover .box,.brief .go:hover,.cm-new button:hover,html.dark .box,.box svg,.box b{color:#10294a!important}   /* dark text */
+.box::before,.brief .go::before,.cm-new button::before{border-color:#10294a!important}   /* black outline, like the other buttons */
 </style>
 <section class="gal" id="gal" tabindex="-1" hidden aria-label="Meus melhores trabalhos">
   <div class="g-px g-grid" aria-hidden="true"></div>

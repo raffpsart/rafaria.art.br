@@ -33,6 +33,11 @@ a,button{color:inherit;cursor:url("img/cur-hand.png") 12 1,pointer;cursor:image-
 .wow{pointer-events:auto}
 .tap,.st{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-drag:none}
 .sp{right:-16px;bottom:30px;width:74px;z-index:2}@media(min-width:640px){.sp{right:-20px;bottom:56px;width:96px}}
+
+/* nothing is selectable, copyable or draggable, except where people type */
+html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,[contenteditable]{-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important}
+img,a{-webkit-user-drag:none}
 </style>
 <style>
 html.dark{--paper:#0e1a2c;--grid:#1d4f57;--ink:#f3ecdf;color-scheme:dark}
@@ -84,7 +89,7 @@ html.lite .mark-btn.pop{animation:mpop-lite .45s cubic-bezier(.3,1.7,.5,1)}@keyf
   </div>
 
   <div class="side">
-  <img class="arc" src="img/arco.webp" alt="para Ilustração, Design e Direção Artística" width="1000" height="137">
+  <img class="arc" data-src="img/arco.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="para Ilustração, Design e Direção Artística" width="1000" height="137">
 
 <style>
 .hero{position:relative;padding:8px 0 22px;text-align:center}
@@ -124,7 +129,7 @@ html.lite .mark-btn.pop{animation:mpop-lite .45s cubic-bezier(.3,1.7,.5,1)}@keyf
     <div style="position:relative">
     <h1 class="name" id="name" tabindex="0" role="button" aria-label="Rafael de Faria: clique para tocar, segure para estourar"><img draggable="false" class="n1" src="img/rafael.webp" alt="Rafael de Faria" width="900" height="557"><img draggable="false" class="n2" src="img/defaria.webp" alt="" width="900" height="449"><img draggable="false" class="n3" src="img/copy.webp" alt="" width="168" height="171"></h1>
     </div>
-    <img class="pill" src="img/pill.webp" alt="soluções criativas" width="700" height="112">
+    <img class="pill" data-src="img/pill.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="soluções criativas" width="700" height="112">
   </section>
 </div>
 <div class="act">
@@ -180,6 +185,7 @@ html.lite .mark-btn.pop{animation:mpop-lite .45s cubic-bezier(.3,1.7,.5,1)}@keyf
   /* contact, link-in-bio style: a stack of big buttons, same width, label centred, icon on the left */
   .box{min-height:196px!important;padding:14px 76px 100px 96px!important;justify-content:center;text-align:center}   /* taller: the three tags sit inside its lower part */
   .box .ic{position:absolute;left:24px;top:20px;margin-top:0;width:68px!important;height:68px!important}
+  .notif{width:44px;height:44px;top:-18px;right:6px;border-width:5px}.notif::after{border-width:5px;inset:-5px}
   .box b{flex:none!important;font-size:31px!important;white-space:nowrap;margin-left:22px}
   .act .box{margin-bottom:20px!important}
   .links{gap:20px!important;top:0!important}
@@ -190,12 +196,16 @@ html.lite .mark-btn.pop{animation:mpop-lite .45s cubic-bezier(.3,1.7,.5,1)}@keyf
   .links a::after{display:none}
   .act{margin-top:0}
   .act .cta{width:80%;margin:-8px auto 10px;position:relative;z-index:4}   /* always its own space, above the contact button, never covered */
-  main{padding-bottom:78px}
   /* the blue bar becomes the dock for the three small buttons, centred (its moving text steps aside) */
   .tick{height:66px;line-height:66px}
   .tick span{visibility:hidden}
   .ico{bottom:15px!important;right:auto!important;color:#f6f3ee!important;width:40px;height:40px}
-  .ico.cur{left:calc(50% - 95px)!important}.ico.shot{left:calc(50% - 45px)!important}.ico.rst{left:calc(50% + 5px)!important}.ico.mus{left:calc(50% + 55px)!important}
+  .ico.cur,.ico.shot,.ico.rst,.fact,.act .cta,.nuke-rst{display:none!important}   /* phones: no "bora criar junto", tips, print or reset */
+  .ico.mus{left:16px!important}
+  /* the column fills the screen height, its blocks spread evenly with room to breathe */
+  main{display:flex;flex-direction:column;justify-content:space-evenly;padding:18px 26px 22px!important}
+  .top,.hero,.act{flex:none}
+  .act .box{margin-bottom:34px!important}.links{gap:26px!important}
   .ico svg{width:24px;height:24px}
 }
 .mail:hover .t1{transform:rotate(-2deg) translateY(3px)}
@@ -203,11 +213,12 @@ html.lite .mark-btn.pop{animation:mpop-lite .45s cubic-bezier(.3,1.7,.5,1)}@keyf
 .mail:hover .t3{transform:rotate(-4deg) translateY(3px)}
 </style>
 
-  <div class="cta" aria-hidden="true"><img class="c-ol" src="img/olhos.webp" alt="" width="260" height="241"><img class="c-cr" src="img/criar.webp" alt="" width="700" height="450"><img class="c-bo" src="img/bora.webp" alt="" width="420" height="217"><img class="c-ju" src="img/junto.webp" alt="" width="600" height="210"></div>
+  <div class="cta" aria-hidden="true"><img class="c-ol" data-src="img/olhos.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="260" height="241"><img class="c-cr" data-src="img/criar.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="700" height="450"><img class="c-bo" data-src="img/bora.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="420" height="217"><img class="c-ju" data-src="img/junto.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="600" height="210"></div>
   <a class="mail" id="mail" href="mailto:raffpsart@gmail.com" aria-label="Quero um orçamento: abre um briefing rápido">
     <div class="box">
       <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#10294a" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg></span>
       <b id="addr">Quero um orçamento</b>
+      <span class="notif" aria-hidden="true"></span>
       <span class="tag t1">✶ orçamentos ✶</span><span class="tag t2">✶ projetos ✶</span><span class="tag t3">✶ encomendas ✶</span>
     </div>
   </a>
@@ -215,6 +226,26 @@ html.lite .mark-btn.pop{animation:mpop-lite .45s cubic-bezier(.3,1.7,.5,1)}@keyf
 <style>
 .links{position:relative;top:-26px;display:grid;gap:12px;margin:0;padding:0;list-style:none}   /* starts a little higher, closer to the contact button */
 .links li{position:relative;z-index:1}
+/* WhatsApp: a small round button floating in a corner, always at hand */
+.zapfab{position:fixed;left:18px;bottom:58px;z-index:45;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#25d366;border:3px solid #10294a;filter:url(#boil-soft);transition:scale .15s}
+.zapfab svg{width:30px;height:30px}
+.zapfab:hover{scale:1.08}.zapfab:active{scale:.94}
+@media (max-width:639px){.zapfab{left:auto;right:12px;bottom:7px;width:52px;height:52px;border-color:#f6f3ee;box-shadow:none}.zapfab svg{width:30px;height:30px}}   /* phones: inside the blue bar, at its right end */
+html.nuked .zapfab{display:none}
+
+/* a little red notification on "Quero um orçamento", bouncing every few seconds until the briefing is opened */
+.notif{position:absolute;top:-10px;right:-9px;z-index:3;width:24px;height:24px;border:3px solid #10294a;border-radius:50%;background:#e3122b;animation:notif 2.6s ease-in-out infinite;pointer-events:none}
+.notif::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:3px solid #e3122b;animation:notifring 2.6s ease-out infinite}
+@keyframes notif{0%,62%,100%{transform:scale(1) rotate(0)}66%{transform:scale(1.28) rotate(-14deg)}72%{transform:scale(1.1) rotate(12deg)}78%{transform:scale(1.2) rotate(-8deg)}84%{transform:scale(1) rotate(0)}}
+@keyframes notifring{0%,60%{transform:scale(1);opacity:0}64%{opacity:.9}100%{transform:scale(2.3);opacity:0}}
+html.briefed .notif{display:none}
+/* the whole button joins in: a little jump and wiggle in time with the dot, then rests */
+.mail{animation:askme 2.6s ease-in-out infinite;transform-origin:50% 60%}
+.mail .box .ic{animation:askic 2.6s ease-in-out infinite}
+@keyframes askme{0%,62%,100%{transform:none}66%{transform:translateY(-6px) scale(1.035) rotate(-1.2deg)}72%{transform:translateY(-2px) scale(1.02) rotate(1deg)}78%{transform:translateY(-4px) scale(1.03) rotate(-.6deg)}86%{transform:none}}
+@keyframes askic{0%,62%,100%{transform:none}66%{transform:rotate(-14deg) scale(1.15)}72%{transform:rotate(10deg) scale(1.08)}78%{transform:rotate(-6deg) scale(1.1)}86%{transform:none}}
+.mail:hover,html.briefed .mail,html.briefed .mail .box .ic{animation:none}
+@media (prefers-reduced-motion:reduce){.notif,.notif::after,.mail,.mail .box .ic{animation:none}}
 .links a{position:relative;isolation:isolate;display:flex;align-items:center;gap:18px;min-height:60px;padding:8px 20px;text-decoration:none;color:var(--ink);background:#cec8ba;border-radius:20px;transition:background .2s,transform .2s}
 .links a::before{content:"";position:absolute;inset:0;z-index:-1;border:3px solid var(--ink);border-radius:20px;filter:url(#rough)}
 .links a:hover{background:#d9d4c8;transform:translateY(-2px)}
@@ -232,6 +263,7 @@ html.lite .mark-btn.pop{animation:mpop-lite .45s cubic-bezier(.3,1.7,.5,1)}@keyf
   <ul class="links">
     <li><a href="https://www.behance.net/rafaeldefaria" target="_blank" rel="noopener"><span class="ic be">Bē</span><em>Meu portfólio</em></a></li>
     <li><a href="https://instagram.com/rafaria.art" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#4a35d6" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="#4a35d6" stroke="none"/></svg></span><em>Instagram</em></a></li>
+    <li><a href="#trabalhos" id="galBtn"><em>Conheça meus melhores trabalhos</em><svg class="gar" viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h34M26 3l10 9-10 9"/></svg></a></li>
   </ul>
 </div>
 </main>
@@ -302,6 +334,9 @@ html.dark .smoke{background:radial-gradient(closest-side,#5d6575cc,#4a5263 45%,#
 html.dark .nuke-rst{color:#ece5d6}
 html:not(.nuked) .nuke-rst svg{stroke-width:3;filter:url(#boil) drop-shadow(0 0 6px var(--paper)) drop-shadow(0 0 3px var(--paper))}   /* over the page it keeps a soft paper halo so it reads, nothing more */
 .nuke-rst svg{width:46px;height:46px}
+html.lite .nuke-rst{isolation:isolate}
+html.lite .nuke-rst::before{content:"";position:absolute;inset:0;z-index:-1;background:#fff;border:3px solid #0d2c3f;border-radius:18px;box-shadow:0 4px 0 #0d2c3f;filter:url(#boil-soft)}   /* phones: a white square around it, easy to spot and tap */
+html.lite .nuke-rst{color:#0d2c3f!important}html.lite .nuke-rst svg{filter:url(#boil)!important}
 .nuke-rst:hover{background:#0d2c3f14;scale:1.08}
 @keyframes nrin{from{scale:.3;opacity:0}}
 .megaflash{position:fixed;inset:0;z-index:90;pointer-events:none;background:#fff;animation:mf 2.8s ease-out forwards}
@@ -316,6 +351,7 @@ html.drawing,html.drawing *{cursor:url("img/cur-pencil.png") 1 31,crosshair;curs
 </style>
 <div id="glow" aria-hidden="true"></div><div id="waves" aria-hidden="true"></div><div id="fx" aria-hidden="true"></div><canvas id="pad" aria-hidden="true"></canvas><canvas id="dust" aria-hidden="true"></canvas>
 <button class="ico shot" id="shot" type="button" aria-label="Print da tela" title="print: salvar uma imagem da tela"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/></svg></button>
+<a class="zapfab" href="https://wa.me/5544984091244?text=Ol%C3%A1%2C%20Rafael!%20Vim%20pelo%20seu%20site%20e%20queria%20conversar%20sobre%20um%20projeto%20%3A)" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp" title="chamar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.4c.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg></a>
 <button class="ico cur" id="cur" type="button" aria-label="Curiosidades" title="curiosidades"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0012 3z"/></svg></button>
 <button class="ico pip" id="pip" type="button" aria-label="Pipeta" title="pipeta: pegar cor do site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5l5 5"/><path d="M17 2.5a2.1 2.1 0 013 3L17.5 8 16 6.5"/><path d="M15.5 7.5L6 17l-2 1 1-2 9.5-9.5"/></svg><span class="sw" aria-hidden="true" hidden></span></button>
 <button class="ico rst" id="rst" type="button" aria-label="Reiniciar" title="reiniciar: tudo no lugar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 109-9 9.5 9.5 0 00-6.5 2.7L3 8"/><path d="M3 3v5h5"/></svg></button>
@@ -349,6 +385,12 @@ html.dark .bug img{filter:brightness(0) invert(1)}
 <div class="tick" aria-hidden="true"><span>✶ DISPONÍVEL PARA NOVOS PROJETOS ✶ ILUSTRAÇÃO ✶ DESIGN ✶ DIREÇÃO ARTÍSTICA ✶ ESCREVA PARA RAFFPSART@GMAIL.COM ✶</span></div>
 
 <script>
+{ /* images phones never show (arc, pill, "bora criar junto"): loaded only on wider screens */
+  const wake = () => { if (innerWidth < 640) return; document.querySelectorAll('img[data-src]').forEach(i => { i.src = i.dataset.src; i.removeAttribute('data-src'); }); };
+  wake(); addEventListener('resize', wake);
+}
+</script>
+<script>
 {
   // the page always fits the window: no scrolling, no zooming
   const main = document.querySelector('main'), root = document.documentElement;
@@ -356,14 +398,15 @@ html.dark .bug img{filter:brightness(0) invert(1)}
     const phone = innerWidth < 640, avail = innerHeight - ((document.querySelector('.tick') || {}).offsetHeight || 46);
     root.classList.toggle('lite', phone || matchMedia('(pointer:coarse)').matches);   // phones and touch screens: light visual effects only
     root.style.setProperty('--s', 1); window.__s = 1;
-    main.style.width = main.style.margin = main.style.transformOrigin = '';
+    main.style.width = main.style.margin = main.style.transformOrigin = main.style.minHeight = '';
     let s;
     if (phone) {
       // phones: everything fits the height, and the column is widened so it still fills the whole screen width
-      main.style.margin = '0'; main.style.transformOrigin = '0 0';
+      main.style.margin = '0'; main.style.transformOrigin = '0 0'; main.style.minHeight = '';
       s = 1;
-      for (let i = 0; i < 3; i++) { main.style.width = (innerWidth / s) + 'px'; s = Math.min(1, avail / main.scrollHeight); }
+      for (let i = 0; i < 4; i++) { main.style.width = (innerWidth / s) + 'px'; s = Math.min(1, avail * .9 / main.scrollHeight, innerWidth / 640); }   /* never narrower than 640 design px, so the buttons keep their proportions */
       main.style.width = (innerWidth / s) + 'px';
+      main.style.minHeight = (avail / s) + 'px';   /* the spare tenth becomes even breathing room between the blocks */
     } else {
       // narrow windows (a side panel, a tablet): the same two-column layout, scaled down and centred
       const mw = main.offsetWidth;
@@ -433,7 +476,7 @@ window.VHS = (() => {
 <script>
 {
   const el = document.getElementById('name');
-  const mk = (f, v) => { const a = new Audio(f); a.preload = 'auto'; a.volume = v; return a; };
+  const mk = (f, v) => { const a = new Audio(f); a.preload = 'none'; a.volume = v; return a; };
   const hitA = mk('snd/hit.mp3', .5), comboA = mk('snd/combo.mp3', .5);
   const rnd = () => .7 + Math.random() * .75;
   let pf = 1;
@@ -562,7 +605,7 @@ window.VHS = (() => {
 </script>
 <script>
 {
-  const mk = (f, v) => { const a = new Audio(f); a.preload = 'auto'; a.volume = v; return a; };
+  const mk = (f, v) => { const a = new Audio(f); a.preload = 'none'; a.volume = v; return a; };
   const clickA = mk('snd/click.mp3', .5), pissA = mk('snd/pisseim.mp3', .5), wowA = mk('snd/wow.mp3', .5);
   const play = (a, lo = .8, span = .6) => { try { VHS.attach(a); a.preservesPitch = a.mozPreservesPitch = a.webkitPreservesPitch = false; a.playbackRate = lo + Math.random() * span; a.currentTime = 0; const p = a.play(); if (p) p.catch(() => {}); } catch (e) {} };
   const winkA = mk('snd/wink.mp3', .28);
@@ -763,8 +806,8 @@ window.VHS = (() => {
   });
   addEventListener('blur', () => { if (jDown) { jDown = 0; junto.classList.remove('held'); if (inf) shrink(); } });
   ['pointercancel', 'lostpointercapture'].forEach(t => junto.addEventListener(t, () => { if (inf && !junto._busy) shrink(); }));
-  const OPEN = 'img/olhos.webp', SHUT = 'img/olhos-fechados.webp'; new Image().src = SHUT; new Image().src = OPEN;
-  const SQUINT = 'img/olhos-squint.webp'; new Image().src = SQUINT;
+  const OPEN = 'img/olhos.webp', SHUT = 'img/olhos-fechados.webp', SQUINT = 'img/olhos-squint.webp';
+  if (innerWidth >= 640) { new Image().src = SHUT; new Image().src = OPEN; new Image().src = SQUINT; }   /* phones don't show the eyes */
   // eyes: open / shut / squint. Every new action cancels the timers of the one before, so nothing can leave them stuck
   const EYE = { open: OPEN, shut: SHUT, squint: SQUINT };
   let eyeState = 'open', eyeTimers = [], eyeHeld = false, eyeBusyUntil = 0;
@@ -797,16 +840,24 @@ window.VHS = (() => {
     clearTimeout(cubeStop); clearInterval(cubeFade);
     cubeStop = setTimeout(() => { cubeFade = setInterval(() => { cubeA.volume = Math.max(0, cubeA.volume - .09); if (cubeA.volume <= 0) { clearInterval(cubeFade); cubeA.pause(); cubeA.volume = .45; } }, 16); }, Math.max(0, at));
   }
+  // held star: spins steadily like a record, one full turn per bar of "cube" (4 beats, ≈139 bpm, following the speed it was given)
+  const BEAT = 60 / 139.2;
+  function beatSpin(el) {
+    const a = el.getAnimations().find(x => x.animationName === 'spin'); if (!a) return;
+    const turn = 4 * BEAT / (cubeA.playbackRate || 1);   // seconds per turn
+    a.play(); a.updatePlaybackRate(14 / turn);          // the normal turn takes 14 s
+  }
+  function beatStop(el) { const a = el.getAnimations().find(x => x.animationName === 'spin'); if (a) a.updatePlaybackRate(1); }
   const spinRate = (el, r) => { try { el.getAnimations().forEach(a => { if (a.animationName === 'spin') a.updatePlaybackRate(r); }); } catch (err) {} };   // changes speed without jumping
   document.querySelectorAll('.st').forEach(el => {
     el.addEventListener('pointerdown', e => {
       if (e.button) return;
       clearTimeout(cubeStop); clearInterval(cubeFade); cubeA.volume = .45; cubeA.held = false;
       try { VHS.attach(cubeA); cubeA.preservesPitch = cubeA.mozPreservesPitch = cubeA.webkitPreservesPitch = false; cubeA.playbackRate = .75 + Math.random() * .6; cubeA.loop = true; cubeA.currentTime = 0;   /* loops for as long as the star is held */ cubeA.play().catch(() => {}); } catch (err) {}   // a different pitch every time
-      spinRate(el, .25);   // held: it turns slowly
+      beatSpin(el);   // held: it spins like a record, in time with the music
       cubeA.t0 = performance.now(); clearTimeout(cubeHold); cubeHold = setTimeout(() => { cubeA.held = true; }, 200);   // held: it keeps playing until let go
     });
-    const up = () => { spinRate(el, 1); clearTimeout(cubeHold); if (cubeA.t0) cubeOff(cubeA.held ? 0 : 200 - (performance.now() - cubeA.t0)); cubeA.t0 = 0; };   // let go: the sound stops (a quick click still gets its 0.2 s)
+    const up = () => { beatStop(el); spinRate(el, 1); clearTimeout(cubeHold); if (cubeA.t0) cubeOff(cubeA.held ? 0 : 200 - (performance.now() - cubeA.t0)); cubeA.t0 = 0; };   // let go: the sound stops (a quick click still gets its 0.2 s)
     el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); el.addEventListener('lostpointercapture', up);
   });
   document.querySelectorAll('.st').forEach(el => el.addEventListener('click', e => {
@@ -830,6 +881,8 @@ window.VHS = (() => {
   // background track: bitcrushed loop, very quiet, through the VHS chain
   const btn = document.getElementById('mus');
   let on = true; try { on = localStorage.getItem('rf-music') !== '0'; } catch (e) {}
+  let ducked = false;   /* the gallery plays its own song: the main track rests meanwhile */
+  window.bgMusic = { on: () => on, duck(v) { ducked = !!v; fade(); } };
   let ac = null, bus = null, el = null, fullG = null, darkG = null, gt = 0;
   const root = document.documentElement;
   function mode(now) {
@@ -895,7 +948,7 @@ window.VHS = (() => {
   }
   function fade() {
     if (!bus) return;
-    const t = ac.currentTime; bus.gain.cancelScheduledValues(t); bus.gain.setValueAtTime(bus.gain.value, t); bus.gain.linearRampToValueAtTime(on ? .065 : 0, t + 1.2);
+    const t = ac.currentTime; bus.gain.cancelScheduledValues(t); bus.gain.setValueAtTime(bus.gain.value, t); bus.gain.linearRampToValueAtTime(on && !ducked ? .065 : 0, t + 1.2);
     if (on && el.paused) { const p = el.play(); if (p) p.catch(() => {}); }
   }
   const sync = () => btn.setAttribute('aria-pressed', on);
@@ -930,6 +983,7 @@ window.VHS = (() => {
     try { localStorage.setItem('rf-music', on ? '1' : '0'); } catch (e) {}
     if (on) start();
     fade();
+    window.galMusic && galMusic.sync();
   });
 }
 </script>
@@ -967,7 +1021,7 @@ window.VHS = (() => {
     let sx = 0, sy = 0, ox = 0, oy = 0, id = null, moved = false, tx = 0, ty = 0;
     el._set = (x, y) => { tx = x; ty = y; el.style.transition = 'none'; el.style.translate = x + 'px ' + y + 'px'; requestAnimationFrame(() => { el.style.transition = ''; }); };
     el._pos = () => [tx, ty];
-    el._reset = () => { tx = ty = 0; el.getAnimations().forEach(a => a.cancel()); el.style.transition = 'none'; el.style.translate = ''; requestAnimationFrame(() => { el.style.transition = ''; }); };
+    el._reset = () => { tx = ty = 0; el.getAnimations().forEach(a => { if (a.animationName) { a.updatePlaybackRate(1); if (a.playState === 'paused') a.play(); } else a.cancel(); });   /* stop the push-around effects, keep CSS loops like the stars' spin */ el.style.transition = 'none'; el.style.translate = ''; requestAnimationFrame(() => { el.style.transition = ''; }); };
     // the link only works while it is not being dragged: href is parked during a hold
     const park = () => { if (!link) return; clearTimeout(link._t); if (link.hasAttribute('href')) { link.dataset.href = link.getAttribute('href'); link.removeAttribute('href'); } };
     const unpark = () => { if (link && link.dataset.href && !link.querySelector('.held') && !link.classList.contains('held')) { link.setAttribute('href', link.dataset.href); delete link.dataset.href; } };
@@ -1156,7 +1210,7 @@ window.VHS = (() => {
     if (v === 0) scratch.t = setTimeout(() => { try { pen.pause(); } catch (e) {} }, 250);
   }
   const W = 7, strokes = []; let cur = null, parts = [], raf = 0, dpr = 1;
-  const busy = '.bug,a,button,img,input,textarea,.brief-wrap,.cm-bub,.cm-pin,.cm-tip,.fact,.ico,.drag,.clr,#pip,.name,.tap,.st,.mus,.clr,.wow,.mark-btn,.tag,.tick';
+  const busy = '.bug,a,button,img,input,textarea,.brief-wrap,.gal,.cm-bub,.cm-pin,.cm-tip,.fact,.ico,.drag,.clr,#pip,.name,.tap,.st,.mus,.clr,.wow,.mark-btn,.tag,.tick';
   function grain(col) {
     const c = document.createElement('canvas'); c.width = c.height = 48; const g = c.getContext('2d');
     g.fillStyle = col; g.globalAlpha = .92; g.fillRect(0, 0, 48, 48);
@@ -1255,7 +1309,7 @@ window.VHS = (() => {
   let pend = null, curId = null;
   addEventListener('pointerdown', e => {
     if (cur && e.pointerId !== curId) { up(); return; }                       // a second finger: the stroke just ends
-    if (e.button || (e.target.closest && e.target.closest(busy)) || root.classList.contains('commenting') || root.classList.contains('picking')) return;
+    if (innerWidth < 640 || e.button || (e.target.closest && e.target.closest(busy)) || root.classList.contains('commenting') || root.classList.contains('picking')) return;   /* phones: no drawing */
     if (e.pointerType === 'touch') { if (!e.isPrimary) { pend = null; return; } pend = [e.clientX, e.clientY, e.pointerId]; return; }
     e.preventDefault(); begin(e, e.pointerId);
   });
@@ -1521,7 +1575,7 @@ window.VHS = (() => {
   // first solid pixel going down from y0 to y1 at x (the exact top of whatever is under the feet)
   function scanDown(N, x, y0, y1) { for (let y = Math.floor(y0); y <= y1; y++) if (solidAt(N, x, y)) return y; return null; }
   // ---------- sounds ----------
-  const pool = [0, 1, 2, 3].map(() => { const a = new Audio('snd/duck.mp3'); a._bug = true; return a; }); let pi = 0;
+  const pool = [0, 1, 2, 3].map(() => { const a = new Audio('snd/duck.mp3'); a.preload = 'none'; a._bug = true; return a; }); let pi = 0;
   function squeak(rate = 1.5 + Math.random() * .6, vol = .3) { try { const a = pool[pi++ % pool.length]; window.VHS && VHS.attach(a); a.volume = vol; a.preservesPitch = a.mozPreservesPitch = a.webkitPreservesPitch = false; a.playbackRate = clamp(rate, .5, 4); a.currentTime = 0; a.play().catch(() => {}); } catch (e) {} }
   let lastBump = 0;
   function bump(v = .32) { const t = now0(); if (t - lastBump < 130) return; lastBump = t; squeak(1.2 + Math.random() * .9, v); }
@@ -2297,7 +2351,7 @@ html.dark .cm-crumb{border-color:#f3ecdf}
   const ago = t => { const m = Math.max(0, Math.floor((Date.now() - t) / 60000)); return m < 1 ? 'agora mesmo' : m < 60 ? `há ${m} min` : `há ${Math.floor(m / 60)} h`; };
   // where a comment sits: on top of one of the page's objects (the name, the logo, a button...), at the same spot on that object
   // whatever the screen size; anywhere else, at the same spot of the page. Objects that were dragged or blown away don't drag comments along.
-  const ANCH = { name: '#name', logo: '.mark-btn', wow: '.wow', pill: '.pill', cta: '.cta', box: '.box', port: '.links li:nth-child(1) a', insta: '.links li:nth-child(2) a' };
+  const ANCH = { name: '#name', logo: '.mark-btn', wow: '.wow', pill: '.pill', cta: '.cta', box: '.box', port: '.links li:nth-child(1) a', insta: '.links li:nth-child(2) a', gal: '.links li:nth-child(3) a' };
   const baseRect = el => { const r = el.getBoundingClientRect(); const [tx, ty] = el._pos ? el._pos() : [0, 0]; return { left: r.left - tx, top: r.top - ty, width: r.width || 1, height: r.height || 1 }; };
   const toPos = (x, y) => {
     let best = null;
@@ -2350,7 +2404,7 @@ html.dark .cm-crumb{border-color:#f3ecdf}
   }
   pull(); setInterval(() => { if (!document.hidden) pull(); }, 20000);
   // comment sounds: a cute stamp when one opens (played backwards when it closes), a rubber stamp when one is posted, a click per key typed
-  const sfx = (f, v, n = 3) => { const pool = Array.from({ length: n }, () => { const a = new Audio(f); a.preload = 'auto'; a.volume = v; a._bug = true; return a; }); pool.i = 0; return pool; };   // a few copies, so quick repeats overlap
+  const sfx = (f, v, n = 3) => { const pool = Array.from({ length: n }, () => { const a = new Audio(f); a.preload = 'none'; a.volume = v; a._bug = true; return a; }); pool.i = 0; return pool; };   // a few copies, so quick repeats overlap
   const petaA = sfx('snd/peta.mp3', .45), petaRevA = sfx('snd/peta-rev.mp3', .45), stampA = sfx('snd/stamp.mp3', .55), keyA = sfx('snd/key.mp3', .42, 5), chirpA = sfx('snd/chirp.mp3', .5), tipA = sfx('snd/click.mp3', .5), factA = sfx('snd/factclick.mp3', .6), burps = ['snd/burp1.mp3', 'snd/burp2.mp3', 'snd/burp3.mp3'].map(f => sfx(f, .38, 1));
   const sfxPlay = (pool, r = 1) => { try { const c = pool[pool.i++ % pool.length]; window.VHS && VHS.attach(c); c.preservesPitch = c.mozPreservesPitch = c.webkitPreservesPitch = false; c.playbackRate = r; c.currentTime = 0; c.play().catch(() => {}); } catch (e) {} };
   const paper = () => sfxPlay(petaA, .97 + Math.random() * .06);
@@ -2403,7 +2457,7 @@ html.dark .cm-crumb{border-color:#f3ecdf}
     } catch (e) { end(); }
   }
   // eaten: the pin flies into the creature's beak, gulp, then it reads the comment out loud
-  const munchA = new Audio('snd/munch.mp3'); munchA.preload = 'auto'; munchA.volume = .55; munchA._bug = true;
+  const munchA = new Audio('snd/munch.mp3'); munchA.preload = 'none'; munchA.volume = .55; munchA._bug = true;
   function munch() { try { const a = munchA.cloneNode(); a._bug = true; a.volume = .55; a.playbackRate = .95 + Math.random() * .15; a.play().catch(() => {}); } catch (e) {} }
   // crumbs of the comment flying out of the beak
   function crumbs(x, y, col, dir) {
@@ -2565,7 +2619,7 @@ html.dark .cm-crumb{border-color:#f3ecdf}
 </script>
 <style>
 /* ---------- briefing form, in steps (opens from "Quero um orçamento") ---------- */
-.brief-wrap{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:16px;background:#10294a59;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.brief-wrap{position:fixed;inset:0;z-index:260;display:grid;place-items:center;padding:16px;background:#10294a59;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
 .brief-wrap[hidden]{display:none}
 .brief{position:relative;width:min(540px,100%);max-height:min(92vh,760px);display:flex;flex-direction:column;color:var(--ink);isolation:isolate}
 .brief::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--paper,#f6f3ee);border:3px solid var(--ink);border-radius:24px;box-shadow:0 7px 0 var(--ink);filter:url(#boil-soft)}
@@ -2585,15 +2639,18 @@ html.dark .cm-crumb{border-color:#f3ecdf}
 .brief input[type=text],.brief input[type=email],.brief textarea{display:block;width:100%;box-sizing:border-box;padding:11px 14px;border:2.5px solid var(--ink);border-radius:14px;background:#fff;color:#10294a;font:500 15px/1.35 Poppins,sans-serif;outline:0}
 .brief input:focus,.brief textarea:focus{box-shadow:0 0 0 3px #ffd600}
 .brief textarea{min-height:120px;resize:vertical}
-.brief .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}   /* even columns, every option the same width */
-.brief .chips[data-multi]{grid-template-columns:repeat(3,minmax(0,1fr))}
-.brief .chips[data-one] .chip:last-child:nth-child(odd){grid-column:1/-1}   /* an odd one out spans the row, so nothing hangs to one side */
-.brief .chips[data-multi] .chip:last-child:nth-child(3n+1){grid-column:1/-1}
-.brief .chip{display:flex;align-items:center;justify-content:center;min-height:46px;padding:9px 12px;border:2.5px solid var(--ink);border-radius:999px;background:none;color:var(--ink);font:600 14px/1.15 Poppins,sans-serif;text-align:center;cursor:pointer;transition:background .15s,transform .15s}
+.brief .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:54px;gap:9px}   /* even columns, every option the same width */
+.brief .chips[data-multi]{grid-template-columns:repeat(6,minmax(0,1fr))}
+.brief .chips[data-multi] .chip{grid-column:span 2}
+.brief .chips[data-multi] .chip.star{grid-column:1/-1}
+.brief .chips[data-multi] .chip:not(.star):nth-last-child(-n+2){grid-column:span 3}   /* 1 across, then 3 + 2: every row filled edge to edge */
+.brief .chips[data-one]:not(:has(.star)) .chip:last-child:nth-child(odd){grid-column:1/-1}   /* an odd one out spans the row, so nothing hangs to one side */
+.brief .chip{display:flex;align-items:center;justify-content:center;height:100%;min-height:0;padding:9px 12px;border:2.5px solid var(--ink);border-radius:999px;background:none;color:var(--ink);font:600 14px/1.15 Poppins,sans-serif;text-align:center;cursor:pointer;transition:background .15s,transform .15s}
 /* the scribble on the words too, like the rest of the site */
 .brief h2,.brief .kick,.brief .lead,.brief label.t,.brief .chip,.brief .back,.brief .go,.brief .err,.brief .cnt,.brief .done p{filter:url(#boil-soft)}
 .brief .chip:hover{transform:translateY(-1px)}
 .brief .chip[aria-pressed=true]{background:#f2136a;border-color:#f2136a;color:#fff}
+.brief .chip.star{grid-column:1/-1}   /* the main choice: first, across the whole row, same look as the others */
 .brief .cnt{margin-top:4px;text-align:right;font:600 11px/1 Poppins,sans-serif;opacity:.55}
 .brief .err{display:none;margin:8px 0 0;color:#e3122b;font:600 12.5px/1.3 Poppins,sans-serif}
 .brief .bad .err,.brief .err.on{display:block}
@@ -2624,7 +2681,7 @@ html.dark .cm-crumb{border-color:#f3ecdf}
 .brief.sent form{display:none}.brief.sent .done{display:block}
 html.dark .brief input[type=text],html.dark .brief input[type=email],html.dark .brief textarea{background:#1c2b44;color:#f3ecdf}
 html.dark .brief .go{color:#10294a}
-@media (max-width:639px){.brief .chips[data-multi]{grid-template-columns:repeat(2,minmax(0,1fr))}.brief .chips[data-multi] .chip:last-child:nth-child(3n+1){grid-column:auto}.brief .chips[data-multi] .chip:last-child:nth-child(odd){grid-column:1/-1}.brief-wrap{padding:10px;align-items:end}.brief{max-height:90vh}.brief-in{padding:20px 18px 18px}.brief h2{font-size:22px}.brief input[type=text],.brief input[type=email],.brief textarea{font-size:16px}}
+@media (max-width:639px){.brief .chips[data-multi]{grid-template-columns:repeat(2,minmax(0,1fr))}.brief .chips[data-multi] .chip,.brief .chips[data-multi] .chip:not(.star):nth-last-child(-n+2){grid-column:auto}.brief .chips[data-multi] .chip.star,.brief .chips[data-multi] .chip:not(.star):last-child{grid-column:1/-1}.brief-wrap{padding:10px;align-items:end}.brief{max-height:90vh}.brief-in{padding:20px 18px 18px}.brief h2{font-size:22px}.brief input[type=text],.brief input[type=email],.brief textarea{font-size:16px}}
 @media (prefers-reduced-motion:reduce){.brief::before,.brief h2,.brief .kick,.brief .lead,.brief label.t,.brief .chip,.brief .back,.brief .go,.brief .err,.brief .cnt,.brief .done p{filter:none}}
 </style>
 <div class="brief-wrap" id="briefWrap" hidden>
@@ -2636,20 +2693,23 @@ html.dark .brief .go{color:#10294a}
         <section class="step" data-s="tipos">
           <p class="kick">PASSO 1 DE 6</p><h2 id="briefT">Bora criar junto<span>?</span></h2>
           <p class="lead">O que você precisa? Pode marcar mais de um.</p>
-          <div class="chips" data-multi="tipos"><button type="button" class="chip">Ilustração</button><button type="button" class="chip">Identidade visual</button><button type="button" class="chip">Logo</button><button type="button" class="chip">Posts para redes sociais</button><button type="button" class="chip">Thumbnail</button><button type="button" class="chip">Estampa / produto</button><button type="button" class="chip">Outro</button></div>
+          <div class="chips" data-multi="tipos"><button type="button" class="chip star">Ilustração</button><button type="button" class="chip">Identidade visual</button><button type="button" class="chip">Logo</button><button type="button" class="chip">Posts para redes sociais</button><button type="button" class="chip">Thumbnail</button><button type="button" class="chip">Outro</button></div>
           <p class="err">Escolhe pelo menos uma opção.</p>
         </section>
         <section class="step" data-s="para">
           <p class="kick">PASSO 2 DE 6</p><h2>É para quem<span>?</span></h2><p class="lead">Escolha uma opção.</p>
-          <div class="chips" data-one="para"><button type="button" class="chip">Uso pessoal</button><button type="button" class="chip">Minha marca / empresa</button><button type="button" class="chip">Agência / cliente</button></div>
+          <div class="chips" data-one="para"><button type="button" class="chip star">Minha marca / empresa</button><button type="button" class="chip">Uso pessoal</button><button type="button" class="chip">Agência / cliente</button></div>
+          <p class="err">Escolhe uma opção pra continuar.</p>
         </section>
         <section class="step" data-s="prazo">
           <p class="kick">PASSO 3 DE 6</p><h2>Pra quando<span>?</span></h2><p class="lead">Escolha uma opção.</p>
-          <div class="chips" data-one="prazo"><button type="button" class="chip">Sem pressa</button><button type="button" class="chip">Até 1 mês</button><button type="button" class="chip">Até 2 semanas</button><button type="button" class="chip">Urgente</button></div>
+          <div class="chips" data-one="prazo"><button type="button" class="chip">Urgente</button><button type="button" class="chip">Até 2 semanas</button><button type="button" class="chip">Até 1 mês</button><button type="button" class="chip">Sem pressa</button></div>
+          <p class="err">Escolhe um prazo pra continuar.</p>
         </section>
         <section class="step" data-s="verba">
           <p class="kick">PASSO 4 DE 6</p><h2>Quanto pretende investir<span>?</span></h2><p class="lead">Só pra eu montar uma proposta que faça sentido pra você.</p>
           <div class="chips" data-one="verba"><button type="button" class="chip">Até R$ 500</button><button type="button" class="chip">R$ 500 a 1.500</button><button type="button" class="chip">R$ 1.500 a 5.000</button><button type="button" class="chip">Acima de R$ 5.000</button><button type="button" class="chip">Ainda não sei</button></div>
+          <p class="err">Escolhe uma faixa pra continuar.</p>
         </section>
         <section class="step" data-s="desc">
           <p class="kick">PASSO 5 DE 6</p><h2>Conta do projeto<span>!</span></h2><p class="lead">O que é, onde vai ser usado, o estilo que você imagina, referências…</p>
@@ -2668,14 +2728,22 @@ html.dark .brief .go{color:#10294a}
   </div>
 </div>
 <script>
+// WhatsApp circle: a short message tone as it opens
+{ const z = document.querySelector('.zapfab'), a = new Audio('snd/sms.mp3'); a.preload = 'none'; a.volume = .55; a._bug = true;
+  z && z.addEventListener('click', () => { try { window.VHS && VHS.attach(a); a.currentTime = 0; a.play().catch(() => {}); } catch (e) {} }); }
+</script>
+<script>
 // briefing in 6 short steps: what → for whom → when → budget → about it → name & e-mail.
 // At the end it is sent by WhatsApp or by e-mail, already written, from the visitor's own app.
 {
-  const wrap = document.getElementById('briefWrap'), card = wrap.querySelector('.brief'), form = wrap.querySelector('form'), mail = document.getElementById('mail');
+  const root0 = document.documentElement, wrap = document.getElementById('briefWrap'), card = wrap.querySelector('.brief'), form = wrap.querySelector('form'), mail = document.getElementById('mail');
   const $ = s => form.querySelector(s), steps = [...form.querySelectorAll('.step')], dots = [...form.querySelectorAll('.bar i')];
   const go = form.querySelector('.go'), backB = form.querySelector('.back');
   let back = null, at = 0;
-  const stampA = new Audio('snd/stamp.mp3'); stampA.preload = 'none'; stampA.volume = .55; stampA._bug = true;
+  // sounds along the way, the same family as the comments; the end rings the till
+  const snd = (f, v, n = 2) => { const pool = Array.from({ length: n }, () => { const a = new Audio(f); a.preload = 'none'; a.volume = v; a._bug = true; return a; }); pool.i = 0; return pool; };
+  const sPick = snd('snd/peta.mp3', .45, 3), sUnpick = snd('snd/peta-rev.mp3', .45), sNext = snd('snd/factclick.mp3', .55), sBack = snd('snd/peta-rev.mp3', .4), sKey = snd('snd/key.mp3', .42, 5), sChirp = snd('snd/chirp.mp3', .5), sOpen = snd('snd/click.mp3', .5), sCash = snd('snd/kaching.mp3', .6, 1);
+  const sfx = (pool, r = 1) => { try { const a = pool[pool.i++ % pool.length]; window.VHS && VHS.attach(a); a.preservesPitch = a.mozPreservesPitch = a.webkitPreservesPitch = false; a.playbackRate = r; a.currentTime = 0; a.play().catch(() => {}); } catch (e) {} };
   const touch = () => matchMedia('(hover:none),(pointer:coarse)').matches;
   function show(i, dir = 1) {
     at = Math.max(0, Math.min(steps.length - 1, i));
@@ -2687,7 +2755,8 @@ html.dark .brief .go{color:#10294a}
     const f = steps[at].querySelector('input:not(.hp), textarea'); if (f && !touch()) setTimeout(() => f.focus({ preventScroll: true }), 60);
   }
   function open() {
-    back = document.activeElement; card.classList.remove('sent'); wrap.hidden = false; show(0);
+    root0.classList.add('briefed');   // the badge rests once the briefing has been opened (comes back on the next visit)
+    back = document.activeElement; card.classList.remove('sent'); wrap.hidden = false; show(0); sfx(sOpen);
     try { card.animate({ scale: [.85, 1.03, 1], opacity: [0, 1, 1] }, { duration: 320, easing: 'cubic-bezier(.3,1.5,.5,1)' }); } catch (e) {}
   }
   function close() { wrap.hidden = true; if (back && back.focus) try { back.focus({ preventScroll: true }); } catch (e) {} }
@@ -2695,24 +2764,26 @@ html.dark .brief .go{color:#10294a}
   wrap.querySelector('.x').addEventListener('click', close);
   wrap.querySelector('.ok').addEventListener('click', close);
   wrap.addEventListener('pointerdown', e => { if (e.target === wrap) close(); });
-  wrap.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') close(); });   // typing here never fires the site's shortcuts
+  wrap.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') close();
+    else if (e.target.matches('input, textarea') && e.key && (e.key.length === 1 || e.key === 'Backspace' || e.key === 'Delete')) sfx(sKey, .9 + Math.random() * .25); });   // typing here never fires the site's shortcuts
   addEventListener('keydown', e => { if (!wrap.hidden && e.key === 'Escape') close(); });
-  backB.addEventListener('click', () => show(at - 1, -1));
+  backB.addEventListener('click', () => { sfx(sBack, .95); show(at - 1, -1); });
   // choices: tap to pick; on a one-answer step, picking moves on by itself
   form.querySelectorAll('.chips').forEach(g => g.addEventListener('click', e => {
     const c = e.target.closest('.chip'); if (!c) return;
     if (g.dataset.one) g.querySelectorAll('.chip').forEach(o => { if (o !== c) o.setAttribute('aria-pressed', 'false'); });
     const on = c.getAttribute('aria-pressed') !== 'true'; c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    on ? sfx(sPick, .9 + Math.random() * .25) : sfx(sUnpick, .95);   // the comment stamp (backwards when unpicked)
     steps[at].querySelector('.err')?.classList.remove('on');
   }));
   const picked = k => [...form.querySelectorAll(`[data-multi="${k}"] .chip[aria-pressed=true], [data-one="${k}"] .chip[aria-pressed=true]`)].map(c => c.textContent);
   $('#bDesc').addEventListener('input', e => { $('.cnt span').textContent = e.target.value.length; });
   form.querySelectorAll('input, textarea').forEach(i => i.addEventListener('input', () => { const f = i.closest('[data-f]'); f && f.classList.remove('bad'); }));
   const data = () => ({ nome: $('#bNome').value.trim(), email: '', tipos: picked('tipos'), para: picked('para')[0] || '', prazo: picked('prazo')[0] || '', verba: picked('verba')[0] || '', desc: $('#bDesc').value.trim(), site: form.site.value });
-  // what each step needs before moving on (steps 2–4 are optional)
+  // what each step needs before moving on (all of them are required)
   function ok(i, d) {
     const k = steps[i].dataset.s, bad = [];
-    if (k === 'tipos' && !d.tipos.length) { steps[i].querySelector('.err').classList.add('on'); return false; }
+    if ((k === 'tipos' && !d.tipos.length) || (['para', 'prazo', 'verba'].includes(k) && !d[k])) { steps[i].querySelector('.err').classList.add('on'); return false; }   // every question needs an answer
     if (k === 'desc' && d.desc.length < 10) bad.push('desc');
     if (k === 'quem' && !d.nome) bad.push('nome');
     bad.forEach(f => form.querySelector(`[data-f="${f}"]`).classList.add('bad'));
@@ -2721,13 +2792,13 @@ html.dark .brief .go{color:#10294a}
   }
   function done() {
     card.classList.add('sent'); wrap.querySelector('.brief-in').scrollTop = 0; try { wrap.querySelector('.ok').focus({ preventScroll: true }); } catch (e) {}
-    try { window.VHS && VHS.attach(stampA); stampA.currentTime = 0; stampA.play().catch(() => {}); } catch (e) {}
+    sfx(sCash);   // ka-ching!
     window.cheerBugs && cheerBugs();   // the little guys are happy about it too
   }
   form.addEventListener('submit', e => {
     e.preventDefault(); const d = data();
     if (!ok(at, d)) return;
-    if (at < steps.length - 1) show(at + 1);   // Enter or "Continuar": next step (the last one sends with its own buttons)
+    if (at < steps.length - 1) { sfx(sNext, .96 + Math.random() * .08); show(at + 1); if (at === steps.length - 1) sfx(sChirp, .8 + Math.random() * .5); }   // Enter or "Continuar"; the last step chirps
   });
   const ZAP = '5544984091244';
   // the message reads like a note written by hand: one flowing text, joined by connectives
@@ -2761,5 +2832,361 @@ html.dark .brief .go{color:#10294a}
 }
 </script>
 
+
+<style>
+/* ---------- gallery: "Conheça meus melhores trabalhos" ---------- */
+.gal{position:fixed;inset:0;z-index:250;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;color:var(--ink);background-color:var(--paper)}
+.gal[hidden]{display:none}
+/* parallax: the grid paper drifts at half speed, two layers of doodles at their own depths */
+.g-px{position:fixed;left:0;right:0;top:0;pointer-events:none;z-index:0;will-change:transform}
+.g-grid{bottom:-52px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px;background-position:-1px -1px}
+.gal-in,.g-foot{position:relative;z-index:1}
+.gal-in{width:min(1000px,100%);margin:0 auto;padding:40px 24px 0 96px;box-sizing:border-box}
+.gal-back{position:fixed;left:14px;top:14px;z-index:2;display:grid;place-items:center;width:52px;height:52px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+.gal-back svg{width:46px;height:46px;filter:url(#rough)}
+.gal-back{isolation:isolate}.gal-back::before{content:"";position:absolute;inset:-4px;z-index:-1;border-radius:50%;background:var(--bk,#ffd600);transform:scale(0);transition:transform .3s cubic-bezier(.3,1.6,.5,1);filter:url(#rough)}
+.gal-back:hover::before,.gal-back:focus-visible::before{transform:scale(1)}
+.gal-back:hover{transform:translateX(-3px) rotate(-8deg) scale(1.06)}
+.gal .kick{margin:6px 0 4px;font:700 14px/1 'Pixelify Sans',Poppins,sans-serif;letter-spacing:.6px;color:var(--pink)}
+.gal h2{margin:0 0 6px;font:800 clamp(30px,5vw,46px)/1.05 Poppins,sans-serif;letter-spacing:-1.2px}
+.gal h2 span{color:var(--pink)}
+.gal .lead{margin:0 0 28px;font:500 15px/1.45 Poppins,sans-serif;opacity:.75}
+.gal h3{margin:54px 0 16px;font:700 22px/1.1 Poppins,sans-serif;letter-spacing:-.4px}
+.gal h3 small{font:600 13px/1 'Pixelify Sans',Poppins,sans-serif;opacity:.6;margin-left:8px;letter-spacing:0}
+.gal .kick,.gal h2,.gal .lead,.gal h3,.g-card b,.g-fan figcaption{filter:url(#boil-soft)}
+.g-top{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:26px}
+.g-card{position:relative;display:block;text-decoration:none;color:var(--ink);isolation:isolate;transition:transform .25s}
+.g-card .im{position:relative;aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:#cec8ba}
+.g-card .im::after,.g-fan .im::after{content:"";position:absolute;inset:0;border:3px solid var(--ink);border-radius:inherit;filter:url(#rough);pointer-events:none}
+.g-card img,.g-fan img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.g-card:hover{transform:translateY(-4px) rotate(-.6deg)}
+.g-card:hover img{transform:scale(1.05)}
+.g-card b{display:block;margin:12px 4px 0;font:700 17px/1.2 Poppins,sans-serif}
+.g-card .tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 4px 0}
+.g-card i{display:inline-block;margin:0;padding:5px 11px 4px;border:2.5px solid var(--ink);border-radius:999px;background:none;color:var(--ink);font:700 13px/1 'Pixelify Sans',Poppins,sans-serif;font-style:normal;letter-spacing:.4px;text-transform:uppercase}
+.g-card .n{position:absolute;left:12px;top:12px;z-index:1;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--yel);color:#10294a;font:700 16px/1 'Pixelify Sans',sans-serif;border:2.5px solid #10294a}
+.g-fans{display:flex;gap:20px;align-items:flex-start}.g-col{flex:1;min-width:0}
+.g-fan{margin:0 0 20px;opacity:0;transform:translateY(26px) rotate(var(--r,0deg));transition:opacity .5s,transform .6s cubic-bezier(.3,1.4,.5,1)}
+.g-fan.in{opacity:1;transform:rotate(var(--r,0deg))}
+.g-fan .im{position:relative;border-radius:16px;overflow:hidden;background:#cec8ba;cursor:zoom-in}
+.g-fan figcaption{margin:8px 4px 0;font:600 14px/1.2 Poppins,sans-serif}
+.g-ph{display:grid;place-items:center;width:100%;height:100%;font:700 15px/1.2 'Pixelify Sans',Poppins,sans-serif;color:#10294a99;text-align:center;padding:12px;box-sizing:border-box;background:repeating-linear-gradient(-45deg,#cec8ba 0 14px,#d9d4c8 14px 28px)}
+.g-more{height:1px}
+/* magnifier cursor over the art and in the enlarged view (hotspot = centre of the lens) */
+.g-fan .im,.g-zf,.g-zf.on{cursor:url("img/cur-zoom.png") 20 14,zoom-in!important;cursor:image-set(url("img/cur-zoom.png") 1x,url("img/cur-zoom@2x.png") 2x) 20 14,zoom-in!important}
+/* the dark backdrop around an enlarged piece (click = close): the same magnifier, mirrored */
+.g-zoom{cursor:url("img/cur-zoomout.png") 14 14,zoom-out!important;cursor:image-set(url("img/cur-zoomout.png") 1x,url("img/cur-zoomout@2x.png") 2x) 14 14,zoom-out!important}
+/* closing call: opens the quote briefing (quiet, outlined) */
+.g-ask{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:12px;width:fit-content;max-width:100%;margin:34px auto 0;padding:13px 22px 13px 26px;border:0;border-radius:999px;background:none;color:var(--ink);cursor:pointer;font:700 clamp(17px,2.2vw,21px)/1.2 Poppins,sans-serif;letter-spacing:-.3px}
+.g-ask::before{content:"";position:absolute;inset:0;z-index:-1;border:3px solid var(--ink);border-radius:inherit;filter:url(#rough)}
+.g-ask svg{flex:none;width:46px;height:26px;color:#f2136a;filter:url(#rough);transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+.g-ask:hover{background:#10294a12}.g-ask:hover svg{transform:translateX(6px)}
+@media(max-width:639px){.g-ask{font-size:clamp(12px,3.45vw,16px);letter-spacing:-.3px;padding:12px 14px 12px 18px;gap:14px;white-space:nowrap}.g-ask svg{width:26px;height:16px}}
+@media(max-width:639px){.g-15{display:none}}
+.g-foot{margin-top:56px;background:#10294a;color:#f6f3ee;padding:30px 24px 22px 96px;position:relative}
+.g-foot::before{content:"";position:absolute;left:0;right:0;top:-10px;height:14px;background:radial-gradient(circle at 8px 0,transparent 8px,#10294a 8.5px) 0 0/16px 14px repeat-x}
+.gf-in{width:min(1000px,100%);margin:0 auto;display:flex;align-items:center;gap:18px;box-sizing:border-box;padding-left:0}
+.gf-logo{width:44px;height:auto;filter:invert(1) brightness(1.6)}
+.gf-txt{display:flex;flex-direction:column;gap:3px;margin-right:auto}
+.gf-txt b{font:800 19px/1.1 Poppins,sans-serif;letter-spacing:-.4px}
+.gf-txt span{font:600 13px/1.2 'Pixelify Sans',Poppins,sans-serif;opacity:.75;letter-spacing:.3px}
+.gf-mail{color:#ffd600;text-decoration:none;font:600 13px/1.3 Poppins,sans-serif;opacity:1}.gf-mail:hover{text-decoration:underline;text-underline-offset:4px}
+.gf-c{width:min(1000px,100%);margin:18px auto 0;padding-top:14px;border-top:1.5px solid #f6f3ee33;font:500 12px/1.3 Poppins,sans-serif;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px}.gf-c>span{opacity:.6}
+.gf-soc{margin:0!important;gap:12px!important}.gf-soc a{width:48px!important;height:48px!important}.gf-soc a::before{border-color:#f6f3ee!important}.gf-soc svg{width:25px!important;height:25px!important}.gf-soc .be{font-size:20px!important}
+html.dark .g-foot{background:#06101d}html.dark .g-foot::before{background:radial-gradient(circle at 8px 0,transparent 8px,#06101d 8.5px) 0 0/16px 14px repeat-x}
+@media(max-width:639px){.g-foot{padding:26px 20px 20px}.gf-in{flex-wrap:wrap;gap:16px 14px}.gf-soc{width:100%;justify-content:flex-start!important}}
+.g-soc{display:flex;justify-content:center;gap:16px;margin-top:22px}
+.g-soc a{position:relative;isolation:isolate;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#f6f3ee;text-decoration:none;transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+.g-soc a::before{content:"";position:absolute;inset:0;z-index:-1;border:3px solid #10294a;border-radius:50%;filter:url(#rough)}
+.g-soc svg{width:30px;height:30px;filter:url(#rough)}.g-soc .be{font-size:24px;line-height:1}
+.g-soc a:hover{transform:translateY(-4px) rotate(-8deg) scale(1.08)}
+.g-soc a:nth-child(2):hover{transform:translateY(-4px) rotate(7deg) scale(1.08)}
+.g-btn{display:inline-flex;align-items:center;gap:10px;position:relative;isolation:isolate;margin-top:22px;padding:9px 16px 9px 22px;border-radius:999px;color:var(--ink);text-decoration:none;font:600 16px/1.2 Poppins,sans-serif}
+.g-btn::before{content:"";position:absolute;inset:0;z-index:-1;border:3px solid var(--ink);border-radius:999px;filter:url(#rough)}
+.g-btn svg{width:46px;height:26px;color:var(--pink);filter:url(#rough);transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+.g-btn:hover{background:#10294a12}.g-btn:hover svg{transform:translateX(6px)}
+.gal-in>.g-btn{display:flex;width:fit-content;margin:26px auto 0}
+.g-cv{background:var(--c);color:#fff;font:800 clamp(24px,3.4vw,34px)/1 Poppins,sans-serif;letter-spacing:-.8px;filter:url(#boil-soft)}.g-cv[style*='#ffd600']{color:#10294a}
+.gal-back:focus:not(:focus-visible),.gal:focus{outline:none}
+/* the gallery link: plain text and a big arrow, no grey box */
+#galBtn{width:fit-content;margin-inline:auto;min-height:0!important;padding:7px 14px 7px 22px!important;gap:10px!important;justify-content:center!important;background:none!important;border-radius:999px!important;transform:none}
+#galBtn::after{display:none!important}
+#galBtn::before{display:block!important;border-radius:999px!important;border-width:3px!important}
+#galBtn:hover{background:#10294a12!important}
+#galBtn em{flex:none!important;font:600 16px/1.2 Poppins,sans-serif!important;letter-spacing:-.2px;filter:url(#boil-soft)}
+#galBtn .gar{flex:none;width:58px;height:32px;color:var(--pink);filter:url(#rough);transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+#galBtn:hover .gar,#galBtn:focus-visible .gar{transform:translateX(7px)}
+html.dark #galBtn{background:none!important}
+@media(max-width:639px){#galBtn{padding:9px 16px 9px 26px!important}#galBtn em{font-size:21px!important}#galBtn .gar{width:64px;height:36px}}
+.g-end{margin:4px 0 0;padding-bottom:0;text-align:center}
+.g-zoom{position:fixed;inset:0;z-index:3;display:grid;place-items:center;padding:20px;background:#10294acc;cursor:zoom-out}
+.g-zoom[hidden]{display:none}
+.g-zf{position:relative;overflow:hidden;border-radius:12px;border:3px solid #f6f3ee;line-height:0;cursor:zoom-in;touch-action:none}
+.g-zf img{display:block;max-width:calc(100vw - 46px);max-height:calc(100vh - 46px);max-height:calc(100dvh - 46px);width:auto;height:auto;transition:transform .25s ease-out;transform-origin:50% 50%}
+.g-zf.on img{transform:scale(2.4)}.g-zf.on{cursor:zoom-out}
+html.galon,html.galon body{overflow:hidden}
+@media(max-width:639px){
+  .gal-in{padding:92px 18px 0}
+  .gal-back{left:8px;top:10px}
+  .g-top{grid-template-columns:1fr;gap:26px}
+  .g-fans{gap:14px}.g-fan{margin-bottom:14px}
+  .gal-back{border-radius:50%;background:var(--paper)}
+}
+@media (prefers-reduced-motion:reduce){.g-fan{opacity:1;transform:none}.gal .kick,.gal h2,.gal .lead,.gal h3,.g-card b,.g-card i,.g-fan figcaption,.g-end{filter:none}}
+
+/* ===== buttons: three kinds, no shadows anywhere =====
+   1. main buttons: rounded rectangle, hand-drawn ink outline, paper (or the name's gradient)
+   2. secondary actions: just text + arrow, no box
+   3. icons: just the icon, no circle */
+.box,.links a,.brief .go,.brief .vbtn,.brief .chip,.cm-new button{
+  position:relative;isolation:isolate;border:0!important;box-shadow:none!important;background:var(--paper)!important;color:var(--ink)!important}
+.box,.links a,.brief .go,.brief .vbtn{border-radius:18px!important}
+.brief .chip,.cm-new button{border-radius:12px!important}
+.box::before,.links a::before,.brief .go::before,.brief .vbtn::before,.brief .chip::before,.cm-new button::before{
+  content:""!important;display:block!important;position:absolute!important;inset:0!important;z-index:-1!important;
+  border:3px solid currentColor!important;border-radius:inherit!important;background:none!important;box-shadow:none!important;
+  transform:none!important;opacity:1!important;filter:url(#rough)!important}
+.brief .go,.brief .vbtn,.brief .chip{filter:none!important}
+.box:hover,.mail:hover .box,.links a:hover,.brief .go:hover,.brief .vbtn:hover,.brief .chip:hover,.cm-new button:hover{background:color-mix(in srgb,var(--ink) 9%,var(--paper))!important;filter:none!important}
+.brief .chip[aria-pressed=true]{background:#f2136a!important;color:#fff!important}
+.brief .go:active,.brief .vbtn:active{translate:0 1px}
+.brief .go[disabled]{opacity:.55}
+.brief .vbtn[data-via=zap] svg{color:#1fae55}.brief .vbtn[data-via=mail] svg{color:#ea4335}
+.brief::before{box-shadow:none!important}
+/* 2. secondary actions: text with an arrow */
+.g-btn,.brief .back{border:0!important;box-shadow:none!important;background:none!important;border-radius:0!important;color:var(--ink)!important;padding-left:4px!important;padding-right:4px!important}
+.g-btn::before,.brief .back::before{display:none!important}
+.g-btn:hover,.brief .back:hover{background:none!important;color:var(--pink)!important}
+.g-btn,.brief .back{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.brief .back{filter:none!important}
+/* 3. icons: no circles */
+.ico,.g-soc a,.brief .x,html.lite .nuke-rst{border:0!important;box-shadow:none!important;background:none!important;border-radius:0!important}
+.ico::before,.g-soc a::before,.brief .x::before,html.lite .nuke-rst::before{display:none!important}
+.ico:hover,.g-soc a:hover,.brief .x:hover{background:none!important;color:var(--pink)!important}
+
+.g-soc a{background:none!important}.g-soc a svg,.g-soc .be{filter:none}
+.gal-back{background:none!important}
+@media(max-width:639px){.ico{color:#f6f3ee!important}}
+.gf-soc{gap:18px!important}.gf-soc a{width:auto!important;height:auto!important}.gf-soc svg,.gf-soc .be{filter:brightness(0) invert(.96)!important;width:24px!important;height:24px!important}.gf-soc .be{font-size:22px!important}
+.gf-soc a:hover svg,.gf-soc a:hover .be{filter:none!important}   /* cream on the dark footer, the icon's own colour on hover */
+/* the three highlighted actions */
+/* "Conheça meus melhores trabalhos" and "Quero uma arte assim": pills with the hand-drawn outline and the pink arrow */
+#galBtn,.g-ask{position:relative;isolation:isolate;border:0!important;box-shadow:none!important;background:var(--paper)!important;color:var(--ink)!important;border-radius:999px!important}
+#galBtn::before,.g-ask::before{content:""!important;display:block!important;position:absolute!important;inset:0!important;z-index:-1!important;border:3px solid var(--ink)!important;border-radius:inherit!important;background:none!important;filter:url(#rough)!important}
+#galBtn:hover,.g-ask:hover{background:color-mix(in srgb,var(--ink) 9%,var(--paper))!important}
+#galBtn em,.g-ask span{text-decoration:none!important}
+/* WhatsApp: a green circle, white symbol, hand-drawn outline */
+.zapfab{border:0!important;box-shadow:none!important;background:#25d366!important;border-radius:50%!important;filter:none!important;isolation:isolate}
+.zapfab::before{content:"";position:absolute;inset:0;z-index:-1;border:3px solid #10294a;border-radius:50%;filter:url(#rough)}
+.zapfab svg{width:30px!important;height:30px!important}.zapfab svg path{fill:#fff}
+.zapfab:hover{background:#2fe072!important}
+@media(max-width:639px){.zapfab::before{border-color:#f6f3ee}}
+html.dark .box,html.dark .links a{background:var(--paper)!important}
+/* the "Rafael de Faria" buttons: the buttons that were yellow-orange keep that lettering's gradient, with a dark-brown outline and text (still no shadow) */
+.box,.brief .go,.cm-new button,
+.box:hover,.mail:hover .box,.brief .go:hover,.cm-new button:hover,
+html.dark .box{background:linear-gradient(180deg,#ffe23a 0%,#ffb400 48%,#ff7410 100%)!important;color:#5a2208!important}
+.box:hover,.mail:hover .box,.brief .go:hover,.cm-new button:hover{filter:brightness(1.06)!important}
+.box,.brief .go,.cm-new button,.box:hover,.mail:hover .box,.brief .go:hover,.cm-new button:hover,html.dark .box,.box svg,.box b{color:#10294a!important}   /* dark text */
+.box::before,.brief .go::before,.cm-new button::before{border-color:#10294a!important}   /* black outline, like the other buttons */
+</style>
+<section class="gal" id="gal" tabindex="-1" hidden aria-label="Meus melhores trabalhos">
+  <div class="g-px g-grid" aria-hidden="true"></div>
+  <button class="gal-back" type="button" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4M10.5 5L3.5 12l7 7"/></svg></button>
+  <div class="gal-in">
+    <p class="kick">PORTFÓLIO</p>
+    <h2>Meus melhores <span>trabalhos</span></h2>
+    <div class="g-top" id="gTop"></div>
+    <a class="g-btn" href="https://www.behance.net/rafaeldefaria" target="_blank" rel="noopener">Ver mais <svg viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h34M26 3l10 9-10 9"/></svg></a>
+    <h3>Artes autorais</h3>
+    <div class="g-fans" id="gFans"></div>
+    <div class="g-more" id="gMore"></div>
+    <div class="g-end" id="gEnd" hidden><a class="g-btn" href="https://instagram.com/rafaria.art" target="_blank" rel="noopener">Ver mais <svg viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h34M26 3l10 9-10 9"/></svg></a><button type="button" class="g-ask" id="gAsk"><span>Quero uma arte assim pra minha marca</span><svg viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h34M26 3l10 9-10 9"/></svg></button></div>
+  </div>
+  <footer class="g-foot">
+    <div class="gf-in">
+      <img class="gf-logo" src="img/logo.webp" alt="rfps" width="260" height="343" loading="lazy">
+      <div class="gf-txt">
+        <b>Rafael de Faria</b>
+        <span>Ilustração · Design · Direção artística</span>
+      </div>
+      <div class="g-soc gf-soc">
+        <a href="https://www.behance.net/rafaeldefaria" target="_blank" rel="noopener" aria-label="Behance" title="Behance"><span class="be">Bē</span></a>
+        <a href="https://instagram.com/rafaria.art" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#4a35d6" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="#4a35d6" stroke="none"/></svg></a>
+        <a href="https://wa.me/5544984091244?text=Ol%C3%A1%2C%20Rafael!%20Vim%20pelo%20seu%20site%20e%20queria%20conversar%20sobre%20um%20projeto%20%3A)" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24"><path fill="#1fae55" d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.4c.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg></a>
+        <a href="mailto:raffpsart@gmail.com" aria-label="E-mail" title="raffpsart@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="#10294a" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg></a>
+      </div>
+    </div>
+    <p class="gf-c"><span>© <span id="gfY">2026</span> Rafael de Faria · todos os direitos reservados</span><a class="gf-mail" href="mailto:raffpsart@gmail.com">raffpsart@gmail.com</a></p>
+  </footer>
+  <div class="g-zoom" id="gZoom" hidden><div class="g-zf"><img alt=""></div></div>
+</section>
+<script>
+{
+  /* ===== EDIT HERE: the 4 Behance highlights (img = file in img/gal/, url = the project link) ===== */
+  const TOP = [
+    { t: 'Thumbnails · canal Mateus505', s: ['Thumbnails', 'Ilustração'], c: '#ffd600', img: 'img/gal/mateus505.webp', url: 'https://www.behance.net/gallery/252727899/Thumbnails-canal-Mateus505' },
+    { t: 'Fatos Inúteis: Rock e Seus Escândalos', s: ['Card game', 'Ilustração', 'Direção visual'], c: '#f2136a', img: 'img/gal/rock.webp', url: 'https://www.behance.net/gallery/228552371/Card-Game-Fatos-Inuteis-Rock-e-Seus-Escandalos' },
+    { t: 'Animação Encantarte', s: ['Animação', 'Motion design', 'Ilustração'], c: '#4a35d6', img: 'img/gal/encantarte.webp', url: 'https://www.behance.net/gallery/253443811/Encantarte-Animacao' },
+    { t: 'Artes no CEU Iguatemi', s: ['Identidade visual', 'Ilustração', 'Redes sociais'], c: '#17a089', img: 'img/gal/ceu.webp', url: 'https://www.behance.net/gallery/239059331/Artes-no-CEU-Iguatemi-Identidade-Visual' },
+    { t: 'Projeto Vista Trapos ©', s: ['Branding', 'Ilustração', 'Identidade visual'], c: '#ffd600', img: 'img/gal/trapos.webp', url: 'https://www.behance.net/gallery/223043393/vista-TRAPOS-' },
+    { t: 'Biotumanas Horror Story', s: ['Identidade visual', 'Material físico', 'Redes sociais'], c: '#17a089', img: 'img/gal/biotumanas.webp', url: 'https://www.behance.net/gallery/223696881/Identidade-Visual-Biotumanas-Horror-Story-V-(2024)' },
+  ];
+  /* ===== EDIT HERE: fanarts, in order (img = file in img/gal/, t = caption, h = height/width shape for empty slots) ===== */
+  const FANS = [
+    { t: 'Avatar', img: 'img/gal/avatar.webp', w: 900, h: 1273 },
+    { t: 'O Castelo Animado', img: 'img/gal/castelo-animado.webp', w: 900, h: 1273 },
+    { t: 'Deltarune', img: 'img/gal/deltarune.webp', w: 900, h: 1273 },
+    { t: 'Linkin Park', img: 'img/gal/linkin-park.webp', w: 900, h: 1273 },
+    { t: 'MF DOOM', img: 'img/gal/mf-doom.webp', w: 900, h: 1273 },
+    { t: 'Scott Pilgrim', img: 'img/gal/scott-pilgrim.webp', w: 900, h: 1273 },
+    { t: 'Aranhaverso', img: 'img/gal/spiderverse.webp', w: 900, h: 1273 },
+    { t: 'The Office', img: 'img/gal/the-office.webp', w: 900, h: 1273 },
+    { t: 'X-Men', img: 'img/gal/x-men.webp', w: 900, h: 1273 },
+    { t: 'Crazy Diamond', img: 'img/gal/crazy-diamond.webp', w: 900, h: 1270 },
+    { t: 'Persona 5', img: 'img/gal/persona5.webp', w: 900, h: 1273 },
+    { t: 'South Park', img: 'img/gal/south-park.webp', w: 900, h: 1273 },
+    { t: 'Gorillaz', img: 'img/gal/gorillaz.webp', w: 900, h: 1272 },
+    { t: 'Sexta-Feira 13', img: 'img/gal/friday13.webp', w: 900, h: 1297 },
+    { t: 'Heisenberg', img: 'img/gal/heisenberg.webp', w: 900, h: 1273 },
+  ];
+  const BATCH = 6;
+
+  const root = document.documentElement, gal = document.getElementById('gal'), btn = document.getElementById('galBtn');
+  const top = document.getElementById('gTop'), fans = document.getElementById('gFans'), more = document.getElementById('gMore'), end = document.getElementById('gEnd'), zoom = document.getElementById('gZoom');
+  const au = (src, v) => { try { const a = new Audio(src); a.volume = v; a.play().catch(() => {}); } catch (e) {} };
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const buildTop = () => top.innerHTML = TOP.map((p, i) => `<a class="g-card" href="${esc(p.url)}" target="_blank" rel="noopener"><div class="im">${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.t)}" decoding="async">` : `<div class="g-ph g-cv" style="--c:${esc(p.c || '#cec8ba')}">${esc([].concat(p.s || [])[0] || '')}</div>`}</div><b>${esc(p.t)}</b><span class="tags">${[].concat(p.s || []).map(x => `<i>${esc(x)}</i>`).join('')}</span></a>`).join('');
+  let shown = 0;
+  /* masonry: each artwork goes under the shortest column (3 across, 2 on phones) */
+  const nCols = () => innerWidth < 640 ? 2 : 3;
+  const cols = () => [...fans.children];
+  function build() {
+    const figs = cols().flatMap(c => [...c.children]).sort((a, b) => a._i - b._i);
+    fans.innerHTML = ''; for (let i = 0; i < nCols(); i++) { const c = document.createElement('div'); c.className = 'g-col'; fans.appendChild(c); }
+    figs.forEach(f => shortest().appendChild(f));
+  }
+  const shortest = () => cols().reduce((a, c) => (c._h = c.getBoundingClientRect().height) < (a._h = a.getBoundingClientRect().height) ? c : a);
+  build();
+  let lastN = nCols(); addEventListener('resize', () => { if (nCols() !== lastN) { lastN = nCols(); build(); } });
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { root: gal, rootMargin: '0px 0px -40px 0px' }) : null;
+  function addBatch() {
+    const next = FANS.slice(shown, shown + BATCH);
+    next.forEach((f, k) => {
+      const fig = document.createElement('figure'); fig.className = 'g-fan'; fig._i = shown + k; if (shown + k === 14) fig.classList.add('g-15'); fig.style.setProperty('--r', ((shown + k) % 2 ? .8 : -.8) * Math.random() + 'deg');
+      fig.innerHTML = `<div class="im" style="aspect-ratio:${f.w || 1}/${f.h || 1.3}">${f.img ? `<img src="${esc(f.img)}" alt="${esc(f.t || 'arte autoral')}" width="${f.w || ''}" height="${f.h || ''}" decoding="async">` : '<div class="g-ph">em breve</div>'}</div>`;
+      fig.style.transitionDelay = k * 70 + 'ms';
+      shortest().appendChild(fig); io ? io.observe(fig) : fig.classList.add('in');
+    });
+    shown += next.length;
+    requestAnimationFrame(() => pxFit());
+    if (shown >= FANS.length) { end.hidden = false; moreIO && moreIO.disconnect(); }
+  }
+  const moreIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => { if (es[0].isIntersecting && !gal.hidden) addBatch(); }, { root: gal, rootMargin: '0px 0px 300px 0px' }) : null;
+  let back = null;
+  /* the gallery's own song: old-phone track, extra-wobbly tape, then the site's VHS chain */
+  let song = null, sg = null;
+  function songGo(play) {
+    try {
+      const ac = window.VHS && VHS.ctx(); if (!ac) return;
+      if (!song) {
+        song = new Audio('snd/galeria.mp3'); song.loop = true; song.preload = 'auto';
+        sg = ac.createGain(); sg.gain.value = 0;
+        const src = ac.createMediaElementSource(song);
+        const d = ac.createDelay(.06); d.delayTime.value = .012;
+        const w = ac.createOscillator(), wg = ac.createGain(); w.frequency.value = .45; wg.gain.value = .0045; w.connect(wg); wg.connect(d.delayTime); w.start();
+        const f = ac.createOscillator(), fg = ac.createGain(); f.frequency.value = 7.5; f.connect(fg); fg.gain.value = .0006; fg.connect(d.delayTime); f.start();
+        const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3400;
+        const hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 180;
+        src.connect(d); d.connect(hp); hp.connect(lp); lp.connect(sg); sg.connect(VHS.input());
+      }
+      if (ac.state === 'suspended') ac.resume();
+      const want = play && !gal.hidden && (!window.bgMusic || bgMusic.on());
+      const t = ac.currentTime; sg.gain.cancelScheduledValues(t); sg.gain.setValueAtTime(sg.gain.value, t); sg.gain.linearRampToValueAtTime(want ? .035 : 0, t + (want ? 1.4 : .5));
+      clearTimeout(songGo.t);
+      if (want) { if (song.paused) song.play().catch(() => {}); VHS.hiss && VHS.hiss(1.2); }
+      else songGo.t = setTimeout(() => { try { song.pause(); } catch (e) {} }, 600);
+    } catch (e) {}
+  }
+  window.galMusic = { sync: () => songGo(!gal.hidden) };
+  ['pointerdown', 'keydown', 'touchend'].forEach(t => gal.addEventListener(t, () => { if (!gal.dataset.closing && (!song || song.paused)) songGo(true); }, true));   /* opened straight from a link: the song starts on the first touch */
+  document.addEventListener('visibilitychange', () => { if (!gal.hidden) songGo(!document.hidden); });
+  /* ---- parallax background ---- */
+  const pxGrid = gal.querySelector('.g-grid'), K_GRID = .5;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let pxRaf = 0;
+  function para() {
+    pxRaf = 0; if (still) return;
+    const y = gal.scrollTop;
+    pxGrid.style.transform = `translate3d(0,${-((y * K_GRID) % 26)}px,0)`;
+  }
+  gal.addEventListener('scroll', () => { if (!pxRaf) pxRaf = requestAnimationFrame(para); }, { passive: true });
+  const pxFit = () => para();
+  function open(push) {
+    if (!gal.hidden) return;
+    back = document.activeElement; gal.hidden = false; root.classList.add('galon'); gal.scrollTop = 0;
+    window.bgMusic && bgMusic.duck(true); songGo(true);
+    if (!top.children.length) buildTop();   /* the covers load only once the gallery opens */
+    if (!shown) addBatch(); else if (fans.children.length !== nCols() || lastN !== nCols()) { lastN = nCols(); build(); }
+    requestAnimationFrame(pxFit);
+    moreIO ? moreIO.observe(more) : (() => { while (shown < FANS.length) addBatch(); })();
+    if (push) try { history.pushState({ gal: 1 }, '', '#trabalhos'); } catch (e) {}
+    try { gal.animate({ opacity: [0, 1], transform: ['translateY(24px)', 'none'] }, { duration: 320, easing: 'cubic-bezier(.3,1.3,.5,1)' }); } catch (e) {}
+    try { gal.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function close(fromPop) {
+    if (gal.hidden) return;
+    au('snd/peta-rev.mp3', .4); zoom.hidden = true;
+    gal.dataset.closing = 1; window.bgMusic && bgMusic.duck(false); songGo(false);
+    const done = () => { gal.hidden = true; delete gal.dataset.closing; songGo(false); root.classList.remove('galon'); if (back && back.focus) try { back.focus({ preventScroll: true }); } catch (e) {} };
+    try { gal.animate({ opacity: [1, 0], transform: ['none', 'translateY(24px)'] }, { duration: 220, easing: 'ease-in' }).onfinish = done; } catch (e) { done(); }
+    if (!fromPop && history.state && history.state.gal) try { history.back(); } catch (e) {}
+  }
+  btn.addEventListener('click', e => { e.preventDefault(); if (window.dragBlocked && dragBlocked()) return; open(true); });
+  const bk = gal.querySelector('.gal-back'); let lastC = '';
+  const COLS = ['#ffd600', '#ff6a00', '#f2136a', '#4a35d6', '#17a089'], LIGHT = { '#ffd600': 1, '#ff6a00': 1 };
+  const tint = () => { let c; do c = COLS[Math.floor(Math.random() * COLS.length)]; while (c === lastC); lastC = c; bk.style.setProperty('--bk', c); bk.style.color = LIGHT[c] ? '#10294a' : '#fff'; };
+  bk.addEventListener('pointerenter', tint); bk.addEventListener('focus', tint);
+  bk.addEventListener('pointerleave', () => { bk.style.color = ''; }); bk.addEventListener('blur', () => { bk.style.color = ''; });
+  bk.addEventListener('click', () => close(false));
+  document.getElementById('gAsk').addEventListener('click', () => { const m = document.getElementById('mail'); m && m.click(); });   /* opens the quote briefing over the gallery */
+  gal.querySelectorAll('.g-btn, .g-soc a').forEach(a => a.addEventListener('click', () => au('snd/click.mp3', .5)));
+  addEventListener('popstate', () => { if (!gal.hidden) close(true); else if (location.hash === '#trabalhos') open(false); });
+  const zf = zoom.querySelector('.g-zf'), zi = zf.querySelector('img');
+  const aim = e => { const r = zf.getBoundingClientRect(); zi.style.transformOrigin = `${Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100))}% ${Math.max(0, Math.min(100, (e.clientY - r.top) / r.height * 100))}%`; };
+  const closeZoom = () => { zoom.hidden = true; zf.classList.remove('on'); au('snd/peta-rev.mp3', .35); };
+  let zArm = 0, zAt = null;
+  fans.addEventListener('click', e => { const im = e.target.closest('.g-fan img'); if (!im) return; zArm = performance.now() + 350; zAt = [e.clientX, e.clientY]; zi.style.transformOrigin = ''; zi.src = im.src; zi.alt = im.alt; zf.classList.remove('on'); zoom.hidden = false; au('snd/click.mp3', .5); try { zf.animate({ scale: [.9, 1], opacity: [0, 1] }, { duration: 220, easing: 'cubic-bezier(.3,1.4,.5,1)' }); } catch (err) {} });
+  /* mouse: zooms while over the picture, following the pointer */
+  const zReady = e => performance.now() > zArm && (!zAt || Math.hypot(e.clientX - zAt[0], e.clientY - zAt[1]) > 12);   /* opened under the cursor: wait for a real move */
+  zf.addEventListener('pointermove', e => {
+    if (e.pointerType === 'mouse') { if (!zf.classList.contains('on')) { if (!zReady(e)) return; zAt = null; zf.classList.add('on'); } aim(e); }
+    else if (zf.classList.contains('on')) aim(e);
+  });
+  zf.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') zf.classList.remove('on'); });
+  /* touch: a tap zooms in where it lands (drag to look around), another tap zooms back out */
+  let tap = null;
+  zf.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') tap = [e.clientX, e.clientY]; });
+  zf.addEventListener('pointerup', e => { if (e.pointerType === 'mouse' || !tap) return; if (Math.hypot(e.clientX - tap[0], e.clientY - tap[1]) < 10) { aim(e); zf.classList.toggle('on'); } tap = null; });
+  zf.addEventListener('click', e => e.stopPropagation());
+  zoom.addEventListener('click', closeZoom);
+  top.addEventListener('click', e => { if (e.target.closest('.g-card')) au('snd/click.mp3', .5); });
+  /* while the gallery is open the site's shortcuts (M, J, R...) rest; Esc goes back */
+  addEventListener('keydown', e => { if (gal.hidden || (document.getElementById('briefWrap') && !document.getElementById('briefWrap').hidden)) return; e.stopImmediatePropagation(); if (e.key === 'Escape') zoom.hidden ? close(false) : closeZoom(); }, true);
+  /* the pencil, comments and creatures never react to taps inside the gallery */
+  ['pointerdown', 'pointerup', 'click', 'dblclick', 'contextmenu'].forEach(t => gal.addEventListener(t, e => e.stopPropagation()));
+  try { document.getElementById('gfY').textContent = new Date().getFullYear(); } catch (e) {}
+  if (location.hash === '#trabalhos') open(false);
+}
+</script>
+<script>
+{ /* no copying: text, images and links can't be selected, copied, cut or dragged out (form fields still can) */
+  const typing = t => t && t.closest && t.closest('input, textarea, [contenteditable]');
+  ['copy', 'cut', 'selectstart', 'dragstart'].forEach(ev => document.addEventListener(ev, e => { if (!typing(e.target)) e.preventDefault(); }, true));
+  document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('img, .g-zf')) e.preventDefault(); }, true);   /* no "save image" menu on the art */
+  document.querySelectorAll('img').forEach(i => i.setAttribute('draggable', 'false'));
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) (n.matches('img') ? [n] : n.querySelectorAll('img')).forEach(i => i.setAttribute('draggable', 'false')); }))).observe(document.body, { childList: true, subtree: true });
+}
+</script>
 </body>
 </html>
